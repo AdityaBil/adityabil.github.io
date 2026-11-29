@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aditya Bilgaiyan — Machine Learning Engineer</title>
-<meta name="description" content="Aditya Bilgaiyan is a machine learning engineer in Jaipur, India, working across financial ML, deep learning, NLP and LLMs — with end-to-end projects in alpha research, stock forecasting, real estate pricing and credit risk.">
+<title>Aditya Bilgaiyan · Machine Learning Engineer</title>
+<meta name="description" content="Aditya Bilgaiyan is a machine learning engineer in Jaipur, India, working across financial ML, deep learning, NLP and LLMs, with end-to-end projects in alpha research, stock forecasting, real estate pricing and credit risk.">
 <meta name="theme-color" content="#08090A">
 <script>document.documentElement.classList.add("js");</script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Aditya Bilgaiyan — Machine Learning Engineer">
+<meta property="og:title" content="Aditya Bilgaiyan · Machine Learning Engineer">
 <meta property="og:description" content="Financial ML, deep learning and LLMs. Building intelligent systems from data to deployment.">
 <meta property="og:image" content="aditya_portrait.jpg">
 <link rel="canonical" href="https://adityabil.github.io/">
@@ -87,6 +87,7 @@ h2.display em{font-style:italic;color:var(--lime)}
 /* keyframes */
 @keyframes heroRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes heroFigureIn{from{opacity:0;transform:translateY(22px) scale(.975)}to{opacity:1;transform:none}}
+@keyframes heroCardIn{from{opacity:0;transform:translateY(22px) scale(.975) rotate(var(--rot,0deg))}to{opacity:1;transform:rotate(var(--rot,0deg))}}
 @keyframes heroFrameIn{from{opacity:0;transform:translate(10px,10px)}to{opacity:1;transform:none}}
 @keyframes heroTagIn{from{opacity:0;transform:translate(-14px,12px)}to{opacity:1;transform:none}}
 @keyframes heroGridIn{from{opacity:0}to{opacity:.5}}
@@ -196,7 +197,7 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
 }
 .hero__inner{
   position:relative;width:100%;max-width:var(--max);margin-inline:auto;
-  display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(32px,5vw,72px);align-items:center;
+  display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(32px,5vw,72px);align-items:center;
 }
 .hero .eyebrow{margin-bottom:26px;animation:heroRise .7s var(--ease-out) .04s backwards}
 .hero h1{
@@ -236,56 +237,79 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
   box-shadow:0 0 0 4px rgba(200,241,105,.12);animation:livePulse 2.4s cubic-bezier(.4,0,.2,1) infinite;
 }
 .hero__note .sep{opacity:.4}
-.hero__figure{position:relative;justify-self:end;width:min(100%,400px);animation:heroFigureIn .85s var(--ease-out) .14s backwards}
-.hero__figure::before{
-  content:"";position:absolute;inset:-16px 16px 48px -16px;border:1px solid var(--line);
-  border-radius:230px 230px 20px 20px;pointer-events:none;
+.hero__figure{position:relative;justify-self:end;width:min(100%,490px);padding-bottom:18px;animation:heroFigureIn .85s var(--ease-out) .14s backwards}
+.hero__gallery{
+  position:relative;display:grid;grid-template-columns:1.18fr .86fr;gap:12px;align-items:stretch;
+}
+.hero__gallery::before{
+  content:"";position:absolute;inset:-12px calc(42% + 6px) 22px -12px;border:1px solid var(--line);
+  border-radius:220px 220px 20px 20px;pointer-events:none;
   animation:heroFrameIn .9s var(--ease-out) .24s backwards;
   transition:transform .55s var(--ease-out),border-color .4s;
 }
-.hero__figure:hover::before{transform:translate(-4px,-4px);border-color:rgba(200,241,105,.24)}
+.hero__gallery:hover::before{transform:translate(-4px,-4px);border-color:rgba(200,241,105,.24)}
+.hero__stack{display:flex;flex-direction:column;gap:12px;padding-top:20px;min-width:0}
 .portrait{
-  position:relative;overflow:hidden;aspect-ratio:4/5;
-  border-radius:230px 230px 18px 18px;border:1px solid var(--line-2);background:var(--ink-3);
-  transition:border-color .4s;
+  position:relative;overflow:hidden;
+  border-radius:16px;border:1px solid var(--line-2);background:var(--ink-3);
+  box-shadow:0 20px 44px -26px rgba(0,0,0,.9);
+  transition:border-color .4s,transform .55s var(--ease-out),box-shadow .45s,opacity .4s;
 }
+.portrait--main{height:100%;min-height:320px;border-radius:210px 210px 18px 18px}
+.portrait--heritage{aspect-ratio:5/6;--rot:-1.2deg;transform:rotate(var(--rot));animation:heroCardIn .8s var(--ease-out) .22s backwards}
+.portrait--desk{aspect-ratio:5/6;--rot:1.4deg;transform:rotate(var(--rot));animation:heroCardIn .8s var(--ease-out) .30s backwards}
 .portrait:not(.is-loaded){
   background:linear-gradient(110deg,var(--ink-3) 30%,rgba(242,240,233,.055) 48%,var(--ink-3) 66%);
   background-size:200% 100%;
   animation:shimmer 1.6s ease-in-out infinite;
 }
-.hero__figure:hover .portrait{border-color:rgba(200,241,105,.32)}
+@media (hover:hover) and (pointer:fine){
+  .hero__gallery:hover .portrait:not(:hover){opacity:.84}
+}
+.portrait:hover{
+  z-index:3;transform:translateY(-4px) rotate(0deg);
+  border-color:rgba(200,241,105,.45);box-shadow:0 26px 52px -24px rgba(0,0,0,.95);
+}
 .portrait img{
-  width:100%;height:100%;object-fit:cover;object-position:50% 28%;filter:contrast(1.04) saturate(.92);
+  width:100%;height:100%;object-fit:cover;object-position:50% 42%;filter:contrast(1.04) saturate(.92);
   transition:transform .7s var(--ease-out),filter .5s,opacity .5s var(--ease-out);
 }
-.hero__figure:hover .portrait img{transform:scale(1.03)}
-.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(8,9,10,.6));pointer-events:none}
+.portrait--heritage img{object-position:46% 46%}
+.portrait--desk img{object-position:54% 44%}
+.portrait:hover img{transform:scale(1.04)}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 54%,rgba(8,9,10,.58));pointer-events:none}
 .hero__tag{
-  position:absolute;left:-26px;bottom:78px;z-index:2;display:flex;align-items:center;gap:12px;
-  padding:12px 16px;border-radius:12px;border:1px solid var(--line-2);
-  background:rgba(13,15,16,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  display:inline-flex;align-items:center;gap:10px;max-width:100%;
+  padding:10px 14px;border-radius:12px;border:1px solid var(--line-2);
+  background:rgba(13,15,16,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   box-shadow:0 20px 40px -24px rgba(0,0,0,.9);
   animation:heroTagIn .75s var(--ease-out) .42s backwards;
   transition:transform .45s var(--ease-out),border-color .35s,box-shadow .45s;
 }
-.hero__figure:hover .hero__tag{transform:translateY(-4px);border-color:rgba(200,241,105,.36);box-shadow:0 24px 44px -20px rgba(0,0,0,.95)}
-.hero__tag .mono{font-size:.55rem;color:var(--dim);display:block}
-.hero__tag strong{display:block;font-size:.8rem;font-weight:500;margin-top:2px}
+.hero__tag--lead{position:absolute;left:-24px;bottom:26px;z-index:4;padding:11px 15px;gap:12px}
+.hero__tag--top{position:absolute;right:-8px;top:-10px;z-index:4;animation-delay:.48s}
+.hero__tag--life{position:absolute;left:-24px;top:44px;z-index:4;max-width:248px;animation-delay:.54s}
+.hero__tag--math{position:absolute;right:-12px;bottom:-18px;z-index:4;max-width:256px;animation-delay:.60s}
+.hero__gallery:hover .hero__tag--lead,.hero__tag:hover{
+  transform:translateY(-3px);border-color:rgba(200,241,105,.38);box-shadow:0 24px 44px -20px rgba(0,0,0,.95);
+}
+.hero__tag .mono{font-size:.54rem;color:var(--dim);display:block;line-height:1.2}
+.hero__tag strong{display:block;font-size:.76rem;font-weight:500;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
+.hero__tag--top strong,.hero__tag--life strong,.hero__tag--math strong{margin-top:0}
 .hero__tag .sq{
-  width:26px;height:26px;border-radius:7px;border:1px solid rgba(200,241,105,.35);display:grid;place-items:center;
+  flex:none;width:25px;height:25px;border-radius:7px;border:1px solid rgba(200,241,105,.35);display:grid;place-items:center;
   color:var(--lime);font-family:var(--mono);font-size:.6rem;background:rgba(200,241,105,.06);
   transition:transform .4s var(--ease-spring),background .3s,border-color .3s;
 }
-.hero__figure:hover .hero__tag .sq{transform:scale(1.1) rotate(8deg);background:rgba(200,241,105,.14);border-color:var(--lime)}
+.hero__tag:hover .sq,.hero__gallery:hover .hero__tag--lead .sq{transform:scale(1.1) rotate(8deg);background:rgba(200,241,105,.14);border-color:var(--lime)}
 .hero__side{
-  position:absolute;right:-38px;top:96px;writing-mode:vertical-rl;
+  position:absolute;right:-34px;top:96px;writing-mode:vertical-rl;
   font-family:var(--mono);font-size:.58rem;letter-spacing:.34em;text-transform:uppercase;color:var(--dim);
   animation:heroRise .8s var(--ease-out) .46s backwards;
 }
 .hero__stats{
   position:relative;width:100%;max-width:var(--max);margin:clamp(56px,7vw,84px) auto 0;
-  display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);
 }
 .hero__stat{
   position:relative;padding:22px 20px 26px;border-left:1px solid var(--line);display:flex;flex-direction:column;
@@ -294,8 +318,6 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
 }
 .hero__stat:nth-child(1){animation-delay:.32s}
 .hero__stat:nth-child(2){animation-delay:.39s}
-.hero__stat:nth-child(3){animation-delay:.46s}
-.hero__stat:nth-child(4){animation-delay:.53s}
 .hero__stat::before{
   content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--lime);
   transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease-out);
@@ -503,6 +525,7 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
 }
 .featured:hover .badge{background:rgba(200,241,105,.08);border-color:rgba(200,241,105,.65)}
 .badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--lime);animation:pulse 2.6s ease-in-out infinite}
+.badge--steady::before{animation:none;opacity:.85}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 .featured__meta .idx{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .featured h3{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.1rem);line-height:1;letter-spacing:-.02em}
@@ -520,6 +543,7 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
   transition:border-color .25s,color .25s,background .25s,transform .25s var(--ease-out);
 }
 .tags li:hover{border-color:rgba(200,241,105,.45);color:var(--lime);background:rgba(200,241,105,.06);transform:translateY(-1px)}
+.featured + .featured{margin-top:clamp(16px,2.2vw,24px)}
 .featured__visual{display:flex;flex-direction:column;justify-content:center;gap:12px}
 .chart-card{
   position:relative;border:1px solid var(--line);border-radius:14px;background:#0A0B0C;
@@ -532,15 +556,100 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
 .chart-noise{opacity:0;transition:opacity .85s ease-out .35s}
 .chart-dot{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:opacity .35s ease .95s,transform .45s var(--ease-spring) .95s}
 .chart-ring{opacity:0;transform-box:fill-box;transform-origin:center}
+.chart-bars rect{transform-box:fill-box;transform-origin:center bottom;transform:scaleY(0);transition:transform .6s var(--ease-out) var(--bd,.35s)}
+.chart-bars rect.is-neg{transform-origin:center top}
 .featured.in .chart-line{stroke-dashoffset:0}
 .featured.in .chart-area,.featured.in .chart-noise{opacity:1}
 .featured.in .chart-dot{opacity:1;transform:scale(1)}
 .featured.in .chart-ring{animation:chartPing 2.6s ease-out 1.2s infinite}
+.featured.in .chart-bars rect,.no-js .chart-bars rect{transform:scaleY(1)}
 .no-js .chart-line{stroke-dashoffset:0}
 .no-js .chart-area,.no-js .chart-noise,.no-js .chart-dot,.no-js .chart-ring{opacity:1;transform:none}
 .chart-cap{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .chart-cap b{color:var(--lime);font-weight:400}
-.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.2vw,24px);margin-top:clamp(16px,2.2vw,24px)}
+
+/* ThinkAlpha complex research dashboard */
+.dash{
+  position:relative;border:1px solid var(--line);border-radius:14px;background:#0A0B0C;
+  overflow:hidden;transition:border-color .4s;
+}
+.featured:hover .dash{border-color:rgba(200,241,105,.24)}
+.dash__top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;
+  border-bottom:1px solid var(--line);background:rgba(242,240,233,.02);
+  font-family:var(--mono);font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+}
+.dash__live{display:inline-flex;align-items:center;gap:7px;color:var(--muted)}
+.dash__live::before{
+  content:"";width:5px;height:5px;border-radius:50%;background:var(--lime);
+  box-shadow:0 0 0 3px rgba(200,241,105,.14);animation:livePulse 2.4s cubic-bezier(.4,0,.2,1) infinite;
+}
+.dash__pill{
+  padding:2px 7px;border:1px solid rgba(200,241,105,.32);border-radius:4px;
+  background:rgba(200,241,105,.06);color:var(--lime);white-space:nowrap;font-size:.49rem;
+}
+.dash__sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.dash__src{padding:9px 12px;border-left:1px solid var(--line);min-width:0}
+.dash__src:first-child{border-left:0}
+.dash__src b{display:block;font-family:var(--mono);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--paper);font-weight:500}
+.dash__src span{display:block;margin-top:2px;font-family:var(--mono);font-size:.47rem;letter-spacing:.05em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash__body{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);border-bottom:1px solid var(--line)}
+.dash__pane{padding:12px 13px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.dash__pane + .dash__pane{border-left:1px solid var(--line)}
+.dash__label{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-family:var(--mono);font-size:.49rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+}
+.dash__label b{color:rgba(200,241,105,.8);font-weight:400}
+.dash__bars{display:flex;flex-direction:column;gap:7px}
+.dash__bar-row{
+  display:grid;grid-template-columns:78px minmax(0,1fr) 24px;align-items:center;gap:7px;
+  font-family:var(--mono);font-size:.47rem;letter-spacing:.04em;color:var(--muted);
+}
+.dash__track{height:4px;border-radius:99px;background:rgba(242,240,233,.08);overflow:hidden}
+.dash__track i{
+  display:block;height:100%;width:var(--w,70%);border-radius:inherit;
+  background:linear-gradient(90deg,rgba(200,241,105,.45),var(--lime));
+  transform:scaleX(0);transform-origin:left;transition:transform .85s var(--ease-out) var(--bd,.15s);
+}
+.featured.in .dash__track i,.no-js .dash__track i{transform:scaleX(1)}
+.dash__bar-row em{font-style:normal;text-align:right;color:var(--dim);font-size:.46rem}
+.dash__metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:auto}
+.dash__kpi{padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:rgba(242,240,233,.015)}
+.dash__kpi span{display:block;font-family:var(--mono);font-size:.45rem;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+.dash__kpi b{display:block;margin-top:3px;font-family:var(--mono);font-size:.55rem;font-weight:500;color:var(--paper);letter-spacing:.02em}
+.dash__kpi--lime b{color:var(--lime)}
+.dash__dag{width:100%;height:auto;display:block}
+.dag-flow{stroke:rgba(200,241,105,.55);stroke-width:1.1;stroke-dasharray:3 12;animation:netFlow 1.8s linear infinite}
+.dash__trace{display:flex;flex-direction:column;gap:5px;padding-top:8px;border-top:1px solid var(--line);margin-top:auto}
+.dash__line{
+  display:flex;align-items:baseline;gap:6px;font-family:var(--mono);font-size:.47rem;line-height:1.45;color:var(--muted);
+  opacity:0;transform:translateX(-6px);transition:opacity .45s var(--ease-out) var(--td,.2s),transform .45s var(--ease-out) var(--td,.2s);
+}
+.featured.in .dash__line,.no-js .dash__line{opacity:1;transform:none}
+.dash__line i{font-style:normal;color:var(--lime);flex:none}
+.dash__line span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash__foot{display:flex;flex-direction:column;gap:7px;padding:10px 14px;background:rgba(242,240,233,.015)}
+.dash__mix{display:flex;gap:3px;height:4px;border-radius:99px;overflow:hidden}
+.dash__mix span{display:block;height:100%;border-radius:2px}
+.dash__foot-meta{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  font-family:var(--mono);font-size:.48rem;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);
+}
+.dash__foot-meta b{color:var(--lime);font-weight:400}
+
+/* Aurelius pipeline strip */
+.aurelius-stages{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;
+  border:1px solid var(--line);border-radius:9px;overflow:hidden;background:rgba(242,240,233,.015);
+}
+.aurelius-stage{padding:8px 10px;border-left:1px solid var(--line);min-width:0}
+.aurelius-stage:first-child{border-left:0}
+.aurelius-stage span{display:block;font-family:var(--mono);font-size:.45rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.aurelius-stage b{display:block;margin-top:2px;font-family:var(--mono);font-size:.53rem;font-weight:500;color:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aurelius-stage--lime b{color:var(--lime)}
+
+.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.2vw,24px);margin-top:clamp(16px,2.2vw,24px)}
 .card{
   position:relative;display:flex;flex-direction:column;gap:14px;isolation:isolate;
   padding:clamp(22px,2.8vw,30px);border:1px solid var(--line);border-radius:18px;background:var(--ink-2);
@@ -698,14 +807,15 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
   box-shadow:0 18px 32px -6px rgba(0,0,0,.9),0 0 0 1px rgba(200,241,105,.25);
 }
 
-/* beyond — ink unlock (interactive) */
+/* beyond — subtle unlock transition (interactive) */
 .beyond .wrap{position:relative}
-.js .beyond__lock{display:grid;grid-template-rows:1fr;transition:grid-template-rows .8s var(--ease-out)}
+.js .beyond__lock{display:grid;grid-template-rows:1fr;transition:grid-template-rows .5s var(--ease-out),opacity .32s ease}
 .no-js .beyond__lock{display:none}
-.beyond__lock-inner{overflow:hidden;min-height:0}
-.beyond.is-unlocked .beyond__lock{grid-template-rows:0fr;opacity:0;pointer-events:none;transition:grid-template-rows .8s var(--ease-out),opacity .45s ease}
-.beyond__content{display:grid;grid-template-rows:1fr;transition:grid-template-rows 1s var(--ease-out),opacity .6s ease}
-.js .beyond__content{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows 1s var(--ease-out),opacity .6s ease .1s,visibility 1s}
+.beyond__lock-inner{overflow:hidden;min-height:0;transition:transform .42s var(--ease-out)}
+.beyond.is-unlocked .beyond__lock{grid-template-rows:0fr;opacity:0;pointer-events:none}
+.beyond.is-unlocked .beyond__lock-inner{transform:translateY(-6px)}
+.beyond__content{display:grid;grid-template-rows:1fr;transition:grid-template-rows .62s var(--ease-out),opacity .48s ease}
+.js .beyond__content{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .62s var(--ease-out),opacity .48s ease .08s,visibility .62s}
 .beyond__inner{overflow:hidden;min-height:0}
 .beyond.is-unlocked .beyond__content{grid-template-rows:1fr;opacity:1;visibility:visible}
 .unlock{
@@ -756,25 +866,42 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
 .beyond__bar-state i{flex:none;width:5px;height:5px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(200,241,105,.12)}
 .beyond__relock{font-family:var(--mono);font-size:.53rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:4px 0;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
 .beyond__relock:hover{color:var(--paper);border-color:var(--lime)}
-.ink{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden;opacity:1;visibility:hidden}
+.ink{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden;visibility:hidden}
 .ink.is-live{visibility:visible}
-.ink.is-fading{opacity:0;transition:opacity .75s ease}
-.ink__paper,.ink__ink{position:absolute;inset:0;clip-path:circle(0 at var(--ox,50%) var(--oy,55%))}
-.ink__paper{background:radial-gradient(circle at 30% 20%,#FBFAF4,#E6E3D6 58%,#C6C3B4);transition:clip-path .9s var(--ease-out)}
-.ink__ink{background:radial-gradient(circle at 42% 32%,#0B0C0D,#050607 72%);transition:clip-path .85s cubic-bezier(.55,.03,.28,1) .1s}
-.ink.is-live .ink__paper{clip-path:circle(140% at var(--ox,50%) var(--oy,55%))}
-.ink.is-live .ink__ink{clip-path:circle(150% at var(--ox2,60%) var(--oy2,60%))}
-.ink__drop{position:absolute;left:var(--ox,50%);top:var(--oy,55%);width:var(--sz,6px);height:var(--sz,6px);border-radius:50%;background:#050607;opacity:0;transform:translate(-50%,-50%) scale(.35);transition:transform .95s cubic-bezier(.16,.8,.3,1) var(--dd,0s),opacity .35s var(--dd,0s)}
-.ink.is-live .ink__drop{opacity:.9;transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) scale(1)}
-.ink__ripple{position:absolute;left:var(--ox,50%);top:var(--oy,55%);width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;border:1px solid rgba(8,9,10,.4);opacity:0;transform:scale(.2);pointer-events:none}
-.ink.is-live .ink__ripple{animation:inkRipple 1.15s var(--ease-out) forwards}
-.ink.is-live .ink__ripple--b{animation-delay:.14s}
-@keyframes inkRipple{0%{opacity:0;transform:scale(.2)}30%{opacity:.5}100%{opacity:0;transform:scale(3.4)}}
-.beyond.is-unlocked .beyond-grid .creative{animation:inkCard .9s var(--ease-out) both}
-.beyond.is-unlocked .beyond-grid .creative:nth-child(1){animation-delay:.5s}
-.beyond.is-unlocked .beyond-grid .creative:nth-child(2){animation-delay:.62s}
-.beyond.is-instant .beyond-grid .creative{animation:none}
-@keyframes inkCard{0%{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(12px)}100%{opacity:1;clip-path:inset(0);transform:none}}
+.ink__ring{
+  position:absolute;left:var(--ox,50%);top:var(--oy,55%);width:48px;height:48px;margin:-24px 0 0 -24px;
+  border-radius:50%;border:1px solid rgba(200,241,105,.55);background:radial-gradient(circle,rgba(200,241,105,.16),transparent 68%);
+  opacity:0;transform:scale(.45);pointer-events:none;
+}
+.ink.is-live .ink__ring{animation:inkRipple .55s var(--ease-out) forwards}
+.ink.is-live .ink__ring--b{animation-delay:.1s;border-color:rgba(242,240,233,.28);background:none}
+@keyframes inkRipple{0%{opacity:.75;transform:scale(.45)}100%{opacity:0;transform:scale(2.1)}}
+.beyond.is-unlocked .beyond__bar{animation:inkBar .42s var(--ease-out) .06s both}
+.js .beyond:not(.is-unlocked) .beyond-grid .creative{opacity:0;clip-path:circle(0% at 8% 12%)}
+.beyond.is-unlocked .beyond-grid .creative{animation:inkFlowCard .9s cubic-bezier(.22,.85,.36,1) both}
+.beyond.is-unlocked .beyond-grid .creative:nth-child(1){animation-delay:.12s}
+.beyond.is-unlocked .beyond-grid .creative:nth-child(2){animation-delay:.26s}
+.creative__ink{
+  position:absolute;inset:-20%;z-index:1;pointer-events:none;opacity:0;
+  background:
+    radial-gradient(circle at 18% 22%,rgba(200,241,105,.18),rgba(200,241,105,.04) 42%,transparent 68%),
+    radial-gradient(circle at 68% 72%,rgba(8,9,10,.62),transparent 65%);
+  transform:translate(-18%,-18%) scale(.65);
+}
+.beyond.is-unlocked .creative__ink{animation:inkWash 1.05s var(--ease-out) both}
+.beyond.is-unlocked .creative:nth-child(1) .creative__ink{animation-delay:.12s}
+.beyond.is-unlocked .creative:nth-child(2) .creative__ink{animation-delay:.26s}
+@keyframes inkBar{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+@keyframes inkFlowCard{
+  0%{opacity:0;clip-path:circle(0% at 8% 12%);transform:translateY(8px)}
+  24%{opacity:1}
+  100%{opacity:1;clip-path:circle(150% at 8% 12%);transform:none}
+}
+@keyframes inkWash{
+  0%{opacity:.95;transform:translate(-20%,-20%) scale(.55)}
+  55%{opacity:.55;transform:translate(4%,4%) scale(1.05)}
+  100%{opacity:0;transform:translate(14%,14%) scale(1.25)}
+}
 
 /* contact */
 .contact{padding-block:clamp(84px,12vw,150px) clamp(56px,7vw,84px)}
@@ -860,22 +987,20 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  .reveal,.eyebrow::before,.tli__bullets li,.chart-area,.chart-noise,.chart-dot,.chart-ring,.glyph-dot,.glyph-matrix rect,.glyph-bars rect{opacity:1!important;transform:none!important}
+  .reveal,.eyebrow::before,.tli__bullets li,.chart-area,.chart-noise,.chart-dot,.chart-ring,.chart-bars rect,.dash__track i,.dash__line,.glyph-dot,.glyph-matrix rect,.glyph-bars rect{opacity:1!important;transform:none!important}
   .chart-line,.glyph-draw,.copy-btn__ico--check path{stroke-dashoffset:0!important}
-  .ticker__track,.portrait:not(.is-loaded){animation:none}
+  .ticker__track,.portrait:not(.is-loaded),.dag-flow{animation:none}
   .lab__drawer.is-open .skill{transition-delay:0s!important;opacity:1!important;transform:none!important;background:none!important}
-  .beyond.is-unlocked .beyond-grid .creative{animation:none!important;opacity:1!important;clip-path:none!important;transform:none!important}
+  .beyond.is-unlocked .beyond__bar,.beyond.is-unlocked .beyond-grid .creative{animation:none!important;opacity:1!important;clip-path:none!important;transform:none!important}
+  .creative__ink{display:none!important}
   .unlock.is-wrong .unlock__field{animation:none!important}
 }
 
 /* responsive */
 @media (max-width:1024px){
   .hero__inner{grid-template-columns:1fr}
-  .hero__figure{justify-self:start;width:min(100%,340px);margin-top:12px}
+  .hero__figure{justify-self:start;width:min(100%,490px);margin-top:12px}
   .hero__side{display:none}
-  .hero__stats{grid-template-columns:repeat(2,1fr)}
-  .hero__stat:nth-child(3){border-left:0;padding-left:0}
-  .hero__stat:nth-child(3),.hero__stat:nth-child(4){border-top:1px solid var(--line)}
   .split{grid-template-columns:1fr}
   .split__aside{position:static}
   .featured{grid-template-columns:1fr}
@@ -899,11 +1024,19 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
 }
 @media (max-width:760px){
   .work-grid{grid-template-columns:1fr}
-  .hero__tag{left:-6px;bottom:44px}
-  .hero__figure::before{inset:-10px 10px 34px -10px}
+  .hero__tag--lead{left:-4px;bottom:24px}
+  .hero__tag--top{right:0;top:-10px}
+  .hero__tag--life{left:-4px;top:24px;max-width:210px}
+  .hero__tag--math{right:0;bottom:-18px;max-width:230px}
+  .hero__gallery::before{inset:-8px calc(42% + 4px) 14px -8px}
   .hero__stat{padding-inline:14px}
   .featured{border-radius:18px}
   .card h3{font-size:1.7rem}
+}
+@media (max-width:560px){
+  .dash__sources,.dash__body,.aurelius-stages{grid-template-columns:1fr}
+  .dash__src,.dash__pane + .dash__pane,.aurelius-stage{border-left:0;border-top:1px solid var(--line)}
+  .dash__src:first-child,.aurelius-stage:first-child{border-top:0}
 }
 @media (max-width:380px){
   .hero h1{font-size:2.8rem}
@@ -915,6 +1048,17 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
   .hero__stats{grid-template-columns:1fr 1fr}
   .hero__stat .v{font-size:1.85rem}
   .hero__note{gap:6px;font-size:.58rem}
+  .hero__figure{padding-bottom:32px}
+  .hero__gallery{gap:8px}
+  .hero__stack{gap:8px;padding-top:14px}
+  .portrait--main{min-height:240px}
+  .hero__tag{padding:8px 11px;gap:8px}
+  .hero__tag strong{font-size:.66rem}
+  .hero__tag .sq{width:22px;height:22px;font-size:.54rem}
+  .hero__tag--lead{left:-2px;bottom:28px;max-width:170px;padding:8px 10px}
+  .hero__tag--top{right:0;top:-10px}
+  .hero__tag--life{left:-2px;top:32px;max-width:222px}
+  .hero__tag--math{right:0;bottom:-28px;max-width:215px}
   .btn{width:100%;justify-content:center}
   .hero__acts{gap:8px}
   .clink .l{width:70px}
@@ -981,7 +1125,7 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
       <div>
         <p class="eyebrow">Machine Learning Engineer <span class="tick">/</span> Jaipur, India</p>
         <h1 id="hero-title">Aditya <em>Bilgaiyan<span class="dot">.</span></em></h1>
-        <p class="hero__lede">Pursuing B.Tech in Computer Science at Birla Institute of Technology, Jaipur — building intelligent systems at the intersection of <strong>AI, finance and language</strong>.</p>
+        <p class="hero__lede">Pursuing B.Tech in Computer Science at Birla Institute of Technology, Jaipur, building intelligent systems at the intersection of <strong>AI, finance and language</strong>.</p>
         <p class="hero__lede" style="margin-top:14px">I work across financial ML, deep learning and LLMs, turning complex datasets into scalable, end-to-end predictive products.</p>
         <div class="hero__acts">
           <a class="btn btn--solid" href="#work">View selected work
@@ -989,21 +1133,43 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
           </a>
           <a class="btn btn--ghost" href="#contact">Get in touch</a>
         </div>
-        <p class="hero__note"><span class="pulse" aria-hidden="true"></span> Currently interning at Zoolarity Labs <span class="sep">/</span> B.Tech CS · BIT Jaipur</p>
+        <p class="hero__note"><span class="pulse" aria-hidden="true"></span> B.Tech CS · BIT Mesra, Jaipur Campus</p>
       </div>
 
       <div class="hero__figure">
-        <div class="portrait">
-          <img src="aditya_portrait.jpg" width="1080" height="1350" alt="Portrait of Aditya Bilgaiyan" fetchpriority="high" decoding="async">
+        <div class="hero__gallery">
+          <div class="portrait portrait--main">
+            <img src="aditya_portrait.jpg" width="1080" height="1350" alt="Portrait of Aditya Bilgaiyan in a sunlit Jaipur corridor" fetchpriority="high" decoding="async">
+          </div>
+          <div class="hero__stack">
+            <div class="portrait portrait--heritage">
+              <img src="aditya_heritage.jpg" width="764" height="1024" alt="Aditya Bilgaiyan standing beside a sandstone facade in sunlight" fetchpriority="high" decoding="async">
+            </div>
+            <div class="portrait portrait--desk">
+              <img src="aditya_desk.jpg" width="820" height="1024" alt="Aditya Bilgaiyan working late at his desk with a plasma lamp and notebook" fetchpriority="high" decoding="async">
+            </div>
+          </div>
+          <div class="hero__tag hero__tag--lead">
+            <span class="sq" aria-hidden="true">∿</span>
+            <span>
+              <span class="mono">Currently exploring</span>
+              <strong>Financial ML &amp; LLMs</strong>
+            </span>
+          </div>
+          <div class="hero__tag hero__tag--top">
+            <span class="sq" aria-hidden="true">◈</span>
+            <strong>I love Neurons</strong>
+          </div>
+          <div class="hero__tag hero__tag--life">
+            <span class="sq" aria-hidden="true">✦</span>
+            <strong>I think Life is Supercalifragilisticexpialidocious</strong>
+          </div>
+          <div class="hero__tag hero__tag--math">
+            <span class="sq" aria-hidden="true">∑</span>
+            <strong>Machine Learning and Mathematics are Besties for life</strong>
+          </div>
         </div>
-        <div class="hero__tag">
-          <span class="sq" aria-hidden="true">∿</span>
-          <span>
-            <span class="mono">Currently exploring</span>
-            <strong>Financial ML &amp; LLMs</strong>
-          </span>
-        </div>
-        <span class="hero__side" aria-hidden="true">Portfolio — 2026</span>
+        <span class="hero__side" aria-hidden="true">Portfolio 2026</span>
       </div>
     </div>
 
@@ -1011,14 +1177,6 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
       <div class="hero__stat">
         <dt class="k">End-to-end projects</dt>
         <dd class="v"><span data-count="3" data-suffix="+">3+</span></dd>
-      </div>
-      <div class="hero__stat">
-        <dt class="k">Model accuracy</dt>
-        <dd class="v"><span data-count="92" data-suffix="%">92%</span></dd>
-      </div>
-      <div class="hero__stat">
-        <dt class="k">EstateVision regression</dt>
-        <dd class="v"><span data-count="0.94" data-decimals="2">0.94</span><small>R²</small></dd>
       </div>
       <div class="hero__stat">
         <dt class="k">Training records</dt>
@@ -1049,15 +1207,12 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
       </div>
       <div class="copy">
         <div class="reveal">
-          <p>I&rsquo;m Aditya Bilgaiyan, an AI/ML developer from Jaipur, Rajasthan, studying Computer Science at BIT Jaipur. I specialise in <strong>financial machine learning, NLP and large language models</strong> — and I care about building systems that hold up outside a notebook.</p>
+          <p>I&rsquo;m Aditya Bilgaiyan, an AI/ML developer pursuing a B.Tech in Computer Science at BIT Jaipur. I specialise in <strong>deep learning, financial machine learning, NLP and LLMs</strong>, and I care about building systems that hold up outside a notebook.</p>
         </div>
         <div class="reveal" style="--d:80ms">
-          <p>My work runs from end-to-end predictive models — hybrid ensembles, deep neural networks and transformer architectures — to real applications in stock forecasting, property pricing and credit risk analysis. From data collection and feature engineering to validation, deployment and explainability.</p>
+          <p>I explore philosophy, poetry and the human condition, while gazing at the cosmos and contemplating its physics and mysteries. I am equally drawn to the language of mathematics and the elegance of computational models.</p>
         </div>
-        <div class="reveal" style="--d:160ms">
-          <p>Alongside applied ML, I&rsquo;ve worked on quantum communication research at IIT Guwahati and contributed to open source through GSSOC&rsquo;25. Different domains, same instinct: understand the system, then make it work.</p>
-        </div>
-        <blockquote class="pull reveal" style="--d:220ms">AI should be explainable, scalable, and grounded in real data — <em>not just impressive benchmarks.</em></blockquote>
+        <blockquote class="pull reveal" style="--d:160ms">AI should be explainable, scalable, and grounded in real data, <em>not just impressive benchmarks.</em></blockquote>
       </div>
     </div>
   </section>
@@ -1071,7 +1226,7 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
           <h2 class="display" id="toolkit-title">The stack behind <em>the systems.</em></h2>
         </div>
         <div class="reveal" style="--d:80ms">
-          <p class="copy" style="max-width:44ch">Seven areas I work in daily — from model architecture and training to the engineering that gets a model into someone&rsquo;s hands.</p>
+          <p class="copy" style="max-width:44ch">Seven areas I work in daily, from model architecture and training to the engineering that gets a model into someone&rsquo;s hands.</p>
         </div>
       </div>
 
@@ -1085,7 +1240,7 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
           <div class="lab__panel">
             <p class="lab__status" id="labStatus">
               <span class="lab__dot" aria-hidden="true"></span>
-              <span id="labStatusText" role="status" aria-live="polite">MODEL READY — AWAITING TRAINING</span>
+              <span id="labStatusText" role="status" aria-live="polite">MODEL READY · AWAITING TRAINING</span>
             </p>
             <div class="lab__row">
               <span class="mono">Epoch</span>
@@ -1098,7 +1253,7 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
               <div><dt>Learning rate</dt><dd id="labLr">3.0e-3</dd></div>
             </dl>
             <button class="lab__btn" id="trainBtn" type="button">Train for Skills</button>
-            <p class="lab__note">A visual simulation — no model is trained in your browser.</p>
+            <p class="lab__note">A visual simulation. No model is trained in your browser.</p>
           </div>
         </div>
         <div class="lab__drawer" id="skillDrawer">
@@ -1193,7 +1348,7 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
           </div>
           <h3>ThinkAlpha</h3>
           <p class="featured__sub">Extracting alpha from unstructured data</p>
-          <p class="featured__desc">A hybrid RAG + agentic neural pipeline that pulls alpha signals out of unstructured financial data — SEC filings, earnings transcripts and news — and tests them the way a quant desk would.</p>
+          <p class="featured__desc">A hybrid RAG + agentic neural pipeline that pulls alpha signals out of unstructured financial data (SEC filings, earnings transcripts and news) and tests them the way a quant desk would.</p>
           <ul class="feature-list">
             <li>Agentic retrieval over filings, transcripts &amp; news</li>
             <li>Point-in-time validation to keep look-ahead bias out</li>
@@ -1204,50 +1359,156 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
           </ul>
         </div>
         <div class="featured__visual">
+          <div class="dash" role="img" aria-label="ThinkAlpha research workbench schematic showing multi-source ingestion across SEC filings, transcripts and news, agentic RAG pipeline topology, factor evidence breakdown and point-in-time validation checks">
+            <div class="dash__top">
+              <span class="dash__live">ThinkAlpha // Research Workbench</span>
+              <span class="dash__pill">PIT-Locked · Multi-Agent</span>
+            </div>
+            <div class="dash__sources">
+              <div class="dash__src">
+                <b>01 · SEC Filings</b>
+                <span>10-K · 10-Q · 8-K</span>
+              </div>
+              <div class="dash__src">
+                <b>02 · Transcripts</b>
+                <span>Prepared &amp; Q&amp;A</span>
+              </div>
+              <div class="dash__src">
+                <b>03 · News Wire</b>
+                <span>Timestamped corpus</span>
+              </div>
+            </div>
+            <div class="dash__body">
+              <div class="dash__pane">
+                <div class="dash__label"><span>Evidence Decomposition</span><b>Weights</b></div>
+                <div class="dash__bars">
+                  <div class="dash__bar-row"><span>Filing Delta</span><span class="dash__track"><i style="--w:84%;--bd:.12s"></i></span><em>0.84</em></div>
+                  <div class="dash__bar-row"><span>Guidance Tone</span><span class="dash__track"><i style="--w:72%;--bd:.20s"></i></span><em>0.72</em></div>
+                  <div class="dash__bar-row"><span>Risk Factor</span><span class="dash__track"><i style="--w:64%;--bd:.28s"></i></span><em>0.64</em></div>
+                  <div class="dash__bar-row"><span>News Catalyst</span><span class="dash__track"><i style="--w:51%;--bd:.36s"></i></span><em>0.51</em></div>
+                </div>
+                <div class="dash__metrics">
+                  <div class="dash__kpi dash__kpi--lime"><span>IC / Rank</span><b>Calibrated</b></div>
+                  <div class="dash__kpi"><span>Sharpe / Risk</span><b>OOS Audited</b></div>
+                  <div class="dash__kpi"><span>Market Beta</span><b>Neutralised</b></div>
+                  <div class="dash__kpi dash__kpi--lime"><span>Look-Ahead</span><b>Zero Bias</b></div>
+                </div>
+              </div>
+              <div class="dash__pane">
+                <div class="dash__label"><span>Agent Topology</span><b>Hybrid RAG</b></div>
+                <svg class="dash__dag" viewBox="0 0 220 84" fill="none" aria-hidden="true">
+                  <path d="M50 13C67 13 67 42 84 42M50 42H84M50 71C67 71 67 42 84 42M126 42H144M182 42H196" stroke="rgba(242,240,233,.18)" stroke-width="1"/>
+                  <path class="dag-flow" d="M50 13C67 13 67 42 84 42M50 42H84M50 71C67 71 67 42 84 42M126 42H144M182 42H196"/>
+                  <rect x="2" y="4" width="48" height="18" rx="4" fill="#111315" stroke="rgba(242,240,233,.22)"/>
+                  <rect x="2" y="33" width="48" height="18" rx="4" fill="#111315" stroke="rgba(242,240,233,.22)"/>
+                  <rect x="2" y="62" width="48" height="18" rx="4" fill="#111315" stroke="rgba(242,240,233,.22)"/>
+                  <text x="26" y="16" text-anchor="middle" fill="#A3A39C" font-family="JetBrains Mono,monospace" font-size="7">FILINGS</text>
+                  <text x="26" y="45" text-anchor="middle" fill="#A3A39C" font-family="JetBrains Mono,monospace" font-size="7">CALLS</text>
+                  <text x="26" y="74" text-anchor="middle" fill="#A3A39C" font-family="JetBrains Mono,monospace" font-size="7">NEWS</text>
+                  <rect x="84" y="29" width="42" height="26" rx="5" fill="#111315" stroke="rgba(200,241,105,.45)"/>
+                  <text x="105" y="45" text-anchor="middle" fill="#F2F0E9" font-family="JetBrains Mono,monospace" font-size="7.5">RAG</text>
+                  <rect x="144" y="29" width="38" height="26" rx="5" fill="#111315" stroke="rgba(200,241,105,.45)"/>
+                  <text x="163" y="45" text-anchor="middle" fill="#F2F0E9" font-family="JetBrains Mono,monospace" font-size="7.5">PIT</text>
+                  <circle cx="206" cy="42" r="10" fill="rgba(200,241,105,.12)" stroke="#C8F169" stroke-width="1.2"/>
+                  <text x="206" y="45.5" text-anchor="middle" fill="#C8F169" font-family="Instrument Serif,serif" font-style="italic" font-size="11">α</text>
+                </svg>
+                <div class="dash__trace">
+                  <div class="dash__line" style="--td:.18s"><i>&gt;</i><span>retriever: parsed 10-K Item 7A</span></div>
+                  <div class="dash__line" style="--td:.28s"><i>&gt;</i><span>pit-guard: timestamp cut verified</span></div>
+                  <div class="dash__line" style="--td:.38s"><i>&gt;</i><span>critic: cross-source citations ok</span></div>
+                  <div class="dash__line" style="--td:.48s"><i>&gt;</i><span>scorer: IC / Sharpe / beta logged</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="dash__foot">
+              <div class="dash__mix" aria-hidden="true">
+                <span style="width:44%;background:#C8F169"></span>
+                <span style="width:34%;background:rgba(200,241,105,.45)"></span>
+                <span style="width:22%;background:rgba(242,240,233,.25)"></span>
+              </div>
+              <div class="dash__foot-meta">
+                <span>Corpus mix: Filings · Transcripts · News</span>
+                <b>Quant Research Desk</b>
+              </div>
+            </div>
+          </div>
+          <p class="chart-cap" style="padding-inline:2px"><span>Schematic architecture · not live data</span><span>Research build</span></p>
+        </div>
+      </article>
+
+      <article class="featured reveal" data-spotlight>
+        <div>
+          <div class="featured__meta">
+            <span class="badge badge--steady">Transformer v2</span>
+            <span class="idx">02 / Predictive AI</span>
+          </div>
+          <h3>Aurelius</h3>
+          <p class="featured__sub">Stock price movement prediction</p>
+          <p class="featured__desc">Reads real-time Google News sentiment to forecast stock movement. The core was rebuilt on a Transformer architecture, replacing the original LSTM and adding convolutional layers for local pattern capture.</p>
+          <ul class="feature-list">
+            <li>Real-time Google News headline &amp; sentiment ingestion</li>
+            <li>Rebuilt Transformer core replacing the original LSTM</li>
+            <li>Convolutional layers for local temporal pattern capture</li>
+            <li>65&ndash;85% average live signal confidence</li>
+          </ul>
+          <ul class="tags">
+            <li>NLP</li><li>Sentiment</li><li>Transformers</li><li>Conv1D</li>
+          </ul>
+        </div>
+        <div class="featured__visual">
           <div class="chart-card">
-            <svg viewBox="0 0 480 300" fill="none" role="img" aria-label="Schematic chart of a signal rising out of noise">
+            <svg viewBox="0 0 480 264" fill="none" role="img" aria-label="Schematic chart showing Google News sentiment impulses feeding into a Transformer and Conv1D stock movement forecast">
               <defs>
-                <linearGradient id="alphaFill" x1="0" y1="0" x2="0" y2="1">
+                <linearGradient id="aureliusFill" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stop-color="#C8F169" stop-opacity=".22"/>
                   <stop offset="100%" stop-color="#C8F169" stop-opacity="0"/>
                 </linearGradient>
               </defs>
               <g stroke="rgba(242,240,233,.07)">
-                <path d="M40 40H456"/><path d="M40 100H456"/><path d="M40 160H456"/><path d="M40 220H456"/><path d="M40 280H456"/>
-                <path d="M40 40V280"/><path d="M144 40V280"/><path d="M248 40V280"/><path d="M352 40V280"/><path d="M456 40V280"/>
+                <path d="M36 42H456"/><path d="M36 86H456"/><path d="M36 130H456"/><path d="M36 174H456"/>
+                <path d="M36 42V174"/><path d="M141 42V174"/><path d="M246 42V174"/><path d="M351 42V174"/><path d="M456 42V174"/>
               </g>
-              <path class="chart-area" d="M40 244C80 240 110 236 144 228S200 244 248 214S312 176 352 140S410 116 456 96V280H40Z" fill="url(#alphaFill)"/>
-              <path class="chart-line" pathLength="1" d="M40 244C80 240 110 236 144 228S200 244 248 214S312 176 352 140S410 116 456 96" stroke="#C8F169" stroke-width="2" stroke-linecap="round"/>
-              <path class="chart-noise" d="M40 262C90 268 120 250 168 258S236 244 288 250S372 232 456 240" stroke="rgba(242,240,233,.26)" stroke-width="1.2" stroke-dasharray="4 5"/>
-              <circle class="chart-dot" cx="456" cy="96" r="4" fill="#C8F169"/>
-              <circle class="chart-ring" cx="456" cy="96" r="9" stroke="rgba(200,241,105,.35)"/>
-              <text x="40" y="28" fill="rgba(242,240,233,.4)" font-family="JetBrains Mono,monospace" font-size="9" letter-spacing="1.4">SIGNAL VS. NOISE</text>
-              <text x="420" y="296" fill="rgba(242,240,233,.32)" font-family="JetBrains Mono,monospace" font-size="9">t →</text>
+              <path class="chart-area" d="M36 146C74 142 104 134 141 138S204 108 246 114S310 86 351 90S412 64 456 54V174H36Z" fill="url(#aureliusFill)"/>
+              <path class="chart-noise" d="M36 150C88 148 124 144 176 149S258 139 314 142S388 134 456 136" stroke="rgba(242,240,233,.26)" stroke-width="1.2" stroke-dasharray="4 5"/>
+              <path class="chart-line" pathLength="1" d="M36 146C74 142 104 134 141 138S204 108 246 114S310 86 351 90S412 64 456 54" stroke="#C8F169" stroke-width="2" stroke-linecap="round"/>
+              <circle class="chart-dot" cx="456" cy="54" r="4" fill="#C8F169"/>
+              <circle class="chart-ring" cx="456" cy="54" r="9" stroke="rgba(200,241,105,.35)"/>
+              <line x1="36" y1="220" x2="456" y2="220" stroke="rgba(242,240,233,.14)"/>
+              <g class="chart-bars">
+                <rect x="44" y="204" width="12" height="16" rx="2" fill="rgba(200,241,105,.45)" style="--bd:.18s"/>
+                <rect x="70" y="208" width="12" height="12" rx="2" fill="rgba(200,241,105,.38)" style="--bd:.21s"/>
+                <rect x="96" y="198" width="12" height="22" rx="2" fill="rgba(200,241,105,.65)" style="--bd:.24s"/>
+                <rect class="is-neg" x="122" y="220" width="12" height="11" rx="2" fill="rgba(242,240,233,.22)" style="--bd:.27s"/>
+                <rect x="148" y="206" width="12" height="14" rx="2" fill="rgba(200,241,105,.48)" style="--bd:.30s"/>
+                <rect x="174" y="192" width="12" height="28" rx="2" fill="#C8F169" style="--bd:.33s"/>
+                <rect x="200" y="196" width="12" height="24" rx="2" fill="rgba(200,241,105,.72)" style="--bd:.36s"/>
+                <rect class="is-neg" x="226" y="220" width="12" height="13" rx="2" fill="rgba(242,240,233,.24)" style="--bd:.39s"/>
+                <rect x="252" y="202" width="12" height="18" rx="2" fill="rgba(200,241,105,.6)" style="--bd:.42s"/>
+                <rect x="278" y="190" width="12" height="30" rx="2" fill="#C8F169" style="--bd:.45s"/>
+                <rect x="304" y="199" width="12" height="21" rx="2" fill="rgba(200,241,105,.7)" style="--bd:.48s"/>
+                <rect class="is-neg" x="330" y="220" width="12" height="10" rx="2" fill="rgba(242,240,233,.2)" style="--bd:.51s"/>
+                <rect x="356" y="204" width="12" height="16" rx="2" fill="rgba(200,241,105,.55)" style="--bd:.54s"/>
+                <rect x="382" y="191" width="12" height="29" rx="2" fill="#C8F169" style="--bd:.57s"/>
+                <rect x="408" y="195" width="12" height="25" rx="2" fill="rgba(200,241,105,.78)" style="--bd:.60s"/>
+                <rect x="434" y="187" width="12" height="33" rx="2" fill="#C8F169" style="--bd:.63s"/>
+              </g>
+              <text x="36" y="28" fill="rgba(242,240,233,.4)" font-family="JetBrains Mono,monospace" font-size="9" letter-spacing="1.4">SENTIMENT IMPULSE → MOVEMENT</text>
+              <text x="36" y="252" fill="rgba(242,240,233,.34)" font-family="JetBrains Mono,monospace" font-size="8.5" letter-spacing="1.1">GOOGLE NEWS SENTIMENT</text>
+              <text x="424" y="252" fill="rgba(242,240,233,.32)" font-family="JetBrains Mono,monospace" font-size="9">t →</text>
             </svg>
-            <div class="chart-cap"><span>Schematic <i>·</i> point-in-time</span><b>Out-of-sample</b></div>
+            <div class="aurelius-stages">
+              <div class="aurelius-stage"><span>01 · Input</span><b>Google News</b></div>
+              <div class="aurelius-stage"><span>02 · Backbone</span><b>Conv1D + Transformer</b></div>
+              <div class="aurelius-stage aurelius-stage--lime"><span>03 · Confidence</span><b>65–85% Live Signal</b></div>
+            </div>
+            <div class="chart-cap"><span>Rebuilt from LSTM <i>·</i> Attention</span><b>65–85% confidence</b></div>
           </div>
-          <p class="chart-cap" style="padding-inline:2px"><span>Not live performance data</span><span>Research build</span></p>
+          <p class="chart-cap" style="padding-inline:2px"><span>Schematic · real-time news feed</span><span>Predictive build</span></p>
         </div>
       </article>
 
       <div class="work-grid">
         <article class="card reveal" data-spotlight>
-          <div class="card__top">
-            <span class="card__num">02</span>
-            <svg class="card__glyph" viewBox="0 0 96 34" fill="none" aria-hidden="true">
-              <path class="glyph-draw" pathLength="1" d="M2 28L14 24L24 26L34 16L44 20L56 11L68 14L80 6L94 4" stroke="rgba(200,241,105,.85)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle class="glyph-dot" cx="94" cy="4" r="2.2" fill="#C8F169"/>
-              <line x1="2" y1="32" x2="94" y2="32" stroke="rgba(242,240,233,.14)"/>
-            </svg>
-          </div>
-          <h3>Aurelius</h3>
-          <p class="card__sub">Stock price movement prediction</p>
-          <p class="card__desc">Reads real-time Google News sentiment to forecast stock movement. The core was rebuilt on a Transformer architecture, replacing the original LSTM and adding convolutional layers for local pattern capture.</p>
-          <div class="card__metric"><b>65–85%</b><span>Average live signal confidence</span></div>
-          <ul class="tags"><li>NLP</li><li>Sentiment</li><li>Transformers</li></ul>
-        </article>
-
-        <article class="card reveal" style="--d:80ms" data-spotlight>
           <div class="card__top">
             <span class="card__num">03</span>
             <svg class="card__glyph" viewBox="0 0 96 34" aria-hidden="true">
@@ -1263,12 +1524,12 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
           </div>
           <h3>EstateVision</h3>
           <p class="card__sub">Property price predictor</p>
-          <p class="card__desc">A regression pipeline trained across 40 areas of Indore, forecasting property prices 5, 7 and 10 years out — then classifying each area into growth categories.</p>
+          <p class="card__desc">A regression pipeline trained across 40 areas of Indore, forecasting property prices 5, 7 and 10 years out, then classifying each area into growth categories.</p>
           <div class="card__metric"><b>R² 0.94 · 90%+</b><span>Regression / classification</span></div>
           <ul class="tags"><li>Regression</li><li>Forecasting</li><li>Indore</li></ul>
         </article>
 
-        <article class="card reveal" style="--d:160ms" data-spotlight>
+        <article class="card reveal" style="--d:80ms" data-spotlight>
           <div class="card__top">
             <span class="card__num">04</span>
             <svg class="card__glyph glyph-bars" viewBox="0 0 96 34" aria-hidden="true">
@@ -1300,7 +1561,7 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
           <h2 class="display" id="exp-title">A short, <em>sharp trajectory.</em></h2>
         </div>
         <div class="reveal" style="--d:80ms">
-          <p class="copy" style="max-width:42ch">Research, industry and open source — three different pressures that taught me how to ship.</p>
+          <p class="copy" style="max-width:42ch">Research, industry and open source: three different pressures that taught me how to ship.</p>
         </div>
       </div>
 
@@ -1340,7 +1601,7 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
           <div>
             <h3>Tech Contributor <span>GSSOC&rsquo;25</span></h3>
             <p class="tli__org">GirlScript Summer of Code</p>
-            <p class="body">Contributed to open-source projects as part of India&rsquo;s largest open-source program — working in unfamiliar codebases, reviewing feedback and shipping focused fixes.</p>
+            <p class="body">Contributed to open-source projects as part of India&rsquo;s largest open-source program, working in unfamiliar codebases, reviewing feedback and shipping focused fixes.</p>
           </div>
         </li>
       </ol>
@@ -1432,17 +1693,19 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
           </div>
           <div class="beyond-grid">
         <article class="creative" data-spotlight>
+          <span class="creative__ink" aria-hidden="true"></span>
           <span class="mono">Words on the beat</span>
           <h3>Rapping</h3>
-          <blockquote>“I weave words into magnificent lines that make up a verse — and the beat goes fine.”</blockquote>
+          <blockquote>“I weave words into magnificent lines that make up a verse, and the beat goes fine.”</blockquote>
           <p>Rhythm, wordplay and timing, practised the same way I approach models: iterate, listen, cut what doesn&rsquo;t hit.</p>
           <img class="creative__icon creative__icon--headphone" src="headphone_icon.png" alt="Headphones icon" width="96" height="96" loading="lazy" decoding="async">
         </article>
 
         <article class="creative" data-spotlight>
+          <span class="creative__ink" aria-hidden="true"></span>
           <span class="mono">Philosophy meets emotion</span>
           <h3>Writing &amp; poetry</h3>
-          <blockquote>“Poetry is how I train a model on the human soul — finding the patterns language can&rsquo;t compute.”</blockquote>
+          <blockquote>“Poetry is how I train a model on the human soul, finding the patterns language can&rsquo;t compute.”</blockquote>
           <p>Long-form writing and verse about ambition, doubt and the quiet parts of being alive. The opposite of a benchmark.</p>
           <img class="creative__icon creative__icon--pen" src="pen_icon.jpg" alt="Writing quill pen icon" width="82" height="124" loading="lazy" decoding="async">
         </article>
@@ -1450,15 +1713,8 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
         </div>
       </div>
       <div class="ink" id="ink" aria-hidden="true">
-        <span class="ink__paper"></span>
-        <span class="ink__ink"></span>
-        <span class="ink__drop" style="--dx:-72px;--dy:-42px;--sz:5px;--dd:.16s"></span>
-        <span class="ink__drop" style="--dx:48px;--dy:-66px;--sz:4px;--dd:.22s"></span>
-        <span class="ink__drop" style="--dx:86px;--dy:18px;--sz:6px;--dd:.28s"></span>
-        <span class="ink__drop" style="--dx:-38px;--dy:62px;--sz:4px;--dd:.34s"></span>
-        <span class="ink__drop" style="--dx:24px;--dy:88px;--sz:3px;--dd:.4s"></span>
-        <span class="ink__ripple"></span>
-        <span class="ink__ripple ink__ripple--b"></span>
+        <span class="ink__ring"></span>
+        <span class="ink__ring ink__ring--b"></span>
       </div>
     </div>
   </section>
@@ -1770,12 +2026,12 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
     function clearInk(){
       inkTimers.forEach(clearTimeout);
       inkTimers = [];
-      ink.classList.remove("is-live", "is-fading");
+      ink.classList.remove("is-live");
     }
-    function showUnlocked(instant){
+    function showUnlocked(){
       unlocked = true;
+      void content.offsetWidth;
       section.classList.add("is-unlocked");
-      if (instant) section.classList.add("is-instant");
       bar.hidden = false;
       setA11y(false);
     }
@@ -1796,30 +2052,26 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
       input.removeAttribute("aria-invalid");
       input.disabled = true;
       submit.disabled = true;
-      try { sessionStorage.setItem(STORE_KEY, "1"); } catch (e) {}
 
       if (!reduce) {
         var host = ink.parentElement.getBoundingClientRect();
         var target = submit.getBoundingClientRect();
-        var x = target.left - host.left + target.width * 0.72;
+        var x = target.left - host.left + target.width / 2;
         var y = target.top - host.top + target.height / 2;
         ink.style.setProperty("--ox", x + "px");
         ink.style.setProperty("--oy", y + "px");
-        ink.style.setProperty("--ox2", (x + 46) + "px");
-        ink.style.setProperty("--oy2", (y - 34) + "px");
         ink.classList.add("is-live");
-        inkTimers.push(setTimeout(function(){ ink.classList.add("is-fading"); }, 1000));
-        inkTimers.push(setTimeout(function(){ ink.classList.remove("is-live", "is-fading"); }, 1900));
+        inkTimers.push(setTimeout(function(){ ink.classList.remove("is-live"); }, 650));
       }
 
-      showUnlocked(false);
+      showUnlocked();
       form.reset();
       setTimeout(function(){
         var active = document.activeElement;
         if (active === document.body || active === input || active === submit) {
           relock.focus({preventScroll: true});
         }
-      }, reduce ? 0 : 1500);
+      }, reduce ? 0 : 750);
     }
 
     form.addEventListener("submit", function(e){
@@ -1840,9 +2092,8 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
 
     relock.addEventListener("click", function(){
       clearInk();
-      try { sessionStorage.removeItem(STORE_KEY); } catch (e) {}
       unlocked = false;
-      section.classList.remove("is-unlocked", "is-instant");
+      section.classList.remove("is-unlocked");
       bar.hidden = true;
       form.reset();
       input.disabled = false;
@@ -1855,15 +2106,10 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
       setTimeout(function(){ input.focus({preventScroll: true}); }, reduce ? 0 : 260);
     });
 
-    var saved = false;
-    try { saved = sessionStorage.getItem(STORE_KEY) === "1"; } catch (e) {}
-    if (saved) {
-      showUnlocked(true);
-    } else {
-      section.classList.remove("is-unlocked", "is-instant");
-      bar.hidden = true;
-      setA11y(true);
-    }
+    try { sessionStorage.removeItem(STORE_KEY); } catch (e) {}
+    section.classList.remove("is-unlocked");
+    bar.hidden = true;
+    setA11y(true);
   }
 })();
 </script>
@@ -1873,8 +2119,7 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* portrait loading state */
-  var portrait = document.querySelector(".portrait");
-  if (portrait) {
+  document.querySelectorAll(".portrait").forEach(function(portrait){
     var pImg = portrait.querySelector("img");
     var markLoaded = function(){ portrait.classList.add("is-loaded"); };
     if (!pImg || (pImg.complete && pImg.naturalWidth > 0)) markLoaded();
@@ -1882,7 +2127,7 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
       pImg.addEventListener("load", markLoaded, {once:true});
       pImg.addEventListener("error", markLoaded, {once:true});
     }
-  }
+  });
 
   /* scroll progress + nav state (rAF-throttled) */
   var nav = document.getElementById("nav");
