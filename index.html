@@ -6,6 +6,7 @@
 <title>Aditya Bilgaiyan — Machine Learning Engineer</title>
 <meta name="description" content="Aditya Bilgaiyan is a machine learning engineer in Jaipur, India, working across financial ML, deep learning, NLP and LLMs — with end-to-end projects in alpha research, stock forecasting, real estate pricing and credit risk.">
 <meta name="theme-color" content="#08090A">
+<script>document.documentElement.classList.add("js");</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Aditya Bilgaiyan — Machine Learning Engineer">
 <meta property="og:description" content="Financial ML, deep learning and LLMs. Building intelligent systems from data to deployment.">
@@ -380,6 +381,101 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
   .skills:hover .skill.in:not(:hover){opacity:.55}
 }
 
+/* toolkit — training console (interactive) */
+.lab{margin-top:clamp(20px,2.6vw,30px)}
+.lab__console{display:none}
+.js .lab__console{
+  position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(16px,2.2vw,26px);padding:clamp(14px,1.9vw,20px);overflow:hidden;
+  border:1px solid var(--line);border-radius:22px;
+  background:linear-gradient(150deg,rgba(200,241,105,.05),transparent 46%),var(--ink-3);
+  box-shadow:0 34px 70px -56px rgba(0,0,0,.95);
+}
+.lab__viz{
+  position:relative;display:flex;flex-direction:column;min-height:252px;overflow:hidden;
+  border:1px solid var(--line);border-radius:14px;background:#0A0B0C;
+}
+.lab__viz::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;
+  background-image:linear-gradient(to right,rgba(242,240,233,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(242,240,233,.04) 1px,transparent 1px);
+  background-size:38px 38px;
+  mask-image:radial-gradient(80% 80% at 50% 50%,#000,transparent 92%);
+  -webkit-mask-image:radial-gradient(80% 80% at 50% 50%,#000,transparent 92%);
+}
+.lab__viz-head,.lab__viz-foot{
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 13px;font-family:var(--mono);font-size:.53rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);
+}
+.lab__viz-head{border-bottom:1px solid var(--line)}
+.lab__viz-tag{color:rgba(200,241,105,.62)}
+.lab__viz-foot{border-top:1px solid var(--line)}
+.lab__viz-foot span{display:inline-flex;align-items:center;gap:6px}
+.lab__viz-foot i{width:4px;height:4px;background:var(--lime);opacity:.5}
+.net{display:block;flex:1;width:100%;height:auto;min-height:0;padding:4px}
+.net__link{stroke:rgba(242,240,233,.09);stroke-width:1}
+.net__link--flow{stroke:rgba(200,241,105,.55);stroke-width:1;stroke-linecap:round;stroke-dasharray:2 20;opacity:0;transition:opacity .45s}
+.net.is-training .net__link--flow{opacity:1;animation:netFlow 1.5s linear infinite;animation-delay:var(--fd,0s)}
+@keyframes netFlow{from{stroke-dashoffset:0}to{stroke-dashoffset:-44}}
+.net__node{fill:#0A0B0C;stroke:rgba(242,240,233,.32);stroke-width:1;transition:fill .45s,stroke .45s}
+.net__halo{fill:rgba(200,241,105,0);transition:fill .5s}
+.net__layer.is-hot .net__node{fill:var(--lime);stroke:var(--lime)}
+.net__layer.is-hot .net__halo{fill:rgba(200,241,105,.15)}
+.net.is-complete .net__node{fill:var(--lime);stroke:var(--lime)}
+.net.is-complete .net__halo{fill:rgba(200,241,105,.08)}
+.net__pulse{fill:var(--lime);opacity:0}
+.lab__panel{display:flex;flex-direction:column;justify-content:center;gap:13px;padding:clamp(4px,1vw,10px)}
+.lab__status{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);line-height:1.6}
+.lab__dot{flex:none;width:6px;height:6px;border-radius:50%;background:var(--dim);transition:background .3s,box-shadow .3s}
+.lab__status.is-training .lab__dot{background:var(--lime);animation:livePulse 1.6s cubic-bezier(.4,0,.2,1) infinite}
+.lab__status.is-done{color:var(--lime)}
+.lab__status.is-done .lab__dot{background:var(--lime);box-shadow:0 0 0 4px rgba(200,241,105,.14)}
+.lab__row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.lab__row .mono{font-size:.55rem;color:var(--dim)}
+.lab__epoch{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;color:var(--dim)}
+.lab__epoch b{font-family:var(--serif);font-size:clamp(1.8rem,3.2vw,2.45rem);font-weight:400;line-height:1;letter-spacing:-.02em;color:var(--paper);font-variant-numeric:tabular-nums;transition:color .3s}
+.lab__console.is-done .lab__epoch b{color:var(--lime)}
+.lab__bar{position:relative;height:5px;border-radius:99px;background:rgba(242,240,233,.08);overflow:hidden}
+.lab__bar i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(200,241,105,.5),var(--lime));transform:scaleX(0);transform-origin:0 50%;box-shadow:0 0 12px rgba(200,241,105,.4);will-change:transform}
+.lab__bar::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(90deg,transparent 0 calc(5% - 1px),rgba(8,9,10,.5) calc(5% - 1px) 5%)}
+.lab__metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:1px 0;border-block:1px solid var(--line)}
+.lab__metrics>div{padding:11px 0 10px 12px;border-left:1px solid var(--line);min-width:0}
+.lab__metrics>div:first-child{padding-left:0;border-left:0}
+.lab__metrics dt{font-family:var(--mono);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.lab__metrics dd{margin:5px 0 0;font-family:var(--mono);font-size:clamp(.8rem,1.3vw,.95rem);letter-spacing:.01em;color:var(--paper);font-variant-numeric:tabular-nums;transition:color .3s;white-space:nowrap}
+.lab__console.is-done .lab__metrics dd{color:var(--lime)}
+.lab__btn{
+  display:inline-flex;align-items:center;justify-content:center;width:100%;padding:14px 20px;border-radius:999px;
+  background:var(--lime);color:#0A0A0B;font-size:.79rem;font-weight:500;letter-spacing:.01em;
+  transition:background .3s,color .3s,box-shadow .35s,transform .3s var(--ease-out),opacity .3s;
+}
+.lab__btn:hover:not(:disabled){box-shadow:0 16px 34px -16px rgba(200,241,105,.75);transform:translateY(-1px)}
+.lab__btn:active:not(:disabled){transform:translateY(0) scale(.985)}
+.lab__btn:disabled{cursor:progress;background:rgba(200,241,105,.18);color:rgba(242,240,233,.7);box-shadow:none}
+.lab__btn.is-retrain{background:transparent;border:1px solid rgba(200,241,105,.5);color:var(--lime)}
+.lab__btn.is-retrain:hover{background:rgba(200,241,105,.09);border-color:var(--lime)}
+.lab__note{font-family:var(--mono);font-size:.53rem;letter-spacing:.07em;line-height:1.7;color:var(--dim);text-transform:uppercase}
+.lab__drawer{display:grid;grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .95s var(--ease-out),opacity .5s var(--ease-out),visibility .95s}
+.js .lab__drawer{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .95s var(--ease-out),opacity .5s var(--ease-out),visibility .95s}
+.lab__drawer>.skills{overflow:hidden;min-height:0;padding-top:clamp(18px,2.4vw,28px)}
+.lab__drawer.is-open{grid-template-rows:1fr;opacity:1;visibility:visible}
+.js .skill{opacity:0;transform:translateY(18px) scale(.992)}
+.lab__drawer.is-open .skill{
+  opacity:1;transform:none;
+  background:linear-gradient(90deg,rgba(200,241,105,.05),transparent 70%);
+  box-shadow:inset 0 0 0 1px rgba(200,241,105,.16);
+  transition:opacity .55s var(--ease-out),transform .7s var(--ease-out),background .45s var(--ease-out),box-shadow .45s var(--ease-out),border-color .35s;
+  transition-delay:calc(var(--i,0) * 65ms),calc(var(--i,0) * 65ms),calc(var(--i,0) * 65ms),calc(var(--i,0) * 65ms),0s;
+}
+.lab__drawer.is-open .skill:nth-child(1){--i:0}
+.lab__drawer.is-open .skill:nth-child(2){--i:1}
+.lab__drawer.is-open .skill:nth-child(3){--i:2}
+.lab__drawer.is-open .skill:nth-child(4){--i:3}
+.lab__drawer.is-open .skill:nth-child(5){--i:4}
+.lab__drawer.is-open .skill:nth-child(6){--i:5}
+.lab__drawer.is-open .skill:nth-child(7){--i:6}
+.lab__drawer.is-settled .skill{transition-delay:0s;background:transparent;box-shadow:none}
+.lab__drawer.is-open .skills:hover .skill:not(:hover){opacity:.55}
+
 /* work */
 .featured{
   position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(28px,4.5vw,60px);
@@ -602,6 +698,84 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
   box-shadow:0 18px 32px -6px rgba(0,0,0,.9),0 0 0 1px rgba(200,241,105,.25);
 }
 
+/* beyond — ink unlock (interactive) */
+.beyond .wrap{position:relative}
+.js .beyond__lock{display:grid;grid-template-rows:1fr;transition:grid-template-rows .8s var(--ease-out)}
+.no-js .beyond__lock{display:none}
+.beyond__lock-inner{overflow:hidden;min-height:0}
+.beyond.is-unlocked .beyond__lock{grid-template-rows:0fr;opacity:0;pointer-events:none;transition:grid-template-rows .8s var(--ease-out),opacity .45s ease}
+.beyond__content{display:grid;grid-template-rows:1fr;transition:grid-template-rows 1s var(--ease-out),opacity .6s ease}
+.js .beyond__content{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows 1s var(--ease-out),opacity .6s ease .1s,visibility 1s}
+.beyond__inner{overflow:hidden;min-height:0}
+.beyond.is-unlocked .beyond__content{grid-template-rows:1fr;opacity:1;visibility:visible}
+.unlock{
+  display:none;position:relative;flex-direction:column;gap:16px;isolation:isolate;overflow:hidden;
+  max-width:800px;padding:clamp(24px,4vw,42px);border:1px solid var(--line);border-radius:20px;
+  background:radial-gradient(520px 240px at 12% 0%,rgba(200,241,105,.06),transparent 62%),var(--ink-3);
+}
+.js .unlock{display:flex}
+.unlock::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(to right,rgba(242,240,233,.035) 1px,transparent 1px),linear-gradient(to bottom,rgba(242,240,233,.035) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(70% 80% at 80% 20%,#000,transparent 85%);
+  -webkit-mask-image:radial-gradient(70% 80% at 80% 20%,#000,transparent 85%);
+}
+.unlock__badge{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.53rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.unlock__badge svg{flex:none;color:var(--lime)}
+.unlock h3{font-family:var(--serif);font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.12;letter-spacing:-.01em;max-width:22ch}
+.unlock__sub{font-size:.84rem;line-height:1.72;color:var(--muted);max-width:48ch}
+.unlock__row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-top:2px}
+.unlock__field{display:flex;flex-direction:column;gap:7px;flex:1 1 230px;min-width:0}
+.unlock__field label{font-family:var(--mono);font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.unlock input{
+  width:100%;padding:13px 16px;border-radius:10px;border:1px solid var(--line-2);
+  background:rgba(8,9,10,.5);color:var(--paper);font:inherit;font-size:.92rem;letter-spacing:.03em;
+  transition:border-color .3s,background .3s,box-shadow .3s;
+}
+.unlock input::placeholder{color:rgba(163,163,156,.45)}
+.unlock input:hover{border-color:rgba(242,240,233,.28)}
+.unlock input:focus{border-color:rgba(200,241,105,.7);background:rgba(200,241,105,.04);box-shadow:0 0 0 3px rgba(200,241,105,.12)}
+.unlock.is-wrong input{border-color:rgba(240,138,122,.65)}
+.unlock.is-wrong .unlock__field{animation:shake .4s var(--ease)}
+@keyframes shake{0%,100%{transform:translateX(0)}18%{transform:translateX(-7px)}38%{transform:translateX(6px)}58%{transform:translateX(-4px)}78%{transform:translateX(2px)}}
+.unlock__btn{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;
+  background:var(--lime);color:#0A0A0B;font-size:.78rem;font-weight:500;letter-spacing:.01em;white-space:nowrap;
+  transition:background .3s,box-shadow .35s,transform .3s var(--ease-out),opacity .3s;
+}
+.unlock__btn:hover:not(:disabled){box-shadow:0 16px 34px -16px rgba(200,241,105,.7);transform:translateY(-1px)}
+.unlock__btn:active:not(:disabled){transform:translateY(0) scale(.985)}
+.unlock__btn:disabled{opacity:.55;cursor:progress}
+.unlock__hint{font-family:var(--serif);font-style:italic;font-size:1rem;line-height:1.5;color:var(--dim)}
+.unlock__err{min-height:1.1em;font-family:var(--mono);font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;color:#F08A7A;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s}
+.unlock__err.is-on{opacity:1;transform:none}
+.beyond__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(16px,2.2vw,22px);padding:10px 14px;border:1px solid rgba(200,241,105,.28);border-radius:10px;background:rgba(200,241,105,.045)}
+.beyond__bar[hidden]{display:none}
+.beyond__bar-state{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.beyond__bar-state i{flex:none;width:5px;height:5px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(200,241,105,.12)}
+.beyond__relock{font-family:var(--mono);font-size:.53rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:4px 0;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.beyond__relock:hover{color:var(--paper);border-color:var(--lime)}
+.ink{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden;opacity:1;visibility:hidden}
+.ink.is-live{visibility:visible}
+.ink.is-fading{opacity:0;transition:opacity .75s ease}
+.ink__paper,.ink__ink{position:absolute;inset:0;clip-path:circle(0 at var(--ox,50%) var(--oy,55%))}
+.ink__paper{background:radial-gradient(circle at 30% 20%,#FBFAF4,#E6E3D6 58%,#C6C3B4);transition:clip-path .9s var(--ease-out)}
+.ink__ink{background:radial-gradient(circle at 42% 32%,#0B0C0D,#050607 72%);transition:clip-path .85s cubic-bezier(.55,.03,.28,1) .1s}
+.ink.is-live .ink__paper{clip-path:circle(140% at var(--ox,50%) var(--oy,55%))}
+.ink.is-live .ink__ink{clip-path:circle(150% at var(--ox2,60%) var(--oy2,60%))}
+.ink__drop{position:absolute;left:var(--ox,50%);top:var(--oy,55%);width:var(--sz,6px);height:var(--sz,6px);border-radius:50%;background:#050607;opacity:0;transform:translate(-50%,-50%) scale(.35);transition:transform .95s cubic-bezier(.16,.8,.3,1) var(--dd,0s),opacity .35s var(--dd,0s)}
+.ink.is-live .ink__drop{opacity:.9;transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) scale(1)}
+.ink__ripple{position:absolute;left:var(--ox,50%);top:var(--oy,55%);width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;border:1px solid rgba(8,9,10,.4);opacity:0;transform:scale(.2);pointer-events:none}
+.ink.is-live .ink__ripple{animation:inkRipple 1.15s var(--ease-out) forwards}
+.ink.is-live .ink__ripple--b{animation-delay:.14s}
+@keyframes inkRipple{0%{opacity:0;transform:scale(.2)}30%{opacity:.5}100%{opacity:0;transform:scale(3.4)}}
+.beyond.is-unlocked .beyond-grid .creative{animation:inkCard .9s var(--ease-out) both}
+.beyond.is-unlocked .beyond-grid .creative:nth-child(1){animation-delay:.5s}
+.beyond.is-unlocked .beyond-grid .creative:nth-child(2){animation-delay:.62s}
+.beyond.is-instant .beyond-grid .creative{animation:none}
+@keyframes inkCard{0%{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(12px)}100%{opacity:1;clip-path:inset(0);transform:none}}
+
 /* contact */
 .contact{padding-block:clamp(84px,12vw,150px) clamp(56px,7vw,84px)}
 .contact h2{
@@ -689,6 +863,9 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
   .reveal,.eyebrow::before,.tli__bullets li,.chart-area,.chart-noise,.chart-dot,.chart-ring,.glyph-dot,.glyph-matrix rect,.glyph-bars rect{opacity:1!important;transform:none!important}
   .chart-line,.glyph-draw,.copy-btn__ico--check path{stroke-dashoffset:0!important}
   .ticker__track,.portrait:not(.is-loaded){animation:none}
+  .lab__drawer.is-open .skill{transition-delay:0s!important;opacity:1!important;transform:none!important;background:none!important}
+  .beyond.is-unlocked .beyond-grid .creative{animation:none!important;opacity:1!important;clip-path:none!important;transform:none!important}
+  .unlock.is-wrong .unlock__field{animation:none!important}
 }
 
 /* responsive */
@@ -706,6 +883,8 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
   .panels{grid-template-columns:1fr}
   .beyond-grid{grid-template-columns:1fr}
   .contact__grid{grid-template-columns:1fr}
+  .js .lab__console{grid-template-columns:1fr}
+  .lab__viz{min-height:216px}
 }
 @media (max-width:900px){
   .nav__links,.nav__cta{display:none}
@@ -743,6 +922,9 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
   .creative__icon--headphone{width:74px;height:74px;right:16px;bottom:16px}
   .creative__icon--pen{width:64px;height:98px;right:16px;bottom:16px}
   .creative p{max-width:28ch}
+  .lab__metrics dd{font-size:.76rem}
+  .unlock__row{flex-direction:column;align-items:stretch}
+  .unlock__btn{width:100%}
   .toast{left:var(--pad);right:var(--pad);justify-content:center}
   .footer__in{font-size:.54rem}
 }
@@ -893,8 +1075,35 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
         </div>
       </div>
 
-      <div class="skills">
-        <div class="skill reveal">
+      <div class="lab" id="skillsLab">
+        <div class="lab__console">
+          <div class="lab__viz" aria-hidden="true">
+            <div class="lab__viz-head"><span>Neural encoder</span><span class="lab__viz-tag">Visual</span></div>
+            <svg class="net" id="netSvg" viewBox="0 0 420 240" aria-hidden="true"></svg>
+            <div class="lab__viz-foot"><span><i></i>Input 04</span><span><i></i>Hidden 05</span><span><i></i>Output 03</span></div>
+          </div>
+          <div class="lab__panel">
+            <p class="lab__status" id="labStatus">
+              <span class="lab__dot" aria-hidden="true"></span>
+              <span id="labStatusText" role="status" aria-live="polite">MODEL READY — AWAITING TRAINING</span>
+            </p>
+            <div class="lab__row">
+              <span class="mono">Epoch</span>
+              <span class="lab__epoch"><b id="labEpoch">0</b> / 20</span>
+            </div>
+            <div class="lab__bar" id="labBarWrap" role="progressbar" aria-label="Simulated training progress" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><i id="labBar"></i></div>
+            <dl class="lab__metrics">
+              <div><dt>Loss</dt><dd id="labLoss">—</dd></div>
+              <div><dt>Accuracy</dt><dd id="labAcc">—</dd></div>
+              <div><dt>Learning rate</dt><dd id="labLr">3.0e-3</dd></div>
+            </dl>
+            <button class="lab__btn" id="trainBtn" type="button">Train for Skills</button>
+            <p class="lab__note">A visual simulation — no model is trained in your browser.</p>
+          </div>
+        </div>
+        <div class="lab__drawer" id="skillDrawer">
+        <div class="skills">
+        <div class="skill">
           <span class="skill__num">01</span>
           <div>
             <h3 class="skill__title">Deep Learning</h3>
@@ -903,7 +1112,7 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
           <p class="skill__tags"><span>Keras</span><span class="d">/</span><span>PyTorch</span><span class="d">/</span><span>TensorFlow</span><span class="d">/</span><span>Diffusion</span><span class="d">/</span><span>GANs</span><span class="d">/</span><span>CNNs</span><span class="d">/</span><span>LSTMs</span></p>
           <span class="skill__arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
-        <div class="skill reveal" style="--d:40ms">
+        <div class="skill">
           <span class="skill__num">02</span>
           <div>
             <h3 class="skill__title">NLP &amp; LLMs</h3>
@@ -912,7 +1121,7 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
           <p class="skill__tags"><span>Transformers</span><span class="d">/</span><span>LangChain</span><span class="d">/</span><span>Gemini API</span><span class="d">/</span><span>HuggingFace</span></p>
           <span class="skill__arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
-        <div class="skill reveal" style="--d:80ms">
+        <div class="skill">
           <span class="skill__num">03</span>
           <div>
             <h3 class="skill__title">Financial ML</h3>
@@ -921,7 +1130,7 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
           <p class="skill__tags"><span>XGBoost</span><span class="d">/</span><span>Random Forest</span><span class="d">/</span><span>Sentiment NLP</span><span class="d">/</span><span>Time Series</span></p>
           <span class="skill__arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
-        <div class="skill reveal" style="--d:120ms">
+        <div class="skill">
           <span class="skill__num">04</span>
           <div>
             <h3 class="skill__title">ML Engineering</h3>
@@ -930,7 +1139,7 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
           <p class="skill__tags"><span>Scikit-learn</span><span class="d">/</span><span>Streamlit</span><span class="d">/</span><span>Oracle OCI</span><span class="d">/</span><span>MySQL</span><span class="d">/</span><span>ML Mathematics</span></p>
           <span class="skill__arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
-        <div class="skill reveal" style="--d:160ms">
+        <div class="skill">
           <span class="skill__num">05</span>
           <div>
             <h3 class="skill__title">Quantum Computing</h3>
@@ -939,7 +1148,7 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
           <p class="skill__tags"><span>Qiskit</span><span class="d">/</span><span>Quantum Gates</span><span class="d">/</span><span>EPR &amp; GHZ States</span></p>
           <span class="skill__arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
-        <div class="skill reveal" style="--d:200ms">
+        <div class="skill">
           <span class="skill__num">06</span>
           <div>
             <h3 class="skill__title">Languages</h3>
@@ -948,7 +1157,7 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
           <p class="skill__tags"><span>Python</span><span class="d">/</span><span>C</span><span class="d">/</span><span>C++</span><span class="d">/</span><span>SQL</span></p>
           <span class="skill__arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
-        <div class="skill reveal" style="--d:240ms">
+        <div class="skill">
           <span class="skill__num">07</span>
           <div>
             <h3 class="skill__title">Cloud &amp; Tools</h3>
@@ -957,7 +1166,9 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
           <p class="skill__tags"><span>Oracle Cloud</span><span class="d">/</span><span>GitHub</span><span class="d">/</span><span>Open Source</span></p>
           <span class="skill__arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
-      </div>
+        </div><!-- /.skills -->
+        </div><!-- /.lab__drawer -->
+      </div><!-- /.lab -->
     </div>
   </section>
 
@@ -1191,8 +1402,36 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
         </div>
       </div>
 
-      <div class="beyond-grid">
-        <article class="creative reveal" data-spotlight>
+      <div class="beyond__lock" id="beyondLock">
+        <div class="beyond__lock-inner">
+          <form class="unlock" id="unlockForm" novalidate>
+            <p class="unlock__badge">
+              <svg width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true"><rect x="1" y="6" width="10" height="7" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M3.6 6V4.4a2.4 2.4 0 0 1 4.8 0V6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+              Sealed section · 05.1
+            </p>
+            <h3>What&rsquo;s mightier than the sword?</h3>
+            <p class="unlock__sub">Two verses and a beat are sealed in the dark. One word opens them.</p>
+            <div class="unlock__row">
+              <div class="unlock__field">
+                <label for="beyondAnswer">Your answer</label>
+                <input id="beyondAnswer" name="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type one word" aria-describedby="unlockHint">
+              </div>
+              <button class="unlock__btn" type="submit">Unlock Beyond Code</button>
+            </div>
+            <p class="unlock__hint" id="unlockHint">Some answers are written, not forged.</p>
+            <p class="unlock__err" id="unlockErr" role="alert"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="beyond__content" id="beyondContent">
+        <div class="beyond__inner">
+          <div class="beyond__bar" id="beyondBar" hidden>
+            <span class="beyond__bar-state" role="status" aria-live="polite"><i aria-hidden="true"></i>Beyond code unlocked</span>
+            <button class="beyond__relock" id="relockBtn" type="button">Lock again</button>
+          </div>
+          <div class="beyond-grid">
+        <article class="creative" data-spotlight>
           <span class="mono">Words on the beat</span>
           <h3>Rapping</h3>
           <blockquote>“I weave words into magnificent lines that make up a verse — and the beat goes fine.”</blockquote>
@@ -1200,13 +1439,26 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
           <img class="creative__icon creative__icon--headphone" src="headphone_icon.png" alt="Headphones icon" width="96" height="96" loading="lazy" decoding="async">
         </article>
 
-        <article class="creative reveal" style="--d:80ms" data-spotlight>
+        <article class="creative" data-spotlight>
           <span class="mono">Philosophy meets emotion</span>
           <h3>Writing &amp; poetry</h3>
           <blockquote>“Poetry is how I train a model on the human soul — finding the patterns language can&rsquo;t compute.”</blockquote>
           <p>Long-form writing and verse about ambition, doubt and the quiet parts of being alive. The opposite of a benchmark.</p>
           <img class="creative__icon creative__icon--pen" src="pen_icon.jpg" alt="Writing quill pen icon" width="82" height="124" loading="lazy" decoding="async">
         </article>
+          </div>
+        </div>
+      </div>
+      <div class="ink" id="ink" aria-hidden="true">
+        <span class="ink__paper"></span>
+        <span class="ink__ink"></span>
+        <span class="ink__drop" style="--dx:-72px;--dy:-42px;--sz:5px;--dd:.16s"></span>
+        <span class="ink__drop" style="--dx:48px;--dy:-66px;--sz:4px;--dd:.22s"></span>
+        <span class="ink__drop" style="--dx:86px;--dy:18px;--sz:6px;--dd:.28s"></span>
+        <span class="ink__drop" style="--dx:-38px;--dy:62px;--sz:4px;--dd:.34s"></span>
+        <span class="ink__drop" style="--dx:24px;--dy:88px;--sz:3px;--dd:.4s"></span>
+        <span class="ink__ripple"></span>
+        <span class="ink__ripple ink__ripple--b"></span>
       </div>
     </div>
   </section>
@@ -1274,9 +1526,350 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
 </div>
 
 <script>
+/* ==========================================================================
+   Interactive systems
+   1. #toolkit  — simulated neural-network training console that reveals skills
+   2. #beyond   — answer-gated ink reveal, remembered for the page session
+   Both are presentation-only: nothing is trained and no data leaves the page.
+   ========================================================================== */
 (function(){
   "use strict";
-  document.documentElement.classList.remove("no-js");
+  var root = document.documentElement;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Fall back to the static page if either system cannot initialise. */
+  try {
+    initTrainingConsole();
+    initBeyondUnlock();
+    root.classList.remove("no-js");
+  } catch (err) {
+    /* The head script added .js; drop it so the static fallback applies. */
+    root.classList.remove("js");
+  }
+
+  /* ---------- 1. skills training console ---------- */
+  function initTrainingConsole(){
+    var lab = document.getElementById("skillsLab");
+    if (!lab) return;
+    var svg = document.getElementById("netSvg");
+    var drawer = document.getElementById("skillDrawer");
+    var btn = document.getElementById("trainBtn");
+    var status = document.getElementById("labStatus");
+    var statusText = document.getElementById("labStatusText");
+    var epochEl = document.getElementById("labEpoch");
+    var bar = document.getElementById("labBar");
+    var barWrap = document.getElementById("labBarWrap");
+    var lossEl = document.getElementById("labLoss");
+    var accEl = document.getElementById("labAcc");
+    var lrEl = document.getElementById("labLr");
+    var consoleEl = lab.querySelector(".lab__console");
+    if (!svg || !drawer || !btn || !status || !consoleEl) return;
+
+    var NS = "http://www.w3.org/2000/svg";
+    var EPOCHS = 20;
+    var DURATION = 5200;
+    var layers = {
+      input: [[54, 40], [54, 90], [54, 140], [54, 190]],
+      hidden: [[208, 24], [208, 72], [208, 120], [208, 168], [208, 216]],
+      output: [[364, 78], [364, 132], [364, 186]]
+    };
+    var order = ["input", "hidden", "output"];
+    var layerEls = {};
+    var edges = [];
+    var pulses = [];
+
+    function make(tag, attrs, parent){
+      var n = document.createElementNS(NS, tag);
+      for (var k in attrs) {
+        if (Object.prototype.hasOwnProperty.call(attrs, k)) n.setAttribute(k, attrs[k]);
+      }
+      if (parent) parent.appendChild(n);
+      return n;
+    }
+
+    var linkG = make("g", {}, svg);
+    var nodeG = make("g", {}, svg);
+    var pulseG = make("g", {}, svg);
+
+    order.forEach(function(name){
+      var group = make("g", {"class": "net__layer net__layer--" + name}, nodeG);
+      layerEls[name] = group;
+      layers[name].forEach(function(pt){
+        make("circle", {"class": "net__halo", cx: pt[0], cy: pt[1], r: 8}, group);
+        make("circle", {"class": "net__node", cx: pt[0], cy: pt[1], r: 3}, group);
+      });
+    });
+
+    var linkCount = 0;
+    [["input", "hidden"], ["hidden", "output"]].forEach(function(pair){
+      layers[pair[0]].forEach(function(a){
+        layers[pair[1]].forEach(function(b){
+          make("line", {"class": "net__link", x1: a[0], y1: a[1], x2: b[0], y2: b[1]}, linkG);
+          make("line", {
+            "class": "net__link net__link--flow",
+            x1: a[0], y1: a[1], x2: b[0], y2: b[1],
+            style: "--fd:-" + ((linkCount * 0.11) % 1.5).toFixed(2) + "s"
+          }, linkG);
+          edges.push([a[0], a[1], b[0], b[1]]);
+          linkCount++;
+        });
+      });
+    });
+
+    for (var i = 0; i < 6; i++) {
+      pulses.push({
+        el: make("circle", {"class": "net__pulse", r: 2, cx: 0, cy: 0, opacity: 0}, pulseG),
+        edge: edges[(i * 7 + 3) % edges.length],
+        phase: i / 6
+      });
+    }
+
+    var running = false;
+    var rafId = 0;
+    var startedAt = 0;
+    var lastEpoch = -1;
+
+    function metricsAt(p){
+      return {
+        loss: 2.31 * Math.exp(-3.4 * p) + 0.041,
+        acc: (0.5 + 0.46 * (1 - Math.exp(-3.9 * p))) * 100,
+        lr: 0.003 * Math.pow(0.9, p * EPOCHS)
+      };
+    }
+    function fmtLoss(v){ return v.toFixed(v < 0.1 ? 3 : 2); }
+    function fmtLr(v){
+      var e = Math.floor(Math.log(v) / Math.LN10);
+      return (v / Math.pow(10, e)).toFixed(1) + "e" + e;
+    }
+    function setMetrics(m){
+      lossEl.textContent = fmtLoss(m.loss);
+      accEl.textContent = m.acc.toFixed(1) + "%";
+      lrEl.textContent = fmtLr(m.lr);
+    }
+    function setEpoch(n){
+      epochEl.textContent = n;
+      barWrap.setAttribute("aria-valuenow", String(n));
+    }
+    function heat(n){
+      order.forEach(function(name){ layerEls[name].classList.remove("is-hot"); });
+      layerEls[order[n % 3]].classList.add("is-hot");
+    }
+    function movePulses(elapsed){
+      pulses.forEach(function(p){
+        var t = ((elapsed / 1000) + p.phase) % 1;
+        var e = p.edge;
+        p.el.setAttribute("cx", (e[0] + (e[2] - e[0]) * t).toFixed(1));
+        p.el.setAttribute("cy", (e[1] + (e[3] - e[1]) * t).toFixed(1));
+        p.el.setAttribute("opacity", Math.sin(Math.PI * t).toFixed(2));
+      });
+    }
+    function frame(now){
+      if (!running) return;
+      var p = Math.min((now - startedAt) / DURATION, 1);
+      bar.style.transform = "scaleX(" + p + ")";
+      var epoch = Math.min(EPOCHS, Math.floor(p * EPOCHS));
+      if (epoch !== lastEpoch) {
+        lastEpoch = epoch;
+        setEpoch(epoch);
+        setMetrics(metricsAt(epoch / EPOCHS));
+        heat(epoch);
+      }
+      movePulses(now - startedAt);
+      if (p < 1) rafId = requestAnimationFrame(frame);
+      else completeTraining();
+    }
+    function startTraining(){
+      running = true;
+      lastEpoch = -1;
+      consoleEl.classList.remove("is-done");
+      status.classList.remove("is-done");
+      status.classList.add("is-training");
+      statusText.textContent = "TRAINING IN PROGRESS";
+      svg.classList.add("is-training");
+      svg.classList.remove("is-complete");
+      order.forEach(function(name){ layerEls[name].classList.remove("is-hot"); });
+      btn.disabled = true;
+      btn.textContent = "Training...";
+      btn.classList.remove("is-retrain");
+      drawer.classList.remove("is-open", "is-settled");
+      drawer.setAttribute("aria-hidden", "true");
+      drawer.setAttribute("inert", "");
+      setEpoch(0);
+      setMetrics(metricsAt(0));
+      bar.style.transform = "scaleX(0)";
+      if (reduce) { completeTraining(); return; }
+      rafId = requestAnimationFrame(function(now){
+        startedAt = now;
+        frame(now);
+      });
+    }
+    function completeTraining(){
+      running = false;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      bar.style.transform = "scaleX(1)";
+      setEpoch(EPOCHS);
+      setMetrics(metricsAt(1));
+      order.forEach(function(name){ layerEls[name].classList.add("is-hot"); });
+      svg.classList.remove("is-training");
+      svg.classList.add("is-complete");
+      status.classList.remove("is-training");
+      status.classList.add("is-done");
+      statusText.textContent = "TRAINING COMPLETE";
+      consoleEl.classList.add("is-done");
+      pulses.forEach(function(p){ p.el.setAttribute("opacity", "0"); });
+      btn.disabled = false;
+      btn.textContent = "Retrain";
+      btn.classList.add("is-retrain");
+      if (document.activeElement === document.body) btn.focus({preventScroll: true});
+      drawer.classList.add("is-open");
+      drawer.removeAttribute("inert");
+      drawer.removeAttribute("aria-hidden");
+      setTimeout(function(){ drawer.classList.add("is-settled"); }, reduce ? 0 : 1800);
+    }
+
+    drawer.setAttribute("aria-hidden", "true");
+    drawer.setAttribute("inert", "");
+    btn.addEventListener("click", function(){
+      if (running) return;
+      startTraining();
+    });
+  }
+
+  /* ---------- 2. Beyond Code answer gate + ink reveal ---------- */
+  function initBeyondUnlock(){
+    var section = document.getElementById("beyond");
+    var form = document.getElementById("unlockForm");
+    if (!section || !form) return;
+    var input = document.getElementById("beyondAnswer");
+    var err = document.getElementById("unlockErr");
+    var content = document.getElementById("beyondContent");
+    var lock = document.getElementById("beyondLock");
+    var bar = document.getElementById("beyondBar");
+    var relock = document.getElementById("relockBtn");
+    var ink = document.getElementById("ink");
+    var submit = form.querySelector(".unlock__btn");
+    if (!input || !err || !content || !lock || !bar || !relock || !ink || !submit) return;
+
+    var STORE_KEY = "portfolio.beyond.unlocked";
+    var inkTimers = [];
+    var unlocked = false;
+
+    function setA11y(locked){
+      if (locked) {
+        content.setAttribute("aria-hidden", "true");
+        content.setAttribute("inert", "");
+        lock.removeAttribute("aria-hidden");
+        lock.removeAttribute("inert");
+      } else {
+        lock.setAttribute("aria-hidden", "true");
+        lock.setAttribute("inert", "");
+        content.removeAttribute("aria-hidden");
+        content.removeAttribute("inert");
+      }
+    }
+    function clearInk(){
+      inkTimers.forEach(clearTimeout);
+      inkTimers = [];
+      ink.classList.remove("is-live", "is-fading");
+    }
+    function showUnlocked(instant){
+      unlocked = true;
+      section.classList.add("is-unlocked");
+      if (instant) section.classList.add("is-instant");
+      bar.hidden = false;
+      setA11y(false);
+    }
+    function reject(message){
+      err.textContent = message;
+      err.classList.add("is-on");
+      input.setAttribute("aria-invalid", "true");
+      form.classList.remove("is-wrong");
+      void form.offsetWidth; /* restart the shake once, on interaction only */
+      form.classList.add("is-wrong");
+      input.focus();
+      input.select();
+    }
+    function accept(){
+      clearInk();
+      err.classList.remove("is-on");
+      err.textContent = "";
+      input.removeAttribute("aria-invalid");
+      input.disabled = true;
+      submit.disabled = true;
+      try { sessionStorage.setItem(STORE_KEY, "1"); } catch (e) {}
+
+      if (!reduce) {
+        var host = ink.parentElement.getBoundingClientRect();
+        var target = submit.getBoundingClientRect();
+        var x = target.left - host.left + target.width * 0.72;
+        var y = target.top - host.top + target.height / 2;
+        ink.style.setProperty("--ox", x + "px");
+        ink.style.setProperty("--oy", y + "px");
+        ink.style.setProperty("--ox2", (x + 46) + "px");
+        ink.style.setProperty("--oy2", (y - 34) + "px");
+        ink.classList.add("is-live");
+        inkTimers.push(setTimeout(function(){ ink.classList.add("is-fading"); }, 1000));
+        inkTimers.push(setTimeout(function(){ ink.classList.remove("is-live", "is-fading"); }, 1900));
+      }
+
+      showUnlocked(false);
+      form.reset();
+      setTimeout(function(){
+        var active = document.activeElement;
+        if (active === document.body || active === input || active === submit) {
+          relock.focus({preventScroll: true});
+        }
+      }, reduce ? 0 : 1500);
+    }
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      if (unlocked) return;
+      var value = input.value.trim().toLowerCase();
+      if (!value) { reject("Type an answer first."); return; }
+      if (value === ["p", "e", "n"].join("")) accept();
+      else reject("That key doesn\u2019t fit. Try again.");
+    });
+    input.addEventListener("input", function(){
+      if (!err.classList.contains("is-on")) return;
+      err.classList.remove("is-on");
+      err.textContent = "";
+      input.removeAttribute("aria-invalid");
+    });
+    form.addEventListener("animationend", function(){ form.classList.remove("is-wrong"); });
+
+    relock.addEventListener("click", function(){
+      clearInk();
+      try { sessionStorage.removeItem(STORE_KEY); } catch (e) {}
+      unlocked = false;
+      section.classList.remove("is-unlocked", "is-instant");
+      bar.hidden = true;
+      form.reset();
+      input.disabled = false;
+      submit.disabled = false;
+      err.classList.remove("is-on");
+      err.textContent = "";
+      input.removeAttribute("aria-invalid");
+      form.classList.remove("is-wrong");
+      setA11y(true);
+      setTimeout(function(){ input.focus({preventScroll: true}); }, reduce ? 0 : 260);
+    });
+
+    var saved = false;
+    try { saved = sessionStorage.getItem(STORE_KEY) === "1"; } catch (e) {}
+    if (saved) {
+      showUnlocked(true);
+    } else {
+      section.classList.remove("is-unlocked", "is-instant");
+      bar.hidden = true;
+      setA11y(true);
+    }
+  }
+})();
+</script>
+<script>
+(function(){
+  "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* portrait loading state */
