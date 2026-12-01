@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aditya Bilgaiyan · Machine Learning Engineer</title>
-<meta name="description" content="Aditya Bilgaiyan is a machine learning engineer in Jaipur, India, working across financial ML, deep learning, NLP and LLMs, with end-to-end projects in alpha research, stock forecasting, real estate pricing and credit risk.">
+<meta name="description" content="Aditya Bilgaiyan is a machine learning engineer in Jaipur, India, working across financial ML, deep learning, NLP and LLMs, with end-to-end projects in alpha research, stock forecasting and credit risk.">
 <meta name="theme-color" id="themeColor" content="#08090A">
 <meta name="color-scheme" content="dark light">
 <script>
@@ -418,8 +418,145 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
 
 /* toolkit */
 .section--panel{background:var(--ink-2);border-block:1px solid var(--line)}
+
+/* toolkit — organized technology domains */
+.skills-hub{
+  --ico-react:#61DAFB;
+  --ico-sql:#38BDF8;
+  --ico-finml:#C8F169;
+  --ico-pandas-dot:#FFCA00;
+  margin-top:clamp(22px,3vw,34px);
+}
+.domain-tabs{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  margin-bottom:clamp(18px,2.4vw,24px);
+}
+.domain-tab{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(var(--fg-rgb),.02);
+  font-family:var(--mono);font-size:.55rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);
+  transition:border-color .28s,color .28s,background .28s,transform .25s var(--ease-out),box-shadow .28s;
+}
+.domain-tab:hover{border-color:rgba(var(--accent-rgb),.45);color:var(--paper);transform:translateY(-1px)}
+.domain-tab[aria-pressed="true"]{
+  border-color:rgba(var(--accent-rgb),.65);background:rgba(var(--accent-rgb),.12);color:var(--lime);
+  box-shadow:0 8px 20px -14px rgba(var(--accent-rgb),.55);
+}
+.domain-tab__n{color:var(--dim);font-size:.5rem}
+.domain-tab[aria-pressed="true"] .domain-tab__n{color:var(--lime)}
+
+.skills-domains{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(14px,2vw,20px);
+}
+.domain-card{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;gap:16px;
+  padding:clamp(18px,2.4vw,26px);border:1px solid var(--line);border-radius:18px;
+  background:var(--ink-3);
+  transition:transform .4s var(--ease-out),border-color .35s,box-shadow .4s,background .35s;
+}
+.domain-card[hidden]{display:none}
+.domain-card--wide,
+.skills-domains.is-filtered .domain-card:not([hidden]){grid-column:1 / -1}
+.domain-card.is-filtered-in{animation:domainFadeIn .36s var(--ease-out) both}
+@keyframes domainFadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.domain-card__glow{
+  position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden;pointer-events:none;
+}
+.domain-card__glow::after{
+  content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;
+  background:radial-gradient(280px circle at var(--mx,50%) var(--my,0),rgba(var(--accent-rgb),.08),transparent 64%);
+}
+.domain-card:hover{
+  transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.28);
+  box-shadow:0 20px 44px -28px rgba(0,0,0,.85);
+}
+.domain-card:hover .domain-card__glow::after{opacity:1}
+
+.domain-card__head{
+  display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 14px;
+  padding-bottom:13px;border-bottom:1px solid var(--line);
+}
+.domain-card__eyebrow{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:.53rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+}
+.domain-card__idx{color:var(--lime)}
+.domain-card__title{
+  margin-top:4px;font-family:var(--serif);font-size:clamp(1.38rem,2vw,1.72rem);
+  line-height:1.08;letter-spacing:-.01em;color:var(--paper);
+}
+.domain-card__sub{margin-top:4px;font-size:.77rem;line-height:1.5;color:var(--muted);max-width:44ch}
+.domain-card__count{
+  flex:none;font-family:var(--mono);font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);
+  padding:4px 9px;border-radius:999px;border:1px solid rgba(var(--accent-rgb),.28);background:rgba(var(--accent-rgb),.06);
+}
+
+.domain-card__chips{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+}
+.domain-card--wide .domain-card__chips,
+.skills-domains.is-filtered .domain-card__chips{
+  grid-template-columns:repeat(auto-fill,minmax(205px,1fr));
+}
+.skill-chip{
+  position:relative;display:flex;align-items:center;gap:11px;min-width:0;
+  padding:9px 11px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(var(--fg-rgb),.018);
+  transition:transform .28s var(--ease-out),border-color .28s,background .28s,box-shadow .28s;
+}
+.skill-chip:hover,
+.skill-chip:focus-visible{
+  transform:translateY(-2px);outline:none;
+  border-color:rgba(var(--brand,var(--accent-rgb)),.55);
+  background:rgba(var(--brand,var(--accent-rgb)),.075);
+  box-shadow:0 12px 24px -15px rgba(var(--brand,var(--accent-rgb)),.58);
+}
+.skill-chip__icon{
+  width:34px;height:34px;flex:0 0 34px;border-radius:9px;display:grid;place-items:center;overflow:hidden;
+  border:1px solid var(--line);background:rgba(var(--fg-rgb),.035);color:var(--paper);
+  transition:transform .32s var(--ease-spring),border-color .28s,background .28s;
+}
+.skill-chip__icon svg{display:block;width:20px;height:20px;flex-shrink:0}
+.skill-chip:hover .skill-chip__icon,
+.skill-chip:focus-visible .skill-chip__icon{
+  transform:scale(1.08);
+  border-color:rgba(var(--brand,var(--accent-rgb)),.45);
+  background:rgba(var(--brand,var(--accent-rgb)),.12);
+}
+.skill-chip__text{min-width:0;display:flex;flex-direction:column;gap:2px}
+.skill-chip__name{
+  font-size:.82rem;font-weight:500;line-height:1.22;color:var(--paper);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .25s;
+}
+.skill-chip__level{
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .25s;
+}
+.skill-chip:hover .skill-chip__level,
+.skill-chip:focus-visible .skill-chip__level{color:var(--muted)}
+
+@media (hover:hover) and (pointer:fine){
+  .skill-chip[data-tip]::after{
+    content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 9px);z-index:25;
+    width:max-content;max-width:min(208px,58vw);padding:6px 10px;border-radius:8px;
+    border:1px solid var(--line-2);background:rgba(var(--glass-rgb),.96);color:var(--paper);
+    font-family:var(--mono);font-size:.49rem;line-height:1.45;letter-spacing:.04em;text-align:center;
+    box-shadow:0 12px 26px -12px rgba(0,0,0,.75);pointer-events:none;
+    opacity:0;transform:translate(-50%,4px);transition:opacity .2s var(--ease-out),transform .22s var(--ease-out);
+  }
+  .skill-chip[data-tip]:hover::after,
+  .skill-chip[data-tip]:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+}
+
+.lab__subhead{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:12px;font-family:var(--mono);font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+}
+.lab__subhead b{color:var(--lime);font-weight:400}
+
 /* toolkit — training console (interactive) */
-.lab{margin-top:clamp(20px,2.6vw,30px)}
+.lab{margin-top:clamp(26px,3.4vw,40px)}
 .lab__console{display:none}
 .js .lab__console{
   position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
@@ -589,10 +726,12 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
 .skill-card.is-front .skill-card__desc{color:var(--muted)}
 .skill-card__tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:18px}
 .skill-card__tags li{
-  padding:3px 7px;border:1px solid var(--line);border-radius:4px;
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 8px;border:1px solid var(--line);border-radius:6px;
   font-family:var(--mono);font-size:.52rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
   transition:border-color .35s,color .35s,background .35s;
 }
+.skill-card__tags li svg{width:12px;height:12px;flex:none}
 .skill-card.is-front .skill-card__tags li{
   border-color:rgba(var(--accent-rgb),.18);background:rgba(var(--accent-rgb),.045);color:rgba(var(--fg-rgb),.82);
 }
@@ -693,7 +832,7 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
   font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;
   transition:background .3s,border-color .3s;
 }
-.featured:hover .badge{background:rgba(var(--accent-rgb),.08);border-color:rgba(var(--accent-rgb),.65)}
+.featured:hover .badge,.card--wide:hover .badge{background:rgba(var(--accent-rgb),.08);border-color:rgba(var(--accent-rgb),.65)}
 .badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--lime);animation:pulse 2.6s ease-in-out infinite}
 .badge--steady::before{animation:none;opacity:.85}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
@@ -719,7 +858,7 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
   position:relative;border:1px solid var(--line);border-radius:14px;background:var(--viz);
   padding:16px 14px 10px;overflow:hidden;transition:border-color .4s,transform .45s var(--ease-out);
 }
-.featured:hover .chart-card{border-color:rgba(var(--accent-rgb),.24)}
+.featured:hover .chart-card,.card--wide:hover .chart-card{border-color:rgba(var(--accent-rgb),.24)}
 .chart-card svg{width:100%;height:auto;display:block}
 .chart-line{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.35s var(--ease-out) .2s}
 .chart-area{opacity:0;transition:opacity .95s ease-out .55s}
@@ -819,12 +958,36 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
 .aurelius-stage b{display:block;margin-top:2px;font-family:var(--mono);font-size:.53rem;font-weight:500;color:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .aurelius-stage--lime b{color:var(--lime)}
 
-.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.2vw,24px);margin-top:clamp(16px,2.2vw,24px)}
+.work-grid{display:grid;grid-template-columns:1fr;gap:clamp(16px,2.2vw,24px);margin-top:clamp(16px,2.2vw,24px)}
 .card{
   position:relative;display:flex;flex-direction:column;gap:14px;isolation:isolate;
   padding:clamp(22px,2.8vw,30px);border:1px solid var(--line);border-radius:18px;background:var(--ink-2);
   transition:transform .45s var(--ease-out),border-color .35s,background .35s,box-shadow .45s;
 }
+.card--wide{
+  display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(28px,4.5vw,60px);align-items:center;
+  padding:clamp(26px,4vw,52px);border-radius:22px;overflow:hidden;
+  background:linear-gradient(155deg,rgba(var(--accent-rgb),.045),transparent 48%),var(--ink-2);
+}
+.card--wide__main{display:flex;flex-direction:column}
+.card--wide .featured__meta{margin-bottom:20px}
+.card--wide h3{font-family:var(--serif);font-size:clamp(2.1rem,3.6vw,2.8rem);line-height:1;letter-spacing:-.02em;margin-top:0}
+.card--wide .card__sub{margin-top:10px;font-size:.64rem;letter-spacing:.13em;color:rgba(var(--accent-rgb),.72)}
+.card--wide .card__desc{margin-top:18px;font-size:.92rem;line-height:1.8;max-width:52ch}
+.card--wide .tags{margin-top:24px}
+.card--wide__aside{display:flex;flex-direction:column;gap:12px;min-width:0}
+.credicoach-card{padding:16px 16px 14px;display:flex;flex-direction:column;gap:14px}
+.credicoach-card__head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-bottom:10px;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+}
+.credicoach-card__head b{color:var(--lime);font-weight:500}
+.credicoach-card__viz{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.credicoach-card__viz .card__glyph{width:132px;height:48px}
+.credicoach-card__kpi{text-align:right;min-width:0}
+.credicoach-card__kpi b{display:block;font-family:var(--serif);font-size:clamp(1.7rem,2.6vw,2.15rem);font-weight:400;line-height:1;color:var(--lime)}
+.credicoach-card__kpi span{display:block;margin-top:5px;font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .card::after{
   content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .4s;
   background:radial-gradient(260px circle at var(--mx,50%) var(--my,0),rgba(var(--accent-rgb),.09),transparent 62%);
@@ -840,13 +1003,6 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
 .glyph-dot{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:opacity .3s ease .95s,transform .4s var(--ease-spring) .95s}
 .card.in .glyph-draw{stroke-dashoffset:0}
 .card.in .glyph-dot{opacity:1;transform:scale(1)}
-.glyph-matrix rect{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.5);transition:opacity .35s ease,transform .4s var(--ease-spring)}
-.card.in .glyph-matrix rect:nth-child(1){opacity:1;transform:none;transition-delay:.20s}
-.card.in .glyph-matrix rect:nth-child(2){opacity:1;transform:none;transition-delay:.27s}
-.card.in .glyph-matrix rect:nth-child(3){opacity:1;transform:none;transition-delay:.34s}
-.card.in .glyph-matrix rect:nth-child(4){opacity:1;transform:none;transition-delay:.41s}
-.card.in .glyph-matrix rect:nth-child(5){opacity:1;transform:none;transition-delay:.48s}
-.card.in .glyph-matrix rect:nth-child(6){opacity:1;transform:none;transition-delay:.55s}
 .glyph-bars rect{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .55s var(--ease-out)}
 .card.in .glyph-bars g:nth-of-type(1) rect:nth-child(1){transform:scaleY(1);transition-delay:.18s}
 .card.in .glyph-bars g:nth-of-type(1) rect:nth-child(2){transform:scaleY(1);transition-delay:.25s}
@@ -855,7 +1011,7 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
 .card.in .glyph-bars g:nth-of-type(2) rect:nth-child(2){transform:scaleY(1);transition-delay:.46s}
 .card.in .glyph-bars g:nth-of-type(2) rect:nth-child(3){transform:scaleY(1);transition-delay:.53s}
 .no-js .glyph-draw{stroke-dashoffset:0}
-.no-js .glyph-dot,.no-js .glyph-matrix rect,.no-js .glyph-bars rect{opacity:1;transform:none}
+.no-js .glyph-dot,.no-js .glyph-bars rect{opacity:1;transform:none}
 .card h3{font-family:var(--serif);font-size:1.85rem;line-height:1.05;letter-spacing:-.01em;margin-top:6px;transition:color .3s}
 .card:hover h3{color:var(--paper)}
 .card__sub{font-family:var(--mono);font-size:.57rem;letter-spacing:.11em;text-transform:uppercase;color:rgba(var(--accent-rgb),.68);margin-top:6px}
@@ -906,8 +1062,16 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
 }
 .panel:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.26);box-shadow:0 20px 44px -28px rgba(0,0,0,.85)}
 .panel:hover::after{opacity:1}
+.panel__head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:18px;
+}
 .panel h3{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
 .panel h3::before{content:"#";color:var(--lime)}
+.panel__meta{
+  font-family:var(--mono);font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+  padding:3px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(var(--fg-rgb),.02);
+}
 .mini{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-top:1px solid var(--line);transition:border-color .3s}
 .panel h3 + .mini{margin-top:20px}
 .mini:first-of-type{border-top:0}
@@ -915,17 +1079,67 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
 .mini:hover .mini__t{transform:translateX(4px);color:var(--paper)}
 .mini__t span{display:block;margin-top:3px;font-family:var(--mono);font-size:.58rem;letter-spacing:.04em;color:var(--dim);text-transform:uppercase}
 .mini__d{flex:none;font-family:var(--mono);font-size:.58rem;letter-spacing:.06em;color:var(--muted);text-align:right;padding-top:2px}
-.edu{display:flex;flex-direction:column}
-.edu .mini__t{font-size:.88rem}
-.certs{margin-top:18px;display:flex;flex-direction:column;gap:8px}
-.cert{
-  display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;
-  font-size:.76rem;color:var(--muted);
-  transition:border-color .3s,background .3s,color .3s,transform .3s var(--ease-out);
+
+.edu-list{display:flex;flex-direction:column;gap:14px}
+.edu-item{
+  padding:15px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(var(--fg-rgb),.015);
+  transition:border-color .3s,background .3s,transform .35s var(--ease-out);
 }
-.cert:hover{border-color:rgba(var(--accent-rgb),.35);background:rgba(var(--accent-rgb),.04);color:var(--paper);transform:translateX(4px)}
-.cert svg{flex:none;color:var(--lime);transition:transform .3s var(--ease-spring)}
-.cert:hover svg{transform:scale(1.18)}
+.edu-item:hover{border-color:rgba(var(--accent-rgb),.28);background:rgba(var(--accent-rgb),.03);transform:translateX(3px)}
+.edu-item__top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 14px}
+.edu-item h4{font-size:.94rem;font-weight:500;letter-spacing:-.005em;color:var(--paper)}
+.edu-item__date{font-family:var(--mono);font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+.edu-item__org{margin-top:4px;font-family:var(--mono);font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.edu-item__detail{margin-top:8px;font-size:.79rem;line-height:1.6;color:var(--muted)}
+
+.panel--certs{
+  grid-column:1 / -1;
+  background:linear-gradient(155deg,rgba(var(--accent-rgb),.04),transparent 46%),var(--ink-2);
+}
+.cert-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,20px)}
+.cert-card{
+  display:flex;flex-direction:column;gap:12px;padding:clamp(16px,2.2vw,22px);
+  border:1px solid var(--line);border-radius:14px;background:var(--ink-3);
+  transition:border-color .35s,transform .35s var(--ease-out),box-shadow .35s,background .35s;
+}
+.cert-card:hover{
+  transform:translateY(-2px);border-color:rgba(var(--accent-rgb),.34);
+  box-shadow:0 16px 34px -22px rgba(0,0,0,.85);
+}
+.cert-card__top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.cert-card__issuer{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+}
+.cert-card__logo{
+  width:24px;height:24px;border-radius:7px;display:grid;place-items:center;flex:none;
+  border:1px solid var(--line);background:rgba(var(--fg-rgb),.03);
+}
+.cert-card__date{
+  font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);
+  padding:3px 8px;border-radius:999px;border:1px solid rgba(var(--accent-rgb),.3);background:rgba(var(--accent-rgb),.06);
+}
+.cert-card__title{font-family:var(--serif);font-size:clamp(1.32rem,1.9vw,1.6rem);line-height:1.12;letter-spacing:-.01em;color:var(--paper)}
+.cert-card__desc{font-size:.8rem;line-height:1.65;color:var(--muted)}
+.cert-card__foot{
+  margin-top:auto;padding-top:12px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+}
+.cert-card__id{font-family:var(--mono);font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.cert-card__id b{color:var(--paper);font-weight:500}
+.cert-card__actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cert-btn{
+  position:relative;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  border:1px solid var(--line-2);background:rgba(var(--fg-rgb),.02);
+  font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  transition:border-color .28s,color .28s,background .28s,transform .25s var(--ease-out);
+}
+.cert-btn:hover{border-color:var(--lime);color:var(--lime);background:rgba(var(--accent-rgb),.08);transform:translateY(-1px)}
+.cert-btn:active{transform:translateY(0) scale(.96)}
+.cert-btn svg{flex:none;transition:transform .28s var(--ease-out)}
+.cert-btn--primary:hover svg{transform:translate(1.5px,-1.5px)}
+.cert-btn--primary{border-color:rgba(var(--accent-rgb),.36);color:var(--paper);background:rgba(var(--accent-rgb),.06)}
+.cert-btn.copy-btn .copy-btn__ico--check{left:12px}
 #experience{position:relative;overflow:hidden}
 #experience > .wrap{position:relative;z-index:2}
 #experience.has-obj-hover{cursor:pointer}
@@ -1183,7 +1397,7 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  .reveal,.eyebrow::before,.tli__bullets li,.chart-area,.chart-noise,.chart-dot,.chart-ring,.chart-bars rect,.dash__track i,.dash__line,.glyph-dot,.glyph-matrix rect,.glyph-bars rect{opacity:1!important;transform:none!important}
+  .reveal,.eyebrow::before,.tli__bullets li,.chart-area,.chart-noise,.chart-dot,.chart-ring,.chart-bars rect,.dash__track i,.dash__line,.glyph-dot,.glyph-bars rect{opacity:1!important;transform:none!important}
   .chart-line,.glyph-draw,.copy-btn__ico--check path{stroke-dashoffset:0!important}
   .ticker__track,.portrait:not(.is-loaded),.dag-flow{animation:none}
   .beyond.is-unlocked .beyond__bar,.beyond.is-unlocked .beyond-grid .creative{animation:none!important;opacity:1!important;clip-path:none!important;transform:none!important}
@@ -1199,10 +1413,11 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
   .hero__side{display:none}
   .split{grid-template-columns:1fr}
   .split__aside{position:static}
-  .featured{grid-template-columns:1fr}
+  .featured,.card--wide{grid-template-columns:1fr}
   .js .lab__console{grid-template-columns:1fr}
   .lab__viz{min-height:216px}
-  .work-grid{grid-template-columns:1fr 1fr}
+  .work-grid{grid-template-columns:1fr}
+  .skills-domains{grid-template-columns:1fr}
   .panels{grid-template-columns:1fr}
   .beyond-grid{grid-template-columns:1fr}
   .contact__grid{grid-template-columns:1fr}
@@ -1221,8 +1436,12 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
   .hero__tag--math{right:0;bottom:-18px;max-width:230px}
   .hero__gallery::before{inset:-8px calc(42% + 4px) 14px -8px}
   .hero__stat{padding-inline:14px}
-  .featured{border-radius:18px}
+  .featured,.card--wide{border-radius:18px}
   .card h3{font-size:1.7rem}
+  .card--wide h3{font-size:2rem}
+  .credicoach-card__viz{flex-direction:column;align-items:flex-start}
+  .credicoach-card__kpi{text-align:left}
+  .cert-grid{grid-template-columns:1fr}
 }
 @media (max-width:560px){
   .dash__sources,.dash__body,.aurelius-stages{grid-template-columns:1fr}
@@ -1262,6 +1481,10 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
   .unlock__btn{width:100%}
   .toast{left:var(--pad);right:var(--pad);justify-content:center}
   .footer__in{font-size:.54rem}
+  .domain-card__chips,.domain-card--wide .domain-card__chips,.skills-domains.is-filtered .domain-card__chips{grid-template-columns:1fr}
+  .domain-tabs{gap:6px}
+  .domain-tab{padding:6px 10px;font-size:.5rem}
+  .cert-card__foot{flex-direction:column;align-items:flex-start}
 }
 /* ==========================================================================
    Theme tokens — dark (default)
@@ -1340,7 +1563,8 @@ html[data-theme="light"] .contact{
 }
 
 html[data-theme="light"] .nav.is-scrolled{box-shadow:0 12px 30px -26px rgba(96,76,32,.5)}
-html[data-theme="light"] .featured{
+html[data-theme="light"] .featured,
+html[data-theme="light"] .card--wide{
   background:
     linear-gradient(155deg,rgba(255,183,92,.13),transparent 46%),
     radial-gradient(560px 340px at 100% 0%,rgba(150,196,60,.12),transparent 62%),
@@ -1348,7 +1572,8 @@ html[data-theme="light"] .featured{
   box-shadow:0 28px 56px -46px rgba(94,74,32,.42);
 }
 html[data-theme="light"] .featured::after{background:radial-gradient(circle,rgba(255,186,105,.24),transparent 68%)}
-html[data-theme="light"] .featured:hover{box-shadow:0 26px 54px -34px rgba(94,74,32,.4)}
+html[data-theme="light"] .featured:hover,
+html[data-theme="light"] .card--wide:hover{box-shadow:0 26px 54px -34px rgba(94,74,32,.4)}
 html[data-theme="light"] .card,
 html[data-theme="light"] .panel,
 html[data-theme="light"] .creative{
@@ -1357,6 +1582,21 @@ html[data-theme="light"] .creative{
 html[data-theme="light"] .card:hover,
 html[data-theme="light"] .panel:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 22px 44px -30px rgba(96,76,32,.44)}
 html[data-theme="light"] .creative:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 20px 40px -28px rgba(96,76,32,.42)}
+html[data-theme="light"] .panel--certs{
+  background:
+    linear-gradient(155deg,rgba(255,183,92,.11),transparent 46%),
+    radial-gradient(560px 340px at 100% 0%,rgba(150,196,60,.10),transparent 62%),
+    var(--ink-2);
+}
+html[data-theme="light"] .cert-card,
+html[data-theme="light"] .edu-item{
+  background:rgba(255,255,255,.62);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.88),0 10px 24px -22px rgba(96,76,32,.35);
+}
+html[data-theme="light"] .cert-card:hover{
+  background:rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 16px 32px -22px rgba(96,76,32,.4);
+}
 
 html[data-theme="light"] .js .lab__console{
   background:
@@ -1365,6 +1605,23 @@ html[data-theme="light"] .js .lab__console{
     var(--ink-3);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 30px 60px -44px rgba(94,74,32,.4);
 }
+html[data-theme="light"] .skills-hub{
+  --ico-react:#087EA4;
+  --ico-sql:#0284C7;
+  --ico-finml:#4C7010;
+  --ico-pandas-dot:#D97706;
+}
+html[data-theme="light"] .domain-card{
+  background:
+    linear-gradient(155deg,rgba(255,255,255,.72),transparent 48%),
+    var(--ink-3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 18px 36px -30px rgba(96,76,32,.42);
+}
+html[data-theme="light"] .domain-card:hover{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 22px 44px -28px rgba(96,76,32,.45);
+}
+html[data-theme="light"] .skill-chip{background:rgba(255,255,255,.65)}
+html[data-theme="light"] .skill-chip__icon{background:rgba(26,25,19,.045)}
 html[data-theme="light"] .lab__viz{box-shadow:0 22px 44px -30px rgba(60,48,20,.5)}
 html[data-theme="light"] .skills-stage{
   background:
@@ -1545,9 +1802,10 @@ html.is-theming *::after{
 }
 
 /* ==========================================================================
-   Page Road mode — flat, continuous road view of the same page.
-   The real sections become stops along one road; nothing is duplicated, so
-   every link, button, image and interaction keeps working.
+   Page Road mode — 3D perspective highway unfolded from the real sections.
+   Every section in #main becomes a physical segment laid along one continuous
+   road receding into a randomized atmospheric horizon. Nothing is duplicated,
+   so every link, button, form, skill domain and character stays interactive.
    ========================================================================== */
 .road-toggle{
   display:inline-flex;align-items:center;gap:8px;flex:none;white-space:nowrap;
@@ -1587,102 +1845,80 @@ html.road-mode body{position:fixed;inset:0;width:100%;overscroll-behavior:none}
 html.road-mode{scroll-behavior:auto;overscroll-behavior:none}
 html.road-mode .progress{opacity:0}
 html.road-mode .ticker{display:none}
-html.road-mode .nav{background:rgba(var(--bg-rgb),.92);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px);border-bottom-color:var(--line)}
+html.road-mode .nav{
+  background:rgba(var(--bg-rgb),.86);
+  backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px);
+  border-bottom-color:var(--line);
+}
 html.road-mode .nav__links a.is-active{color:var(--lime)}
 
-/* road scene ------------------------------------------------------------- */
+/* road scene & canvas ---------------------------------------------------- */
 .road{
   position:fixed;inset:0;z-index:55;overflow:hidden;pointer-events:none;
-  opacity:0;visibility:hidden;--road-paint:#DDF6A0;
-  transition:opacity .5s var(--ease-out),visibility .5s;
+  opacity:0;visibility:hidden;
+  transition:opacity .55s var(--ease-out),visibility .55s;
 }
-html[data-theme="light"] .road{--road-paint:#E0A83F}
 html.road-mode .road{opacity:1;visibility:visible}
 html.road-mode.road-leaving .road{opacity:0;transition-duration:.28s}
-.road__scene{position:absolute;inset:0;overflow:hidden;background:var(--ink)}
-.road__sky{
-  position:absolute;left:0;right:0;top:0;height:66%;
+.road__canvas{display:block;width:100%;height:100%}
+.road__vignette{
+  position:absolute;inset:0;pointer-events:none;
   background:
-    radial-gradient(90% 70% at 50% 100%,rgba(var(--accent-rgb),.14),transparent 62%),
-    linear-gradient(180deg,var(--ink) 0%,rgba(var(--bg-rgb),1) 58%,rgba(var(--fg-rgb),.05) 100%);
+    linear-gradient(180deg,rgba(var(--bg-rgb),.58) 0%,transparent 16%,transparent 76%,rgba(var(--bg-rgb),.78) 100%),
+    radial-gradient(110% 85% at 50% 45%,transparent 48%,rgba(0,0,0,.38) 100%);
 }
-.road__sun{
-  position:absolute;top:12%;right:10%;width:clamp(96px,12vw,180px);aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle,rgba(var(--accent-rgb),.55),rgba(var(--accent-rgb),.12) 58%,transparent 72%);
-  opacity:.65;filter:blur(2px);
-  transform:translate3d(calc(var(--road-x,0px) * -.03),0,0);
+html[data-theme="light"] .road__vignette{
+  background:
+    linear-gradient(180deg,rgba(var(--bg-rgb),.72) 0%,transparent 16%,transparent 78%,rgba(14,16,18,.48) 100%),
+    radial-gradient(110% 85% at 50% 45%,transparent 52%,rgba(0,0,0,.22) 100%);
 }
-.road__ridge{position:absolute;left:-20%;width:140%;bottom:34%;pointer-events:none}
-.road__ridge--far{
-  height:26%;background:rgba(var(--fg-rgb),.055);
-  clip-path:polygon(0 68%,6% 52%,11% 58%,17% 38%,23% 55%,30% 46%,37% 62%,44% 44%,50% 58%,57% 40%,64% 56%,71% 48%,78% 60%,85% 42%,91% 55%,100% 50%,100% 100%,0 100%);
-  transform:translate3d(calc(var(--road-x,0px) * -.10),0,0);
+
+/* milestone road plaque embedded at top of every section in road mode ---- */
+.road-plaque{display:none}
+html.road-mode .road-plaque{
+  position:relative;z-index:5;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;
+  margin:0 0 clamp(16px,2.2vw,24px);
+  padding:10px 14px;border-radius:11px;
+  border:1px solid rgba(var(--accent-rgb),.34);
+  background:
+    linear-gradient(90deg,rgba(var(--accent-rgb),.14),rgba(var(--accent-rgb),.03) 55%,transparent),
+    rgba(var(--fg-rgb),.03);
 }
-.road__ridge--mid{
-  height:15%;background:rgba(var(--fg-rgb),.09);
-  clip-path:polygon(0 72%,8% 48%,15% 66%,24% 52%,33% 70%,42% 50%,51% 68%,60% 46%,69% 66%,78% 54%,87% 70%,95% 52%,100% 64%,100% 100%,0 100%);
-  transform:translate3d(calc(var(--road-x,0px) * -.16),0,0);
+.road-plaque__left{display:flex;align-items:center;gap:10px;min-width:0}
+.road-plaque__num{
+  display:grid;place-items:center;min-width:28px;height:24px;padding:0 7px;border-radius:6px;flex:none;
+  background:var(--lime);color:var(--on-accent);
+  font-family:var(--mono);font-size:.58rem;font-weight:600;letter-spacing:.08em;
 }
-.road__horizon{
-  position:absolute;left:0;right:0;bottom:34%;height:1px;opacity:.5;
-  background:linear-gradient(90deg,transparent,rgba(var(--accent-rgb),.55),transparent);
+.road-plaque__title{
+  font-family:var(--mono);font-size:.64rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.road__ground{
-  position:absolute;left:0;right:0;bottom:0;height:34%;
-  background:linear-gradient(180deg,rgba(var(--fg-rgb),.07),rgba(var(--fg-rgb),.025) 42%,transparent 88%);
+.road-plaque__sub{
+  font-family:var(--mono);font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+  white-space:nowrap;
 }
-.road__bed{
-  position:absolute;left:0;right:0;bottom:0;height:30%;
-  background:linear-gradient(180deg,rgba(var(--fg-rgb),.15),rgba(var(--fg-rgb),.05) 26%,rgba(var(--fg-rgb),.02));
-  border-top:1px solid rgba(var(--fg-rgb),.14);
+.road-plaque__right{display:flex;align-items:center;gap:10px;flex:none}
+.road-plaque__km{
+  font-family:var(--mono);font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);
 }
-.road__edge{position:absolute;left:0;right:0;height:2px;background:var(--road-paint);opacity:.7;box-shadow:0 0 14px rgba(var(--accent-rgb),.35)}
-.road__edge--top{top:0}
-.road__edge--bottom{bottom:clamp(10px,2.4vh,24px);opacity:.42}
-.road__lane{
-  position:absolute;left:0;right:0;top:26%;height:4px;border-radius:2px;opacity:.55;
-  background-image:repeating-linear-gradient(90deg,var(--road-paint) 0 70px,transparent 70px 158px);
-  background-position:calc(var(--road-x,0px) * -1) 0;
+.road-plaque__cue{
+  font-family:var(--mono);font-size:.49rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:3px 8px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted);
 }
-.road__lane--thin{
-  top:46%;height:2px;opacity:.2;
-  background-image:repeating-linear-gradient(90deg,var(--road-paint) 0 26px,transparent 26px 84px);
+html.road-mode #main > section[data-road-state="active"] .road-plaque__cue{
+  border-color:rgba(var(--accent-rgb),.45);color:var(--lime);background:rgba(var(--accent-rgb),.08);
 }
-.road__reflectors{
-  position:absolute;left:0;right:0;bottom:calc(30% + 9px);height:6px;opacity:.5;
-  background-image:radial-gradient(circle,var(--road-paint) 0 2px,transparent 2.6px);
-  background-size:clamp(90px,9vw,150px) 6px;background-repeat:repeat-x;
-  background-position:calc(var(--road-x,0px) * -1) 0;
-}
-.road__signs{position:absolute;inset:0;pointer-events:none}
-.road__sign{
-  position:absolute;left:50%;bottom:calc(26% + 4px);pointer-events:auto;
-  display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 8px;border-radius:9px;
-  border:1px solid rgba(var(--fg-rgb),.22);background:rgba(var(--glass-rgb),.96);color:var(--paper);
-  font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;
-  box-shadow:0 16px 30px -18px rgba(0,0,0,.9);white-space:nowrap;opacity:.62;
-  transform:translate3d(calc(-50% + var(--si,0) * var(--road-step,1080px) - var(--road-x,0px)),0,0);
-  transition:opacity .3s,border-color .3s,background .3s,color .3s;
-}
-.road__sign::after{
-  content:"";position:absolute;left:50%;top:100%;width:1px;height:clamp(16px,3vh,30px);
-  background:linear-gradient(rgba(var(--fg-rgb),.4),transparent);transform:translateX(-50%);
-}
-.road__sign-n{
-  display:grid;place-items:center;width:20px;height:20px;border-radius:5px;flex:none;
-  background:rgba(var(--accent-rgb),.14);color:var(--lime);font-size:.48rem;
-}
-.road__sign:hover,.road__sign.is-active{opacity:1;color:var(--lime);border-color:rgba(var(--accent-rgb),.55);background:rgba(var(--glass-rgb),1)}
-.road__sign.is-active{box-shadow:0 0 0 1px rgba(var(--accent-rgb),.22),0 18px 34px -18px rgba(0,0,0,.9)}
 
 /* road HUD --------------------------------------------------------------- */
 .road__hud{
   position:fixed;left:50%;bottom:14px;z-index:208;transform:translateX(-50%);
-  width:min(1120px,calc(100vw - 20px));
-  display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) auto;align-items:center;gap:12px;
+  width:min(1120px,calc(100vw - 24px));
+  display:grid;grid-template-columns:minmax(135px,210px) minmax(0,1fr) auto;align-items:center;gap:12px;
   padding:9px 10px 9px 16px;border-radius:16px;border:1px solid var(--line-2);
-  background:rgba(var(--glass-rgb),.95);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px);
-  box-shadow:0 26px 60px -32px rgba(0,0,0,.95);
+  background:rgba(var(--glass-rgb),.94);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 26px 60px -28px rgba(0,0,0,.92);
   opacity:0;visibility:hidden;translate:0 16px;pointer-events:auto;
   transition:opacity .4s var(--ease-out),translate .5s var(--ease-out),visibility .4s;
 }
@@ -1692,11 +1928,16 @@ html.road-mode.road-leaving .road__hud{opacity:0;translate:0 16px;transition-del
 .road__hud:focus{outline:none}
 .road__hud:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .road__meter{min-width:0}
-.road__now{margin:0;display:flex;flex-direction:column;gap:1px;line-height:1.1}
-.road__now-k{font-family:var(--mono);font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
-.road__now strong{font-family:var(--serif);font-size:1.05rem;font-weight:400;letter-spacing:-.01em;color:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.road__bar{margin-top:7px;height:2px;border-radius:2px;background:rgba(var(--fg-rgb),.12);overflow:hidden}
-.road__bar span{display:block;height:100%;background:var(--lime);transform:scaleX(0);transform-origin:0 50%;box-shadow:0 0 8px rgba(var(--accent-rgb),.6)}
+.road__now{margin:0;display:flex;flex-direction:column;gap:2px;line-height:1.15}
+.road__now-k{
+  display:flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:.47rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.road__env-tag{color:var(--lime)}
+.road__now strong{font-family:var(--serif);font-size:1.06rem;font-weight:400;letter-spacing:-.01em;color:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.road__bar{margin-top:6px;height:3px;border-radius:99px;background:rgba(var(--fg-rgb),.12);overflow:hidden}
+.road__bar span{display:block;height:100%;background:linear-gradient(90deg,rgba(var(--accent-rgb),.55),var(--lime));transform:scaleX(0);transform-origin:0 50%;box-shadow:0 0 10px rgba(var(--accent-rgb),.55)}
 .road__route{display:flex;align-items:center;gap:4px;min-width:0;overflow-x:auto;padding:2px;scrollbar-width:none}
 .road__route::-webkit-scrollbar{display:none}
 .road__stop{
@@ -1707,7 +1948,7 @@ html.road-mode.road-leaving .road__hud{opacity:0;translate:0 16px;transition-del
 }
 .road__stop .n{color:var(--lime);font-size:.47rem}
 .road__stop:hover{color:var(--paper);background:rgba(var(--fg-rgb),.05)}
-.road__stop.is-active{color:var(--paper);border-color:rgba(var(--accent-rgb),.35);background:rgba(var(--accent-rgb),.10)}
+.road__stop.is-active{color:var(--paper);border-color:rgba(var(--accent-rgb),.42);background:rgba(var(--accent-rgb),.12)}
 .road__controls{display:flex;align-items:center;gap:6px;flex:none}
 .road__btn{
   width:32px;height:32px;display:grid;place-items:center;border-radius:50%;
@@ -1717,65 +1958,99 @@ html.road-mode.road-leaving .road__hud{opacity:0;translate:0 16px;transition-del
 .road__btn:hover{border-color:var(--lime);color:var(--lime);background:rgba(var(--accent-rgb),.09)}
 .road__btn:active{transform:scale(.94)}
 .road__btn[disabled]{opacity:.28;pointer-events:none}
-.road__count{min-width:54px;text-align:center;font-family:var(--mono);font-size:.5rem;letter-spacing:.1em;color:var(--dim)}
+.road__count{min-width:52px;text-align:center;font-family:var(--mono);font-size:.5rem;letter-spacing:.1em;color:var(--dim)}
 .road__exit{
-  display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;
-  border:1px solid rgba(var(--accent-rgb),.42);background:rgba(var(--accent-rgb),.10);color:var(--paper);
+  display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;
+  border:1px solid rgba(var(--accent-rgb),.45);background:rgba(var(--accent-rgb),.12);color:var(--paper);
   font-family:var(--mono);font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;
   transition:background .25s,color .25s,border-color .25s,transform .2s var(--ease-out);
 }
 .road__exit:hover{background:var(--lime);color:var(--on-accent);border-color:var(--lime)}
 .road__exit:active{transform:scale(.96)}
 
-/* sections become destinations ------------------------------------------- */
-html.road-mode #main{position:fixed;inset:0;z-index:60;overflow:hidden}
-html.road-mode #main > section{
-  position:absolute;left:0;right:0;top:96px;bottom:36vh;bottom:36dvh;
-  width:min(1080px,calc(100vw - 48px));margin-inline:auto;height:auto;
-  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
-  padding:clamp(18px,2.4vw,32px) clamp(16px,2.6vw,32px) clamp(22px,3vw,38px);
-  border:1px solid var(--line-2);border-radius:20px;
-  background:rgba(var(--glass-rgb),.97);
-  box-shadow:0 60px 100px -60px rgba(0,0,0,.95),0 0 0 1px rgba(var(--accent-rgb),.05) inset;
-  transform:translate3d(calc(var(--ri,0) * var(--road-step,1080px) - var(--road-x,0px)),0,0);
-  will-change:transform;scrollbar-width:thin;scrollbar-color:rgba(var(--fg-rgb),.25) transparent;
-  animation:roadPanelIn .6s var(--ease-out) both;animation-delay:calc(var(--ri,0) * 45ms);
+/* 3D perspective stage: the real sections become the road --------------- */
+html.road-mode #main{
+  position:fixed;inset:0;z-index:60;overflow:hidden;
+  perspective:var(--road-persp,940px);
+  perspective-origin:50% var(--road-horizon-y,27vh);
+  transform-style:preserve-3d;
 }
-html.road-mode #main > section::-webkit-scrollbar{width:8px}
-html.road-mode #main > section::-webkit-scrollbar-thumb{background:rgba(var(--fg-rgb),.18);border-radius:8px}
+html.road-mode #main > section{
+  position:absolute;
+  top:var(--road-deck-top,43vh);
+  left:50%;
+  width:var(--road-deck-w,min(1040px,calc(100vw - 96px)));
+  height:var(--road-deck-h,46vh);
+  margin-left:calc(var(--road-deck-w,min(1040px,calc(100vw - 96px))) / -2);
+  padding:clamp(16px,2.2vw,28px) clamp(16px,2.6vw,34px) clamp(24px,3vw,36px);
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  transform-origin:50% 0%;
+  will-change:transform,opacity;
+  border:1px solid rgba(var(--accent-rgb),.24);
+  border-top:3px solid rgba(var(--accent-rgb),.58);
+  border-radius:18px 18px 14px 14px;
+  background:
+    linear-gradient(180deg,rgba(var(--accent-rgb),.05),transparent 130px),
+    var(--ink-2);
+  box-shadow:
+    0 34px 80px -26px rgba(0,0,0,.92),
+    0 0 0 1px rgba(var(--fg-rgb),.06) inset;
+  scrollbar-width:thin;scrollbar-color:rgba(var(--fg-rgb),.25) transparent;
+}
+html.road-mode .toast{bottom:clamp(88px,11vh,112px)}
+html.road-mode #main > section[data-road-state="ahead"],
+html.road-mode #main > section[data-road-state="behind"]{
+  overflow:hidden;
+  cursor:pointer;
+}
+html.road-mode #main > section[data-road-state="ahead"]:hover{
+  border-top-color:var(--lime);
+  border-color:rgba(var(--accent-rgb),.55);
+}
+html.road-mode #main > section::-webkit-scrollbar{width:7px}
+html.road-mode #main > section::-webkit-scrollbar-thumb{background:rgba(var(--fg-rgb),.2);border-radius:8px}
 html.road-mode .wrap{max-width:none;padding-inline:0}
 html.road-mode .hero__inner{max-width:none}
-html.road-mode.road-leaving #main > section{animation:roadPanelOut .3s var(--ease-out) both}
-@keyframes roadPanelIn{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
-@keyframes roadPanelOut{from{opacity:1;translate:0 0}to{opacity:0;translate:0 22px}}
+html.road-mode .split__aside{position:static}
+html.road-mode .hero__field,
+html.road-mode .exp-field{opacity:.32}
+html.road-mode.road-leaving #main > section{transition:opacity .28s var(--ease-out)!important;opacity:0!important}
 
-@media (max-width:900px){
-  html.road-mode #main > section{top:80px;bottom:34vh;bottom:34dvh;width:calc(100vw - 28px);border-radius:16px;padding:18px 16px 22px}
+/* keep floating characters visible & above the road HUD without overlap */
+html.road-mode .marvel--thor:not([style*="left"]),
+html.road-mode .marvel--iron:not([style*="left"]){bottom:clamp(84px,11vh,104px)}
+html.road-mode .marvel-dock{bottom:clamp(84px,11vh,104px)}
+
+@media (max-width:1024px){
   .road__hud{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;padding:9px 10px 9px 14px}
   .road__route{grid-column:1/-1;grid-row:2;border-top:1px solid var(--line);padding-top:6px;margin-top:2px}
-  .road__sign{font-size:.5rem;padding:5px 10px 5px 6px}
-  .road__sign-t{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+  html.road-mode .marvel--thor:not([style*="left"]),
+  html.road-mode .marvel--iron:not([style*="left"]){bottom:112px}
+  html.road-mode .marvel-dock{bottom:112px}
+  html.road-mode .toast{bottom:116px}
 }
 @media (max-width:620px){
-  html.road-mode #main > section{top:74px;bottom:30vh;bottom:30dvh;width:calc(100vw - 18px);padding:16px 13px 20px;animation-delay:calc(var(--ri,0) * 26ms)}
   .road__hud{width:calc(100vw - 12px);bottom:8px;border-radius:14px;gap:6px 8px}
   .road__now strong{font-size:.95rem}
   .road__count{display:none}
-  .road__exit{width:36px;height:36px;padding:0;justify-content:center;border-radius:50%}
+  .road__exit{width:34px;height:34px;padding:0;justify-content:center;border-radius:50%}
   .road__exit span{display:none}
-  .road__sign-t{max-width:96px}
-  .road__sign{bottom:calc(24% + 4px)}
+  .road-plaque{padding:8px 11px;gap:6px 10px}
+  .road-plaque__sub{display:none}
+  html.road-mode .marvel--thor:not([style*="left"]),
+  html.road-mode .marvel--iron:not([style*="left"]){bottom:100px}
+  html.road-mode .marvel-dock{bottom:100px}
 }
 @media (prefers-reduced-motion:reduce){
   .road,.road__hud{transition:none!important}
-  html.road-mode #main > section{animation:none!important}
+  html.road-mode #main > section{transition:opacity .25s ease!important}
 }
 
 /* ==========================================================================
    Floating stylized character decorations (v3)
    Four cohesive stylized 3D transparent character assets with pixel-aligned
    SVG/CSS VFX overlays, silhouette-only pointer capture, realistic drag &
-   spring physics, cursor-following Omnitrix reticle, and opt-in Web Audio SFX.
+   spring physics, and cursor-following Omnitrix reticle.
    ========================================================================== */
 .marvel{
   position:fixed;z-index:150;display:block;padding:0;border:0;background:none;
@@ -2261,7 +2536,7 @@ html.road-mode .spidey-web,body.menu-open .spidey-web{opacity:0;visibility:hidde
 @keyframes benCursorSpin{to{transform:rotate(360deg)}}
 .ben-cursor.is-bursting .ben-cursor__ring{animation-duration:1.4s}
 
-/* bottom-right-center floating controls: opt-in SFX toggle + reset ------- */
+/* bottom-right-center floating control: character position reset ------- */
 .marvel-dock{
   position:fixed;right:clamp(94px,8.2vw,122px);bottom:12px;z-index:152;
   display:inline-flex;align-items:center;gap:8px;pointer-events:none;
@@ -2279,20 +2554,15 @@ html.road-mode .spidey-web,body.menu-open .spidey-web{opacity:0;visibility:hidde
 .marvel-pill:hover{border-color:var(--lime);transform:translateY(-1px)}
 .marvel-pill:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .marvel-pill svg{width:13px;height:13px;flex:none}
-.marvel-audio[aria-pressed="true"]{border-color:rgba(92,255,112,.55);color:#9DFF9E}
-.marvel-audio .ico-on{display:none}
-.marvel-audio[aria-pressed="true"] .ico-on{display:block}
-.marvel-audio[aria-pressed="true"] .ico-off{display:none}
 .marvel-reset__short{display:none}
 html[data-theme="light"] .marvel-pill{background:rgba(255,255,255,.88);color:#1A1913;box-shadow:0 8px 20px rgba(84,62,24,.2)}
-html[data-theme="light"] .marvel-audio[aria-pressed="true"]{border-color:#4C7010;color:#2E5908}
-html.road-mode .marvel-dock,body.menu-open .marvel-dock{display:none}
+body.menu-open .marvel-dock{display:none}
 
-/* step aside for overlays, road mode and print --------------------------- */
-html.road-mode .marvel,body.menu-open .marvel{opacity:0;visibility:hidden;pointer-events:none}
-html.road-mode .marvel *,body.menu-open .marvel *{animation-play-state:paused!important}
-html.road-mode .spidey-web,body.menu-open .spidey-web{visibility:hidden}
-html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
+/* step aside for mobile menu and print (keep active in Page Road mode) */
+body.menu-open .marvel{opacity:0;visibility:hidden;pointer-events:none}
+body.menu-open .marvel *{animation-play-state:paused!important}
+body.menu-open .spidey-web{visibility:hidden}
+body.menu-open .ben-cursor{opacity:0!important}
 
 @media (max-width:1100px){
   .marvel--spidey{left:4px;top:74px;width:54px}
@@ -2309,7 +2579,7 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
   .marvel__art{opacity:.94}
   .marvel-dock{right:48px;bottom:8px;gap:6px}
   .marvel-pill{padding:6px 9px;gap:5px}
-  .marvel-reset__full,.marvel-audio__full{display:none}
+  .marvel-reset__full{display:none}
   .marvel-reset__short{display:inline}
 }
 @media (max-height:540px){
@@ -2537,6 +2807,179 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
 
   <!-- TOOLKIT -->
   <section class="section section--panel" id="toolkit" aria-labelledby="toolkit-title">
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="ico-python" viewBox="0 0 24 24">
+          <path fill="#3776AB" d="M11.9 2C7.3 2 7.6 4 7.6 4v2.1h4.4v.6H5.8S2.5 6.3 2.5 11.4s2.9 4.9 2.9 4.9h1.7v-2.4s-.1-2.9 2.9-2.9h4.9s2.7 0 2.7-2.6V4.6S18 2 11.9 2zm-2.3 1.5c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9z"/>
+          <path fill="#FFD43B" d="M12.1 22c4.6 0 4.3-2 4.3-2v-2.1H12v-.6h6.2s3.3.4 3.3-4.7-2.9-4.9-2.9-4.9h-1.7v2.4s.1 2.9-2.9 2.9H9.1s-2.7 0-2.7 2.6v3.8S6 22 12.1 22zm2.3-1.5c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"/>
+        </symbol>
+        <symbol id="ico-tensorflow" viewBox="0 0 24 24">
+          <path fill="#FF6F00" d="M11.5 2.5 3.5 7v5.2l5-2.9V21l3 1.7V2.5z"/>
+          <path fill="#FFA000" d="M12.5 2.5v20.2l3-1.7v-6.5l2.8 1.6v-3.5l-2.8-1.6V9.3l5 2.9V7l-8-4.5z"/>
+        </symbol>
+        <symbol id="ico-pytorch" viewBox="0 0 24 24">
+          <path fill="#EE4C2C" d="M17.2 7.6l-1.5 1.5a5.5 5.5 0 1 1-7.4-.3L12 5.1V2.2L6.8 7.4a7.7 7.7 0 1 0 10.4.2z"/>
+          <circle cx="15.3" cy="5.6" r="1.4" fill="#EE4C2C"/>
+        </symbol>
+        <symbol id="ico-keras" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="3.5" fill="#D00000"/>
+          <path fill="#FFFFFF" d="M8 7v10h1.9v-4.2L14 17h2.5l-4.5-4.7L16.2 7h-2.4L9.9 11.1V7H8z"/>
+        </symbol>
+        <symbol id="ico-sklearn" viewBox="0 0 24 24">
+          <circle cx="9.2" cy="14" r="5" fill="none" stroke="#3499CD" stroke-width="2.2"/>
+          <circle cx="15.5" cy="9.2" r="4.2" fill="#F89939" opacity=".92"/>
+          <circle cx="9.2" cy="14" r="2" fill="#3499CD"/>
+        </symbol>
+        <symbol id="ico-xgboost" viewBox="0 0 24 24">
+          <path d="M5.5 6.5 12 12l-6.5 5.5M18.5 6.5 12 12l6.5 5.5" fill="none" stroke="#38BDF8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="12" r="2.4" fill="#10B981"/>
+          <circle cx="5.5" cy="6.5" r="1.6" fill="#38BDF8"/>
+          <circle cx="18.5" cy="6.5" r="1.6" fill="#38BDF8"/>
+          <circle cx="5.5" cy="17.5" r="1.6" fill="#38BDF8"/>
+          <circle cx="18.5" cy="17.5" r="1.6" fill="#38BDF8"/>
+        </symbol>
+        <symbol id="ico-transformers" viewBox="0 0 24 24">
+          <path d="M8 7h8M8 17h8M7.6 8.3l8.8 7.4M16.4 8.3l-8.8 7.4" stroke="#F59E0B" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="6" cy="7" r="2" fill="#F59E0B"/>
+          <circle cx="6" cy="17" r="2" fill="#F59E0B"/>
+          <circle cx="18" cy="7" r="2" fill="#FBBF24"/>
+          <circle cx="18" cy="17" r="2" fill="#FBBF24"/>
+        </symbol>
+        <symbol id="ico-langchain" viewBox="0 0 24 24">
+          <path d="M10 13a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 0 0-5.7-5.7L11 6.3" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+          <path d="M14 11a4 4 0 0 0-5.7 0L6 13.3a4 4 0 0 0 5.7 5.7L13 17.7" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="ico-js" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="3.2" fill="#F7DF1E"/>
+          <path fill="#111111" d="M10.4 16.7c0 1.4-.8 2.1-2.1 2.1-.9 0-1.6-.4-2-1.1l1.2-.8c.2.4.5.6.9.6.4 0 .6-.2.6-.9v-4.5h1.4v4.6zm2.1.3c.4.6.9 1 1.7 1 .7 0 1.1-.3 1.1-.7 0-.5-.4-.7-1.1-1l-.4-.2c-1.1-.5-1.9-1-1.9-2.2 0-1.1.9-1.9 2.2-1.9 1 0 1.7.3 2.2 1.2l-1.2.7c-.3-.4-.5-.6-1-.6s-.7.2-.7.6c0 .4.3.6 1 .9l.4.2c1.3.6 2 1.1 2 2.4 0 1.4-1.1 2.1-2.5 2.1-1.4 0-2.3-.7-2.8-1.6l1.2-.9z"/>
+        </symbol>
+        <symbol id="ico-cpp" viewBox="0 0 24 24">
+          <polygon points="12,2 20.7,7 20.7,17 12,22 3.3,17 3.3,7" fill="#00599C"/>
+          <path d="M12 2l8.7 5v10L12 22V2z" fill="#004482" opacity=".45"/>
+          <path d="M12.3 14.3a3 3 0 1 1 0-4.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <path d="M14.8 12h2.4M16 10.8v2.4M18.2 12h2.2M19.3 10.9v2.2" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="ico-c" viewBox="0 0 24 24">
+          <polygon points="12,2 20.7,7 20.7,17 12,22 3.3,17 3.3,7" fill="#283593"/>
+          <path d="M15.2 14.8a4 4 0 1 1 0-5.6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="ico-sql" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="6" rx="7" ry="2.6" fill="none" stroke="var(--ico-sql)" stroke-width="1.9"/>
+          <path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6" fill="none" stroke="var(--ico-sql)" stroke-width="1.9"/>
+          <path d="M5 10.2c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6M5 14.2c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6" fill="none" stroke="var(--ico-sql)" stroke-width="1.5"/>
+        </symbol>
+        <symbol id="ico-react" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="2" fill="var(--ico-react)"/>
+          <g fill="none" stroke="var(--ico-react)" stroke-width="1.5">
+            <ellipse cx="12" cy="12" rx="9" ry="3.5"/>
+            <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/>
+            <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)"/>
+          </g>
+        </symbol>
+        <symbol id="ico-html" viewBox="0 0 24 24">
+          <path d="M4 3h16l-1.5 16.2L12 21l-6.5-1.8L4 3z" fill="#E34F26"/>
+          <path d="M12 4.3v15.2l5.2-1.4L18.4 4.3H12z" fill="#EF652A"/>
+          <path d="M8.4 7.5h7.2l-.2 2.1H10.6l.2 2h4.4l-.4 4.5L12 17l-2.8-.9-.2-2h2l.1 1 .9.3.9-.3.1-1.5H8.9l-.5-6.1z" fill="#FFFFFF"/>
+        </symbol>
+        <symbol id="ico-css" viewBox="0 0 24 24">
+          <path d="M4 3h16l-1.5 16.2L12 21l-6.5-1.8L4 3z" fill="#1572B6"/>
+          <path d="M12 4.3v15.2l5.2-1.4L18.4 4.3H12z" fill="#33A9DC"/>
+          <path d="M8.4 7.5h7.2l-.4 2.1H11.5l-.1 1.6h3.6l-.4 4.9L12 17l-2.8-.9-.2-2h2l.1 1 .9.3.9-.3.2-2H9.3l-.2-1.9h4l.2-1.6H8.6l-.2-2.1z" fill="#FFFFFF"/>
+        </symbol>
+        <symbol id="ico-streamlit" viewBox="0 0 24 24">
+          <path d="M12 4.5 21 9l-2.8 9.2H5.8L3 9l9-4.5z" fill="#FF4B4B"/>
+          <path d="M12 4.5 16.5 18.2H7.5L12 4.5z" fill="#FF7C7C" opacity=".6"/>
+        </symbol>
+        <symbol id="ico-pandas" viewBox="0 0 24 24">
+          <rect x="6" y="4" width="2.6" height="6.5" rx=".6" fill="currentColor"/>
+          <rect x="6" y="13.5" width="2.6" height="6.5" rx=".6" fill="currentColor"/>
+          <rect x="6" y="10.9" width="2.6" height="2.2" rx=".5" fill="var(--ico-pandas-dot)"/>
+          <rect x="11" y="7" width="2.6" height="13" rx=".6" fill="currentColor"/>
+          <rect x="15.8" y="4" width="2.6" height="6.5" rx=".6" fill="currentColor"/>
+          <rect x="15.8" y="13.5" width="2.6" height="6.5" rx=".6" fill="currentColor"/>
+          <rect x="15.8" y="10.9" width="2.6" height="2.2" rx=".5" fill="#E70488"/>
+        </symbol>
+        <symbol id="ico-numpy" viewBox="0 0 24 24">
+          <path d="M12 3 20 7.5v9L12 21 4 16.5v-9L12 3z" fill="#4DABCF"/>
+          <path d="M12 3v9l8-4.5L12 3z" fill="#4D77CF"/>
+          <path d="M12 12v9l8-4.5v-9L12 12z" fill="#3960B5"/>
+          <path d="M7 15.2V8.8l3.5 4.2V8.8" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="ico-finml" viewBox="0 0 24 24">
+          <path d="M6 15v4M10 12v7M14 14v5M18 9v10" stroke="var(--ico-finml)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+          <path d="M4 15l5-4 4 2 7-7" fill="none" stroke="var(--ico-finml)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="6" r="1.8" fill="var(--ico-finml)"/>
+        </symbol>
+        <symbol id="ico-nlp" viewBox="0 0 24 24">
+          <rect x="3.5" y="4.5" width="17" height="12.5" rx="3" fill="none" stroke="#34D399" stroke-width="1.8"/>
+          <path d="M7.5 9.5h9M7.5 13h6M8 17l-1.5 3 4-3" fill="none" stroke="#34D399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="ico-timeseries" viewBox="0 0 24 24">
+          <path d="M4 19h16M4 19V5" stroke="#A78BFA" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+          <path d="M5 15c2.5-1 3.5-5 6-5s3 3.5 5.5 2.5S19 7 20 6" fill="none" stroke="#A78BFA" stroke-width="2.1" stroke-linecap="round"/>
+          <circle cx="20" cy="6" r="1.7" fill="#A78BFA"/>
+        </symbol>
+        <symbol id="ico-math" viewBox="0 0 24 24">
+          <path d="M18 6H7l5.2 6L7 18h11" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="ico-mysql" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="6.2" rx="6.5" ry="2.5" fill="none" stroke="#38BDF8" stroke-width="1.8"/>
+          <path d="M5.5 6.2v11.6c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V6.2" fill="none" stroke="#38BDF8" stroke-width="1.8"/>
+          <path d="M8.5 13.5c1.5-2 4.5-2.5 7-.6" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="ico-vectordb" viewBox="0 0 24 24">
+          <path d="M12 3 19.5 7.2v9.6L12 21l-7.5-4.2V7.2L12 3z" fill="none" stroke="#2DD4BF" stroke-width="1.7"/>
+          <circle cx="12" cy="12" r="2" fill="#2DD4BF"/>
+          <path d="M12 3v7M19.5 16.8l-5.8-3.6M4.5 16.8l5.8-3.6" stroke="#2DD4BF" stroke-width="1.5"/>
+        </symbol>
+        <symbol id="ico-oci" viewBox="0 0 24 24">
+          <path d="M7.2 18h9.8a4 4 0 0 0 .5-7.9A5.5 5.5 0 0 0 7 9a4.5 4.5 0 0 0 .2 9z" fill="none" stroke="#EF4444" stroke-width="1.8" stroke-linejoin="round"/>
+          <rect x="8.2" y="11.4" width="7.6" height="4" rx="2" fill="none" stroke="#EF4444" stroke-width="1.7"/>
+        </symbol>
+        <symbol id="ico-docker" viewBox="0 0 24 24">
+          <path d="M13 7h2.5v2.3H13zm-3 0h2.5v2.3H10zm-3 0h2.5v2.3H7zm6-3h2.5v2.3H13zm-3 0h2.5v2.3H10z" fill="#2496ED"/>
+          <path d="M3 10.6h14.4c1.3 0 2.1-.6 2.6-1.4.4.8.4 2-.2 2.8-.6.8-1.4 1.1-1.9 1.2-1.2 4.1-4.8 6.3-9.2 6.3-4.6 0-7.7-2.8-7.7-6.6 0-.9.3-1.7.6-2.3H3z" fill="#2496ED"/>
+        </symbol>
+        <symbol id="ico-ghpages" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8.2" fill="none" stroke="#60A5FA" stroke-width="1.7"/>
+          <ellipse cx="12" cy="12" rx="3.5" ry="8.2" fill="none" stroke="#60A5FA" stroke-width="1.5"/>
+          <path d="M4.2 12h15.6" stroke="#60A5FA" stroke-width="1.5"/>
+        </symbol>
+        <symbol id="ico-serving" viewBox="0 0 24 24">
+          <rect x="4" y="5" width="16" height="5.5" rx="2" fill="none" stroke="var(--ico-finml)" stroke-width="1.7"/>
+          <rect x="4" y="13.5" width="16" height="5.5" rx="2" fill="none" stroke="var(--ico-finml)" stroke-width="1.7"/>
+          <circle cx="7.5" cy="7.7" r="1.1" fill="var(--ico-finml)"/>
+          <circle cx="7.5" cy="16.2" r="1.1" fill="var(--ico-finml)"/>
+        </symbol>
+        <symbol id="ico-git" viewBox="0 0 24 24">
+          <rect x="4.6" y="4.6" width="14.8" height="14.8" rx="2.6" transform="rotate(45 12 12)" fill="#F05032"/>
+          <path d="M9.8 7.5 14.5 12.2M12 9.7v5.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="12" cy="9.7" r="1.5" fill="#FFFFFF"/>
+          <circle cx="12" cy="15.2" r="1.5" fill="#FFFFFF"/>
+          <circle cx="14.8" cy="12.5" r="1.5" fill="#FFFFFF"/>
+        </symbol>
+        <symbol id="ico-github" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2z"/>
+        </symbol>
+        <symbol id="ico-huggingface" viewBox="0 0 24 24">
+          <circle cx="12" cy="11.5" r="8" fill="#FFD21E"/>
+          <circle cx="9.2" cy="10" r="1.1" fill="#1F2937"/>
+          <circle cx="14.8" cy="10" r="1.1" fill="#1F2937"/>
+          <path d="M9 13.5c.8 1.4 5.2 1.4 6 0" fill="none" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M5.5 14.5c1 .5 1.8 1.4 2 2.5M18.5 14.5c-1 .5-1.8 1.4-2 2.5" fill="none" stroke="#D97706" stroke-width="1.7" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="ico-gemini" viewBox="0 0 24 24">
+          <path d="M12 2.5c.6 5.2 4.3 8.9 9.5 9.5-5.2.6-8.9 4.3-9.5 9.5-.6-5.2-4.3-8.9-9.5-9.5 5.2-.6 8.9-4.3 9.5-9.5z" fill="#60A5FA"/>
+        </symbol>
+        <symbol id="ico-qiskit" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8" fill="none" stroke="#8B5CF6" stroke-width="1.7"/>
+          <ellipse cx="12" cy="12" rx="8" ry="3.2" fill="none" stroke="#A78BFA" stroke-width="1.5"/>
+          <path d="M12 4v16" stroke="#8B5CF6" stroke-width="1.5"/>
+          <circle cx="15.5" cy="9.4" r="1.6" fill="#C8F169"/>
+        </symbol>
+      </defs>
+    </svg>
+
     <div class="wrap">
       <div class="section-head split">
         <div class="reveal">
@@ -2544,11 +2987,264 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
           <h2 class="display" id="toolkit-title">The stack behind <em>the systems.</em></h2>
         </div>
         <div class="reveal" style="--d:80ms">
-          <p class="copy" style="max-width:44ch">Seven areas I work in daily, from model architecture and training to the engineering that gets a model into someone&rsquo;s hands.</p>
+          <p class="copy" style="max-width:44ch">Organized across seven technology domains, from neural architectures and data pipelines to web interfaces, cloud infrastructure, and developer tools.</p>
+        </div>
+      </div>
+
+      <div class="skills-hub reveal" id="skillsHub">
+        <div class="domain-tabs" role="group" aria-label="Filter skills by technology domain">
+          <button class="domain-tab" type="button" data-domain-filter="all" aria-pressed="true"><span class="domain-tab__n">All</span><span>07 Domains</span></button>
+          <button class="domain-tab" type="button" data-domain-filter="ml" aria-pressed="false"><span class="domain-tab__n">01</span><span>Machine Learning</span></button>
+          <button class="domain-tab" type="button" data-domain-filter="languages" aria-pressed="false"><span class="domain-tab__n">02</span><span>Programming Languages</span></button>
+          <button class="domain-tab" type="button" data-domain-filter="web" aria-pressed="false"><span class="domain-tab__n">03</span><span>Web Development</span></button>
+          <button class="domain-tab" type="button" data-domain-filter="data" aria-pressed="false"><span class="domain-tab__n">04</span><span>Data Science</span></button>
+          <button class="domain-tab" type="button" data-domain-filter="databases" aria-pressed="false"><span class="domain-tab__n">05</span><span>Databases</span></button>
+          <button class="domain-tab" type="button" data-domain-filter="cloud" aria-pressed="false"><span class="domain-tab__n">06</span><span>Cloud &amp; Deployment</span></button>
+          <button class="domain-tab" type="button" data-domain-filter="tools" aria-pressed="false"><span class="domain-tab__n">07</span><span>Tools &amp; Platforms</span></button>
+        </div>
+
+        <div class="skills-domains" id="skillsDomains">
+          <article class="domain-card domain-card--wide" data-domain="ml" data-spotlight>
+            <span class="domain-card__glow" aria-hidden="true"></span>
+            <div class="domain-card__head">
+              <div>
+                <p class="domain-card__eyebrow"><span class="domain-card__idx">01</span> / Modeling &amp; AI</p>
+                <h3 class="domain-card__title">Machine Learning</h3>
+                <p class="domain-card__sub">Neural networks, classical ensembles, attention architectures, and agentic RAG systems.</p>
+              </div>
+              <span class="domain-card__count">07 Technologies</span>
+            </div>
+            <ul class="domain-card__chips">
+              <li class="skill-chip" tabindex="0" style="--brand:255,111,0" data-tip="TensorFlow · Core deep learning training & graphs">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="TensorFlow logo"><title>TensorFlow logo</title><use href="#ico-tensorflow"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">TensorFlow</span><span class="skill-chip__level">Core · Deep Learning</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:238,76,44" data-tip="PyTorch · Dynamic computation & neural architectures">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="PyTorch logo"><title>PyTorch logo</title><use href="#ico-pytorch"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">PyTorch</span><span class="skill-chip__level">Core · Neural Nets</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:208,0,0" data-tip="Keras · Rapid neural model prototyping">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Keras logo"><title>Keras logo</title><use href="#ico-keras"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">Keras</span><span class="skill-chip__level">Proficient · Neural API</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:52,153,205" data-tip="Scikit-learn · Pipelines, metrics & classical ML">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Scikit-learn logo"><title>Scikit-learn logo</title><use href="#ico-sklearn"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">Scikit-learn</span><span class="skill-chip__level">Core · Classical ML</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:56,189,248" data-tip="XGBoost · Gradient boosted tabular ensembles">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="XGBoost icon"><title>XGBoost icon</title><use href="#ico-xgboost"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">XGBoost</span><span class="skill-chip__level">Proficient · Ensembles</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:245,158,11" data-tip="Transformers · Sequence attention & language modeling">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Transformers icon"><title>Transformers icon</title><use href="#ico-transformers"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">Transformers</span><span class="skill-chip__level">Applied · NLP &amp; Vision</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:16,185,129" data-tip="LangChain · Agentic workflows & retrieval orchestration">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="LangChain logo"><title>LangChain logo</title><use href="#ico-langchain"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">LangChain</span><span class="skill-chip__level">Applied · RAG &amp; Agents</span></span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="domain-card" data-domain="languages" data-spotlight>
+            <span class="domain-card__glow" aria-hidden="true"></span>
+            <div class="domain-card__head">
+              <div>
+                <p class="domain-card__eyebrow"><span class="domain-card__idx">02</span> / Core Syntax</p>
+                <h3 class="domain-card__title">Programming Languages</h3>
+                <p class="domain-card__sub">From rapid ML research and algorithmic problem solving to interactive frontends.</p>
+              </div>
+              <span class="domain-card__count">05 Languages</span>
+            </div>
+            <ul class="domain-card__chips">
+              <li class="skill-chip" tabindex="0" style="--brand:55,118,171" data-tip="Python · Primary language for AI, ML & data systems">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Python logo"><title>Python logo</title><use href="#ico-python"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">Python</span><span class="skill-chip__level">Primary · AI &amp; Backend</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:247,223,30" data-tip="JavaScript · Interactive web applications & DOM logic">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="JavaScript logo"><title>JavaScript logo</title><use href="#ico-js"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">JavaScript</span><span class="skill-chip__level">Proficient · Web &amp; UI</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:0,89,156" data-tip="C++ · Algorithms, data structures & performance">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="C++ logo"><title>C++ logo</title><use href="#ico-cpp"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">C++</span><span class="skill-chip__level">Proficient · Systems &amp; DSA</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:63,81,181" data-tip="C · Foundational memory & procedural programming">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="C language logo"><title>C language logo</title><use href="#ico-c"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">C</span><span class="skill-chip__level">Foundations · Systems</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:56,189,248" data-tip="SQL · Relational queries, joins & aggregations">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="SQL database icon"><title>SQL database icon</title><use href="#ico-sql"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">SQL</span><span class="skill-chip__level">Proficient · Data Queries</span></span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="domain-card" data-domain="web" data-spotlight>
+            <span class="domain-card__glow" aria-hidden="true"></span>
+            <div class="domain-card__head">
+              <div>
+                <p class="domain-card__eyebrow"><span class="domain-card__idx">03</span> / Interfaces</p>
+                <h3 class="domain-card__title">Web Development</h3>
+                <p class="domain-card__sub">Responsive product surfaces and interactive data dashboards people can open directly.</p>
+              </div>
+              <span class="domain-card__count">04 Technologies</span>
+            </div>
+            <ul class="domain-card__chips">
+              <li class="skill-chip" tabindex="0" style="--brand:97,218,251" data-tip="React · Component-driven web interfaces">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="React logo"><title>React logo</title><use href="#ico-react"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">React</span><span class="skill-chip__level">Applied · Components</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:227,79,38" data-tip="HTML5 · Accessible semantic document structure">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="HTML5 logo"><title>HTML5 logo</title><use href="#ico-html"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">HTML5</span><span class="skill-chip__level">Core · Semantic Markup</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:38,77,228" data-tip="CSS3 · Responsive grids, tokens & fluid motion">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="CSS3 logo"><title>CSS3 logo</title><use href="#ico-css"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">CSS3</span><span class="skill-chip__level">Core · Layout &amp; Motion</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:255,75,75" data-tip="Streamlit · Rapid Python-powered ML web apps">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Streamlit logo"><title>Streamlit logo</title><use href="#ico-streamlit"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">Streamlit</span><span class="skill-chip__level">Core · ML Apps</span></span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="domain-card" data-domain="data" data-spotlight>
+            <span class="domain-card__glow" aria-hidden="true"></span>
+            <div class="domain-card__head">
+              <div>
+                <p class="domain-card__eyebrow"><span class="domain-card__idx">04</span> / Analytics &amp; Quant</p>
+                <h3 class="domain-card__title">Data Science</h3>
+                <p class="domain-card__sub">Feature engineering, statistical evaluation, and modeling over noisy financial &amp; text datasets.</p>
+              </div>
+              <span class="domain-card__count">06 Capabilities</span>
+            </div>
+            <ul class="domain-card__chips">
+              <li class="skill-chip" tabindex="0" style="--brand:231,4,136" data-tip="Pandas · DataFrames, cleaning & feature pipelines">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Pandas logo"><title>Pandas logo</title><use href="#ico-pandas"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">Pandas</span><span class="skill-chip__level">Core · DataFrames</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:77,171,207" data-tip="NumPy · Vectorized array & matrix computation">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="NumPy logo"><title>NumPy logo</title><use href="#ico-numpy"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">NumPy</span><span class="skill-chip__level">Core · Vector Math</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:200,241,105" data-tip="Financial ML · Point-in-time backtesting & alpha scoring">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Financial ML chart icon"><title>Financial ML chart icon</title><use href="#ico-finml"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">Financial ML</span><span class="skill-chip__level">Specialty · Quant &amp; Alpha</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:52,211,153" data-tip="NLP & Sentiment · Earnings, filings & news analysis">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="NLP sentiment icon"><title>NLP sentiment icon</title><use href="#ico-nlp"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">NLP &amp; Sentiment</span><span class="skill-chip__level">Specialty · Text Mining</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:167,139,250" data-tip="Time Series · Temporal validation & sequential signals">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Time series icon"><title>Time series icon</title><use href="#ico-timeseries"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">Time Series</span><span class="skill-chip__level">Proficient · Forecasting</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:245,158,11" data-tip="ML Mathematics · Linear algebra, calculus & probability">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="ML Mathematics sigma icon"><title>ML Mathematics sigma icon</title><use href="#ico-math"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">ML Mathematics</span><span class="skill-chip__level">Core · Foundations</span></span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="domain-card" data-domain="databases" data-spotlight>
+            <span class="domain-card__glow" aria-hidden="true"></span>
+            <div class="domain-card__head">
+              <div>
+                <p class="domain-card__eyebrow"><span class="domain-card__idx">05</span> / Persistence</p>
+                <h3 class="domain-card__title">Databases</h3>
+                <p class="domain-card__sub">Structured relational storage alongside semantic vector retrieval for RAG.</p>
+              </div>
+              <span class="domain-card__count">03 Technologies</span>
+            </div>
+            <ul class="domain-card__chips">
+              <li class="skill-chip" tabindex="0" style="--brand:56,189,248" data-tip="MySQL · Relational schema design & querying">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="MySQL logo"><title>MySQL logo</title><use href="#ico-mysql"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">MySQL</span><span class="skill-chip__level">Core · Relational DB</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:56,189,248" data-tip="SQL · Joins, indexing & analytical queries">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="SQL icon"><title>SQL icon</title><use href="#ico-sql"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">SQL</span><span class="skill-chip__level">Core · Query Design</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:45,212,191" data-tip="Vector Stores · Embedding search for RAG pipelines">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Vector database icon"><title>Vector database icon</title><use href="#ico-vectordb"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">Vector Stores</span><span class="skill-chip__level">Applied · RAG Indexing</span></span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="domain-card" data-domain="cloud" data-spotlight>
+            <span class="domain-card__glow" aria-hidden="true"></span>
+            <div class="domain-card__head">
+              <div>
+                <p class="domain-card__eyebrow"><span class="domain-card__idx">06</span> / Infra &amp; Shipping</p>
+                <h3 class="domain-card__title">Cloud and Deployment</h3>
+                <p class="domain-card__sub">Taking trained models and web builds from local experiments to reliable deployment.</p>
+              </div>
+              <span class="domain-card__count">04 Platforms</span>
+            </div>
+            <ul class="domain-card__chips">
+              <li class="skill-chip" tabindex="0" style="--brand:239,68,68" data-tip="Oracle Cloud (OCI) · Certified AI & GenAI cloud services">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Oracle Cloud Infrastructure logo"><title>Oracle Cloud Infrastructure logo</title><use href="#ico-oci"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">Oracle Cloud (OCI)</span><span class="skill-chip__level">Certified · AI &amp; GenAI</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:36,150,237" data-tip="Docker · Reproducible containers for ML & apps">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Docker logo"><title>Docker logo</title><use href="#ico-docker"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">Docker</span><span class="skill-chip__level">Applied · Containers</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:96,165,250" data-tip="GitHub Pages · Automated static site publishing">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="GitHub Pages web icon"><title>GitHub Pages web icon</title><use href="#ico-ghpages"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">GitHub Pages</span><span class="skill-chip__level">Core · Web Hosting</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:200,241,105" data-tip="Model Serving · End-to-end inference endpoints">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Model serving icon"><title>Model serving icon</title><use href="#ico-serving"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">Model Serving</span><span class="skill-chip__level">Applied · Inference</span></span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="domain-card" data-domain="tools" data-spotlight>
+            <span class="domain-card__glow" aria-hidden="true"></span>
+            <div class="domain-card__head">
+              <div>
+                <p class="domain-card__eyebrow"><span class="domain-card__idx">07</span> / Ecosystem</p>
+                <h3 class="domain-card__title">Tools and Platforms</h3>
+                <p class="domain-card__sub">Version control, open-source collaboration, model hubs, LLM APIs, and quantum simulation.</p>
+              </div>
+              <span class="domain-card__count">05 Platforms</span>
+            </div>
+            <ul class="domain-card__chips">
+              <li class="skill-chip" tabindex="0" style="--brand:240,80,50" data-tip="Git · Branching, diffs & version control">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Git logo"><title>Git logo</title><use href="#ico-git"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">Git</span><span class="skill-chip__level">Core · Version Control</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:var(--fg-rgb)" data-tip="GitHub · Repositories, PRs & GSSOC open source">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="GitHub logo"><title>GitHub logo</title><use href="#ico-github"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">GitHub</span><span class="skill-chip__level">Core · Collaboration</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:255,210,30" data-tip="Hugging Face · Pretrained models & tokenizers">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Hugging Face logo"><title>Hugging Face logo</title><use href="#ico-huggingface"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">Hugging Face</span><span class="skill-chip__level">Applied · Model Hub</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:96,165,250" data-tip="Gemini API · Structured reasoning & explanations">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Gemini API logo"><title>Gemini API logo</title><use href="#ico-gemini"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">Gemini API</span><span class="skill-chip__level">Applied · LLM APIs</span></span>
+              </li>
+              <li class="skill-chip" tabindex="0" style="--brand:139,92,246" data-tip="Qiskit · Quantum circuits, EPR & GHZ simulations">
+                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Qiskit logo"><title>Qiskit logo</title><use href="#ico-qiskit"/></svg></span>
+                <span class="skill-chip__text"><span class="skill-chip__name">Qiskit</span><span class="skill-chip__level">Research · Quantum Sim</span></span>
+              </li>
+            </ul>
+          </article>
         </div>
       </div>
 
       <div class="lab" id="skillsLab">
+        <div class="lab__subhead">
+          <span>Interactive Neural Stack Simulator</span>
+          <b>3D Stage Explorer</b>
+        </div>
         <div class="lab__console">
           <div class="lab__viz" aria-hidden="true">
             <div class="lab__viz-head"><span>Neural encoder</span><span class="lab__viz-tag">Visual</span></div>
@@ -2584,14 +3280,18 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
                     <span class="skill-card__ghost" aria-hidden="true">01</span>
                     <div class="skill-card__top">
                       <span class="skill-card__idx">01</span>
-                      <span class="skill-card__badge">Modeling</span>
+                      <span class="skill-card__badge">Modeling &amp; AI</span>
                     </div>
                     <div class="skill-card__body">
-                      <h3 class="skill-card__title">Deep Learning</h3>
-                      <p class="skill-card__desc">Neural architectures for vision, sequence and generative tasks.</p>
+                      <h3 class="skill-card__title">Machine Learning</h3>
+                      <p class="skill-card__desc">Neural networks, classical ensembles, attention architectures, and RAG pipelines.</p>
                     </div>
                     <ul class="skill-card__tags">
-                      <li>Keras</li><li>PyTorch</li><li>TensorFlow</li><li>Diffusion</li><li>GANs</li><li>CNNs</li><li>LSTMs</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-tensorflow"/></svg>TensorFlow</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-pytorch"/></svg>PyTorch</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-keras"/></svg>Keras</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-sklearn"/></svg>Scikit-learn</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-xgboost"/></svg>XGBoost</li>
                     </ul>
                   </div>
                 </article>
@@ -2600,14 +3300,18 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
                     <span class="skill-card__ghost" aria-hidden="true">02</span>
                     <div class="skill-card__top">
                       <span class="skill-card__idx">02</span>
-                      <span class="skill-card__badge">Language</span>
+                      <span class="skill-card__badge">Core Syntax</span>
                     </div>
                     <div class="skill-card__body">
-                      <h3 class="skill-card__title">NLP &amp; LLMs</h3>
-                      <p class="skill-card__desc">Transformers, retrieval and agentic pipelines over real documents.</p>
+                      <h3 class="skill-card__title">Programming Languages</h3>
+                      <p class="skill-card__desc">Languages I rely on across ML systems, algorithms, queries, and web UI.</p>
                     </div>
                     <ul class="skill-card__tags">
-                      <li>Transformers</li><li>LangChain</li><li>Gemini API</li><li>HuggingFace</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-python"/></svg>Python</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-js"/></svg>JavaScript</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-cpp"/></svg>C++</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-c"/></svg>C</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-sql"/></svg>SQL</li>
                     </ul>
                   </div>
                 </article>
@@ -2616,14 +3320,17 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
                     <span class="skill-card__ghost" aria-hidden="true">03</span>
                     <div class="skill-card__top">
                       <span class="skill-card__idx">03</span>
-                      <span class="skill-card__badge">Markets</span>
+                      <span class="skill-card__badge">Interfaces</span>
                     </div>
                     <div class="skill-card__body">
-                      <h3 class="skill-card__title">Financial ML</h3>
-                      <p class="skill-card__desc">Models built for noisy, non-stationary market data.</p>
+                      <h3 class="skill-card__title">Web Development</h3>
+                      <p class="skill-card__desc">Responsive UI architecture, visual design systems, and interactive ML apps.</p>
                     </div>
                     <ul class="skill-card__tags">
-                      <li>XGBoost</li><li>Random Forest</li><li>Sentiment NLP</li><li>Time Series</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-react"/></svg>React</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-html"/></svg>HTML5</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-css"/></svg>CSS3</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-streamlit"/></svg>Streamlit</li>
                     </ul>
                   </div>
                 </article>
@@ -2632,14 +3339,17 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
                     <span class="skill-card__ghost" aria-hidden="true">04</span>
                     <div class="skill-card__top">
                       <span class="skill-card__idx">04</span>
-                      <span class="skill-card__badge">Systems</span>
+                      <span class="skill-card__badge">Quant &amp; Analytics</span>
                     </div>
                     <div class="skill-card__body">
-                      <h3 class="skill-card__title">ML Engineering</h3>
-                      <p class="skill-card__desc">The unglamorous work that makes a model useful.</p>
+                      <h3 class="skill-card__title">Data Science</h3>
+                      <p class="skill-card__desc">Feature engineering, financial time series, sentiment NLP, and validation.</p>
                     </div>
                     <ul class="skill-card__tags">
-                      <li>Scikit-learn</li><li>Streamlit</li><li>Oracle OCI</li><li>MySQL</li><li>ML Mathematics</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-pandas"/></svg>Pandas</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-numpy"/></svg>NumPy</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-finml"/></svg>Financial ML</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-timeseries"/></svg>Time Series</li>
                     </ul>
                   </div>
                 </article>
@@ -2648,14 +3358,16 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
                     <span class="skill-card__ghost" aria-hidden="true">05</span>
                     <div class="skill-card__top">
                       <span class="skill-card__idx">05</span>
-                      <span class="skill-card__badge">Research</span>
+                      <span class="skill-card__badge">Persistence</span>
                     </div>
                     <div class="skill-card__body">
-                      <h3 class="skill-card__title">Quantum Computing</h3>
-                      <p class="skill-card__desc">Gates, circuits and protocols explored through simulation.</p>
+                      <h3 class="skill-card__title">Databases</h3>
+                      <p class="skill-card__desc">Relational schemas paired with semantic vector stores for retrieval.</p>
                     </div>
                     <ul class="skill-card__tags">
-                      <li>Qiskit</li><li>Quantum Gates</li><li>EPR &amp; GHZ States</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-mysql"/></svg>MySQL</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-sql"/></svg>SQL</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-vectordb"/></svg>Vector Stores</li>
                     </ul>
                   </div>
                 </article>
@@ -2664,14 +3376,16 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
                     <span class="skill-card__ghost" aria-hidden="true">06</span>
                     <div class="skill-card__top">
                       <span class="skill-card__idx">06</span>
-                      <span class="skill-card__badge">Foundations</span>
+                      <span class="skill-card__badge">Infra &amp; Serving</span>
                     </div>
                     <div class="skill-card__body">
-                      <h3 class="skill-card__title">Languages</h3>
-                      <p class="skill-card__desc">The fundamentals I reach for before any framework.</p>
+                      <h3 class="skill-card__title">Cloud &amp; Deployment</h3>
+                      <p class="skill-card__desc">Containerized services and cloud infrastructure that take models live.</p>
                     </div>
                     <ul class="skill-card__tags">
-                      <li>Python</li><li>C</li><li>C++</li><li>SQL</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-oci"/></svg>Oracle OCI</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-docker"/></svg>Docker</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-ghpages"/></svg>GitHub Pages</li>
                     </ul>
                   </div>
                 </article>
@@ -2680,14 +3394,17 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
                     <span class="skill-card__ghost" aria-hidden="true">07</span>
                     <div class="skill-card__top">
                       <span class="skill-card__idx">07</span>
-                      <span class="skill-card__badge">Shipping</span>
+                      <span class="skill-card__badge">Ecosystem</span>
                     </div>
                     <div class="skill-card__body">
-                      <h3 class="skill-card__title">Cloud &amp; Tools</h3>
-                      <p class="skill-card__desc">Where experiments become something people can open.</p>
+                      <h3 class="skill-card__title">Tools &amp; Platforms</h3>
+                      <p class="skill-card__desc">Version control, model hubs, LLM APIs, and quantum simulation tooling.</p>
                     </div>
                     <ul class="skill-card__tags">
-                      <li>Oracle Cloud</li><li>GitHub</li><li>Open Source</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-git"/></svg>Git</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-github"/></svg>GitHub</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-huggingface"/></svg>Hugging Face</li>
+                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-qiskit"/></svg>Qiskit</li>
                     </ul>
                   </div>
                 </article>
@@ -2703,13 +3420,13 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
                 </button>
               </div>
               <div class="skills-dots" role="group" aria-label="Choose a skill">
-                <button class="skills-dot" type="button" data-skills-dot="0" aria-label="Show Deep Learning"></button>
-                <button class="skills-dot" type="button" data-skills-dot="1" aria-label="Show NLP and LLMs"></button>
-                <button class="skills-dot" type="button" data-skills-dot="2" aria-label="Show Financial ML"></button>
-                <button class="skills-dot" type="button" data-skills-dot="3" aria-label="Show ML Engineering"></button>
-                <button class="skills-dot" type="button" data-skills-dot="4" aria-label="Show Quantum Computing"></button>
-                <button class="skills-dot" type="button" data-skills-dot="5" aria-label="Show Languages"></button>
-                <button class="skills-dot" type="button" data-skills-dot="6" aria-label="Show Cloud and Tools"></button>
+                <button class="skills-dot" type="button" data-skills-dot="0" aria-label="Show Machine Learning"></button>
+                <button class="skills-dot" type="button" data-skills-dot="1" aria-label="Show Programming Languages"></button>
+                <button class="skills-dot" type="button" data-skills-dot="2" aria-label="Show Web Development"></button>
+                <button class="skills-dot" type="button" data-skills-dot="3" aria-label="Show Data Science"></button>
+                <button class="skills-dot" type="button" data-skills-dot="4" aria-label="Show Databases"></button>
+                <button class="skills-dot" type="button" data-skills-dot="5" aria-label="Show Cloud and Deployment"></button>
+                <button class="skills-dot" type="button" data-skills-dot="6" aria-label="Show Tools and Platforms"></button>
               </div>
               <p class="skills-stage__meta">
                 <span class="skills-stage__count"><b data-skills-index>01</b> / 07</span>
@@ -2720,7 +3437,7 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
           </div><!-- /.skills-stage -->
           </div><!-- /.skills-reveal -->
         </div><!-- /.lab__drawer -->
-      </div><!-- /.lab -->      </div><!-- /.lab -->
+      </div><!-- /.lab -->
     </div>
   </section>
 
@@ -2730,7 +3447,7 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
       <div class="section-head split">
         <div class="reveal">
           <p class="eyebrow">03 <span class="tick">/</span> Selected work</p>
-          <h2 class="display" id="work-title">Four systems, <em>built end to end.</em></h2>
+          <h2 class="display" id="work-title">Three systems, <em>built end to end.</em></h2>
         </div>
         <div class="reveal" style="--d:80ms">
           <p class="copy" style="max-width:42ch">Each one started with a messy dataset and a question worth answering. Here&rsquo;s what came out.</p>
@@ -2905,45 +3622,51 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
       </article>
 
       <div class="work-grid">
-        <article class="card reveal" data-spotlight>
-          <div class="card__top">
-            <span class="card__num">03</span>
-            <svg class="card__glyph" viewBox="0 0 96 34" aria-hidden="true">
-              <g fill="rgba(242,240,233,.13)">
-                <rect x="2" y="2" width="8" height="8" rx="1.5"/><rect x="14" y="2" width="8" height="8" rx="1.5"/><rect x="26" y="2" width="8" height="8" rx="1.5"/><rect x="38" y="2" width="8" height="8" rx="1.5"/><rect x="50" y="2" width="8" height="8" rx="1.5"/><rect x="62" y="2" width="8" height="8" rx="1.5"/><rect x="74" y="2" width="8" height="8" rx="1.5"/><rect x="86" y="2" width="8" height="8" rx="1.5"/>
-                <rect x="2" y="14" width="8" height="8" rx="1.5"/><rect x="26" y="14" width="8" height="8" rx="1.5"/><rect x="50" y="14" width="8" height="8" rx="1.5"/><rect x="74" y="14" width="8" height="8" rx="1.5"/>
-              </g>
-              <g class="glyph-matrix" fill="rgba(200,241,105,.75)">
-                <rect x="14" y="14" width="8" height="8" rx="1.5"/><rect x="38" y="14" width="8" height="8" rx="1.5"/><rect x="62" y="14" width="8" height="8" rx="1.5"/><rect x="86" y="14" width="8" height="8" rx="1.5"/>
-                <rect x="26" y="26" width="8" height="6" rx="1.5"/><rect x="50" y="26" width="8" height="6" rx="1.5"/>
-              </g>
-            </svg>
+        <article class="card card--wide reveal" data-spotlight>
+          <div class="card--wide__main">
+            <div class="featured__meta">
+              <span class="badge badge--steady">Ensemble + LLM</span>
+              <span class="idx">03 / Credit Risk</span>
+            </div>
+            <h3>CrediCoach</h3>
+            <p class="card__sub">Credit risk predictor</p>
+            <p class="card__desc">A hybrid ensemble of Random Forest, XGBoost and a Keras neural network trained on 2,000+ credit records. Gemini turns each prediction into a plain-language risk breakdown.</p>
+            <ul class="feature-list">
+              <li>Three-model ensemble combining tree-based and neural scoring</li>
+              <li>Trained and evaluated across 2,000+ credit records</li>
+              <li>Plain-language risk explanations generated via Gemini API</li>
+            </ul>
+            <ul class="tags"><li>Ensemble</li><li>Random Forest</li><li>XGBoost</li><li>Keras</li><li>Gemini API</li></ul>
           </div>
-          <h3>EstateVision</h3>
-          <p class="card__sub">Property price predictor</p>
-          <p class="card__desc">A regression pipeline trained across 40 areas of Indore, forecasting property prices 5, 7 and 10 years out, then classifying each area into growth categories.</p>
-          <div class="card__metric"><b>R² 0.94 · 90%+</b><span>Regression / classification</span></div>
-          <ul class="tags"><li>Regression</li><li>Forecasting</li><li>Indore</li></ul>
-        </article>
-
-        <article class="card reveal" style="--d:80ms" data-spotlight>
-          <div class="card__top">
-            <span class="card__num">04</span>
-            <svg class="card__glyph glyph-bars" viewBox="0 0 96 34" aria-hidden="true">
-              <g fill="rgba(242,240,233,.14)">
-                <rect x="4" y="22" width="8" height="10" rx="1.5"/><rect x="20" y="16" width="8" height="16" rx="1.5"/><rect x="36" y="20" width="8" height="12" rx="1.5"/>
-              </g>
-              <g fill="rgba(200,241,105,.72)">
-                <rect x="52" y="10" width="8" height="22" rx="1.5"/><rect x="68" y="14" width="8" height="18" rx="1.5"/><rect x="84" y="4" width="8" height="28" rx="1.5"/>
-              </g>
-              <line x1="2" y1="33" x2="94" y2="33" stroke="rgba(242,240,233,.16)"/>
-            </svg>
+          <div class="card--wide__aside">
+            <div class="chart-card credicoach-card">
+              <div class="credicoach-card__head">
+                <span>CrediCoach // Risk Ensemble</span>
+                <b>2,000+ Records</b>
+              </div>
+              <div class="credicoach-card__viz">
+                <svg class="card__glyph glyph-bars" viewBox="0 0 96 34" aria-hidden="true">
+                  <g fill="rgba(242,240,233,.14)">
+                    <rect x="4" y="22" width="8" height="10" rx="1.5"/><rect x="20" y="16" width="8" height="16" rx="1.5"/><rect x="36" y="20" width="8" height="12" rx="1.5"/>
+                  </g>
+                  <g fill="rgba(200,241,105,.72)">
+                    <rect x="52" y="10" width="8" height="22" rx="1.5"/><rect x="68" y="14" width="8" height="18" rx="1.5"/><rect x="84" y="4" width="8" height="28" rx="1.5"/>
+                  </g>
+                  <line x1="2" y1="33" x2="94" y2="33" stroke="rgba(242,240,233,.16)"/>
+                </svg>
+                <div class="credicoach-card__kpi">
+                  <b>92% accuracy</b>
+                  <span>Hybrid classification benchmark</span>
+                </div>
+              </div>
+              <div class="aurelius-stages">
+                <div class="aurelius-stage"><span>01 · Trees</span><b>RF + XGBoost</b></div>
+                <div class="aurelius-stage"><span>02 · Neural</span><b>Keras Network</b></div>
+                <div class="aurelius-stage aurelius-stage--lime"><span>03 · Output</span><b>Gemini Breakdown</b></div>
+              </div>
+            </div>
+            <p class="chart-cap" style="padding-inline:2px"><span>Hybrid tabular ensemble · explainable output</span><span>Risk scoring</span></p>
           </div>
-          <h3>CrediCoach</h3>
-          <p class="card__sub">Credit risk predictor</p>
-          <p class="card__desc">A hybrid ensemble of Random Forest, XGBoost and a Keras neural network trained on 2,000+ credit records. Gemini turns each prediction into a plain-language risk breakdown.</p>
-          <div class="card__metric"><b>92% accuracy</b><span>On 2,000+ training records</span></div>
-          <ul class="tags"><li>Ensemble</li><li>XGBoost</li><li>Gemini API</li></ul>
         </article>
       </div>
     </div>
@@ -3006,8 +3729,11 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
       </ol>
 
       <div class="panels">
-        <div class="panel reveal" data-spotlight>
-          <h3>Leadership</h3>
+        <div class="panel reveal" data-spotlight aria-labelledby="leadership-heading">
+          <div class="panel__head">
+            <h3 id="leadership-heading">Leadership</h3>
+            <span class="panel__meta">03 Roles</span>
+          </div>
           <div class="mini">
             <div class="mini__t">Senior Advisor<span>IZAR Astronomy Club · BIT Jaipur</span></div>
             <div class="mini__d">Oct 2026 — Present</div>
@@ -3022,27 +3748,92 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
           </div>
         </div>
 
-        <div class="panel reveal" style="--d:80ms" data-spotlight>
-          <h3>Education &amp; Certifications</h3>
-          <div class="edu">
-            <div class="mini">
-              <div class="mini__t">B.Tech · Computer Science<span>Birla Institute of Technology, Jaipur</span></div>
-              <div class="mini__d">Aug 2024 — Present</div>
-            </div>
-            <div class="mini">
-              <div class="mini__t">Class 12<span>St. Benedict&rsquo;s School · Shivpuri, M.P.</span></div>
-              <div class="mini__d">2023</div>
-            </div>
+        <div class="panel panel--edu reveal" style="--d:80ms" data-spotlight aria-labelledby="edu-heading">
+          <div class="panel__head">
+            <h3 id="edu-heading">Education</h3>
+            <span class="panel__meta">Academic Track</span>
           </div>
-          <div class="certs">
-            <span class="cert">
-              <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.5 4.6 9 10 3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              OCI AI Foundations Associate · <span style="font-family:var(--mono);font-size:.62rem;color:var(--dim)">OC7498249</span>
-            </span>
-            <span class="cert">
-              <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.5 4.6 9 10 3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              OCI Generative AI Professional
-            </span>
+          <div class="edu-list">
+            <article class="edu-item">
+              <div class="edu-item__top">
+                <h4>B.Tech · Computer Science</h4>
+                <span class="edu-item__date">Aug 2024 — Present</span>
+              </div>
+              <p class="edu-item__org">Birla Institute of Technology, Mesra · Jaipur Campus</p>
+              <p class="edu-item__detail">Undergraduate degree in Computer Science focusing on machine learning, deep learning, NLP, and software systems.</p>
+            </article>
+            <article class="edu-item">
+              <div class="edu-item__top">
+                <h4>Class 12 · Senior Secondary</h4>
+                <span class="edu-item__date">2023</span>
+              </div>
+              <p class="edu-item__org">St. Benedict&rsquo;s School · Shivpuri, M.P.</p>
+              <p class="edu-item__detail">Completed senior secondary education prior to undergraduate engineering studies.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="panel panel--certs reveal" style="--d:140ms" data-spotlight aria-labelledby="certs-heading">
+          <div class="panel__head">
+            <h3 id="certs-heading">Certifications</h3>
+            <span class="panel__meta">02 Credentials · Oracle Cloud</span>
+          </div>
+          <div class="cert-grid">
+            <article class="cert-card">
+              <div class="cert-card__top">
+                <span class="cert-card__issuer">
+                  <span class="cert-card__logo" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="10" rx="5" stroke="#EF4444" stroke-width="2.2"/></svg>
+                  </span>
+                  Oracle Cloud Infrastructure
+                </span>
+                <span class="cert-card__date">Verified · Active</span>
+              </div>
+              <h4 class="cert-card__title">OCI AI Foundations Associate</h4>
+              <p class="cert-card__desc">Core artificial intelligence, machine learning, deep learning, and generative AI services on Oracle Cloud Infrastructure.</p>
+              <div class="cert-card__foot">
+                <span class="cert-card__id">ID: <b>OC7498249</b></span>
+                <div class="cert-card__actions">
+                  <button class="cert-btn copy-btn" type="button" data-copy="OC7498249" data-copy-default="Copy ID" data-copy-toast="Credential ID OC7498249 copied" aria-label="Copy credential ID OC7498249">
+                    <svg class="copy-btn__ico copy-btn__ico--copy" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
+                      <path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="copy-btn__ico copy-btn__ico--check" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path pathLength="1" d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="copy-btn__label">Copy ID</span>
+                  </button>
+                  <a class="cert-btn cert-btn--primary" href="https://www.linkedin.com/in/aditya-bilgaiyan-203845239/" target="_blank" rel="noopener noreferrer">
+                    View Credential
+                    <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="cert-card">
+              <div class="cert-card__top">
+                <span class="cert-card__issuer">
+                  <span class="cert-card__logo" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="10" rx="5" stroke="#EF4444" stroke-width="2.2"/></svg>
+                  </span>
+                  Oracle Cloud Infrastructure
+                </span>
+                <span class="cert-card__date">Certified · Active</span>
+              </div>
+              <h4 class="cert-card__title">OCI Generative AI Professional</h4>
+              <p class="cert-card__desc">Large language model architectures, RAG pipelines, fine-tuning workflows, and generative AI deployment on OCI.</p>
+              <div class="cert-card__foot">
+                <span class="cert-card__id">Track: <b>GenAI &amp; LLMs</b></span>
+                <div class="cert-card__actions">
+                  <a class="cert-btn cert-btn--primary" href="https://www.linkedin.com/in/aditya-bilgaiyan-203845239/" target="_blank" rel="noopener noreferrer">
+                    View Credential
+                    <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </div>
@@ -3177,27 +3968,13 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
 
 <!-- PAGE ROAD MODE -->
 <div class="road" id="road" hidden>
-  <div class="road__scene" aria-hidden="true">
-    <div class="road__sky"></div>
-    <div class="road__sun"></div>
-    <div class="road__ridge road__ridge--far"></div>
-    <div class="road__ridge road__ridge--mid"></div>
-    <div class="road__horizon"></div>
-    <div class="road__ground"></div>
-    <div class="road__reflectors"></div>
-    <div class="road__bed">
-      <i class="road__edge road__edge--top"></i>
-      <i class="road__lane"></i>
-      <i class="road__lane road__lane--thin"></i>
-      <i class="road__edge road__edge--bottom"></i>
-    </div>
-  </div>
-  <div class="road__signs" id="roadSigns" role="group" aria-label="Roadside stops"></div>
+  <canvas class="road__canvas" id="roadCanvas" aria-hidden="true"></canvas>
+  <div class="road__vignette" aria-hidden="true"></div>
 </div>
 
 <div class="road__hud" id="roadHud" role="group" aria-label="Page Road controls" tabindex="-1" hidden>
   <div class="road__meter">
-    <p class="road__now"><span class="road__now-k">Now at</span><strong id="roadNow">Home</strong></p>
+    <p class="road__now"><span class="road__now-k"><span class="road__env-tag" id="roadEnvTag">Desert Dunes</span><span>· Now at</span></span><strong id="roadNow">Home</strong></p>
     <div class="road__bar" aria-hidden="true"><span id="roadBar"></span></div>
   </div>
   <div class="road__route" id="roadRoute" role="group" aria-label="Jump to a stop"></div>
@@ -3510,19 +4287,8 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
   </svg>
 </div>
 
-<!-- Bottom-center floating controls: opt-in SFX toggle + character position reset -->
+<!-- Bottom-center floating control: character position reset -->
 <div class="marvel-dock" aria-label="Character controls">
-  <button class="marvel-pill marvel-audio" id="marvelAudio" type="button" aria-pressed="false" aria-label="Enable character sound effects" title="Toggle character sound effects">
-    <svg class="ico-off" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M3 6.2H5.6L9 3.4v9.2L5.6 9.8H3V6.2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="m11.5 6 3 4m0-4-3 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-    </svg>
-    <svg class="ico-on" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M3 6.2H5.6L9 3.4v9.2L5.6 9.8H3V6.2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M11.3 5.5a3.5 3.5 0 0 1 0 5M13.2 3.8a5.8 5.8 0 0 1 0 8.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-    </svg>
-    <span class="marvel-audio__full">SFX</span>
-  </button>
   <button class="marvel-pill marvel-reset" id="marvelReset" type="button" aria-label="Reset character positions" hidden>
     <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2v3.2h3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span class="marvel-reset__full">Reset characters</span>
@@ -4021,6 +4787,31 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
     counters.forEach(runCounter);
   }
 
+  /* domain filter tabs */
+  var domainsGrid = document.getElementById("skillsDomains");
+  var domainTabs = Array.prototype.slice.call(document.querySelectorAll("[data-domain-filter]"));
+  if (domainsGrid && domainTabs.length) {
+    var domainCards = Array.prototype.slice.call(domainsGrid.querySelectorAll(".domain-card"));
+    domainTabs.forEach(function(tab){
+      tab.addEventListener("click", function(){
+        var target = tab.getAttribute("data-domain-filter") || "all";
+        domainTabs.forEach(function(btn){
+          btn.setAttribute("aria-pressed", btn === tab ? "true" : "false");
+        });
+        domainsGrid.classList.toggle("is-filtered", target !== "all");
+        domainCards.forEach(function(card){
+          var show = target === "all" || card.getAttribute("data-domain") === target;
+          card.hidden = !show;
+          card.classList.remove("is-filtered-in");
+          if (show && !reduce) {
+            void card.offsetWidth;
+            card.classList.add("is-filtered-in");
+          }
+        });
+      });
+    });
+  }
+
   /* card spotlight (rAF-throttled) */
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduce) {
     document.querySelectorAll("[data-spotlight]").forEach(function(card){
@@ -4086,8 +4877,6 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
     }, 2400);
   }
 
-  var copyBtn = document.getElementById("copyEmail");
-  var copyTimer = null;
   function fallbackCopy(text){
     var ta = document.createElement("textarea");
     ta.value = text;
@@ -4099,31 +4888,35 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
     try { document.execCommand("copy"); } catch (_) {}
     document.body.removeChild(ta);
   }
-  if (copyBtn) {
-    var labelEl = copyBtn.querySelector(".copy-btn__label");
-    copyBtn.addEventListener("click", function(){
-      var email = copyBtn.getAttribute("data-copy") || "";
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    var labelEl = btn.querySelector(".copy-btn__label");
+    var defaultLabel = btn.getAttribute("data-copy-default") || (labelEl ? labelEl.textContent : "Copy");
+    var toastText = btn.getAttribute("data-copy-toast") || "Email copied to clipboard";
+    var timer = null;
+    btn.addEventListener("click", function(){
+      var val = btn.getAttribute("data-copy") || "";
+      if (!val) return;
       var onSuccess = function(){
-        copyBtn.classList.add("is-copied");
+        btn.classList.add("is-copied");
         if (labelEl) labelEl.textContent = "Copied";
-        showToast("Email copied to clipboard");
-        if (copyTimer) clearTimeout(copyTimer);
-        copyTimer = setTimeout(function(){
-          copyBtn.classList.remove("is-copied");
-          if (labelEl) labelEl.textContent = "Copy";
+        showToast(toastText);
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function(){
+          btn.classList.remove("is-copied");
+          if (labelEl) labelEl.textContent = defaultLabel;
         }, 2200);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(onSuccess, function(){
-          fallbackCopy(email);
+        navigator.clipboard.writeText(val).then(onSuccess, function(){
+          fallbackCopy(val);
           onSuccess();
         });
       } else {
-        fallbackCopy(email);
+        fallbackCopy(val);
         onSuccess();
       }
     });
-  }
+  });
 })();
 </script>
 
@@ -6509,11 +7302,12 @@ void main(){
 </script>
 <script>
 /* ==========================================================================
-   Page Road mode
-   Lays the real sections out as stops along one straight road and moves the
-   camera with a single transform, so every link, button, image and script
-   interaction keeps working. Travel by wheel, touch, arrow keys or the HUD.
-   Presentation only: nothing leaves the page.
+   Page Road mode — 3D Perspective Highway & Randomized World
+   Transforms the real portfolio sections into physical slabs along one
+   continuous 3D perspective highway extending toward a randomized horizon
+   environment (desert, cyber city, forest, mountain, neon, coastal, space).
+   Nothing is duplicated, so every link, button, form, filter & character stays
+   interactive. Travel by wheel, swipe, arrow keys, clicking ahead, or HUD.
    ========================================================================== */
 (function(){
   "use strict";
@@ -6522,18 +7316,22 @@ void main(){
   var reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
   var toggle = document.getElementById("roadToggle");
   var road = document.getElementById("road");
+  var canvas = document.getElementById("roadCanvas");
   var hud = document.getElementById("roadHud");
   var main = document.getElementById("main");
-  if (!toggle || !road || !hud || !main) return;
+  if (!toggle || !road || !canvas || !hud || !main) return;
+
+  var ctx = canvas.getContext("2d");
+  if (!ctx) return;
 
   var sections = Array.prototype.filter.call(main.children, function(el){
     return el.tagName === "SECTION";
   });
   if (sections.length < 2) return;
 
-  var signWrap = document.getElementById("roadSigns");
   var routeWrap = document.getElementById("roadRoute");
   var nowEl = document.getElementById("roadNow");
+  var envTagEl = document.getElementById("roadEnvTag");
   var countEl = document.getElementById("roadCount");
   var barEl = document.getElementById("roadBar");
   var statusEl = document.getElementById("roadStatus");
@@ -6541,43 +7339,56 @@ void main(){
   var nextBtn = document.getElementById("roadNext");
   var exitBtn = document.getElementById("roadExit");
 
-  var NAMES = {about:"About", toolkit:"Toolkit", work:"Work", experience:"Experience", beyond:"Beyond", contact:"Contact"};
-  var stops = sections.map(function(sec, i){
-    var heading = sec.querySelector("h1, h2");
-    var name = NAMES[sec.id] || (heading ? heading.textContent.replace(/\s+/g, " ").trim() : "Stop " + (i + 1));
-    return {el: sec, name: name || ("Stop " + (i + 1))};
-  });
-  stops[0].name = "Home";
+  var META = {
+    about:      { name: "About",      plaque: "About · Philosophy",           sub: "Grounded in real data" },
+    toolkit:    { name: "Skills",     plaque: "Skills & Domains",             sub: "07 Technology Domains" },
+    work:       { name: "Projects",   plaque: "Selected Projects",            sub: "ThinkAlpha · Aurelius · CrediCoach" },
+    experience: { name: "Experience", plaque: "Experience · Edu · Certs",     sub: "Internships · Degrees · OCI" },
+    beyond:     { name: "Beyond",     plaque: "Beyond Code",                  sub: "Writing · Poetry · Music" },
+    contact:    { name: "Contact",    plaque: "Contact · Connect",            sub: "Jaipur, IN · Email & Links" }
+  };
 
   var pad2 = function(n){ return n < 10 ? "0" + n : String(n); };
-  var signs = [];
-  var chips = [];
-
-  function makeSpan(cls, text){
+  var makeSpan = function(cls, text){
     var s = document.createElement("span");
     s.className = cls;
     s.textContent = text;
     return s;
-  }
+  };
 
-  var active = false, x = 0, targetX = 0, step = 0, maxX = 0;
-  var activeIndex = 0, startIndex = 0, startY = 0, traveled = false;
-  var rafId = 0, snapTimer = 0, touch = null;
+  var stops = sections.map(function(sec, i){
+    var m = META[sec.id] || (i === 0
+      ? { name: "Home", plaque: "Home · Portfolio 2026", sub: "Aditya Bilgaiyan · ML Engineer" }
+      : { name: "Stop " + (i + 1), plaque: "Section " + pad2(i + 1), sub: "Portfolio Route" });
 
+    if (!sec.querySelector(".road-plaque")) {
+      var host = sec.querySelector(".wrap") || sec;
+      var plaque = document.createElement("div");
+      plaque.className = "road-plaque";
+      plaque.setAttribute("aria-hidden", "true");
+
+      var left = document.createElement("div");
+      left.className = "road-plaque__left";
+      left.appendChild(makeSpan("road-plaque__num", pad2(i + 1)));
+      left.appendChild(makeSpan("road-plaque__title", m.plaque));
+
+      var right = document.createElement("div");
+      right.className = "road-plaque__right";
+      right.appendChild(makeSpan("road-plaque__sub", m.sub));
+      right.appendChild(makeSpan("road-plaque__km", "KM " + pad2(i * 2)));
+      var cue = makeSpan("road-plaque__cue", "Active Stop");
+      right.appendChild(cue);
+
+      plaque.appendChild(left);
+      plaque.appendChild(right);
+      host.insertBefore(plaque, host.firstChild);
+    }
+
+    return { el: sec, name: m.name, cueEl: sec.querySelector(".road-plaque__cue") };
+  });
+
+  var chips = [];
   stops.forEach(function(stop, i){
-    stop.el.style.setProperty("--ri", i);
-
-    var sign = document.createElement("button");
-    sign.type = "button";
-    sign.className = "road__sign";
-    sign.style.setProperty("--si", i);
-    sign.setAttribute("aria-label", "Travel to " + stop.name);
-    sign.appendChild(makeSpan("road__sign-n", pad2(i + 1)));
-    sign.appendChild(makeSpan("road__sign-t", stop.name));
-    sign.addEventListener("click", function(){ goTo(i); });
-    signWrap.appendChild(sign);
-    signs.push(sign);
-
     var chip = document.createElement("button");
     chip.type = "button";
     chip.className = "road__stop";
@@ -6587,20 +7398,179 @@ void main(){
     chip.addEventListener("click", function(){ goTo(i); });
     routeWrap.appendChild(chip);
     chips.push(chip);
+
+    stop.el.addEventListener("click", function(e){
+      if (!active) return;
+      var state = stop.el.getAttribute("data-road-state");
+      if (state === "ahead" || state === "behind"){
+        e.preventDefault();
+        e.stopPropagation();
+        goTo(i);
+      }
+    }, true);
   });
 
-  function measure(){
-    var vw = window.innerWidth || root.clientWidth;
-    var panelW = sections[0].getBoundingClientRect().width || Math.min(1080, vw - 48);
-    var gap = Math.max(88, Math.min(300, vw * 0.14));
-    step = panelW + gap;
-    maxX = Math.max(0, (stops.length - 1) * step);
-    root.style.setProperty("--road-step", step.toFixed(2) + "px");
+  /* ---------- 7 randomized atmospheric world themes ---------- */
+  var THEMES = [
+    {
+      id: "desert", label: "Desert Dunes",
+      sky: ["#191018", "#5B292A", "#B75E42", "#EA9F70"],
+      orb: { x: 0.67, y: 0.16, r: 0.085, color: "rgba(255,244,218,.94)", glow: "rgba(255,176,108,.45)" },
+      far: "#73372C", mid: "#471F1D",
+      groundTop: "#4B221D", groundBot: "#120B0B",
+      roadTop: "#241717", roadBot: "#0C0A0A",
+      rail: "rgba(244,174,106,.78)", dash: "rgba(255,222,162,.68)",
+      particle: "rgba(255,212,150,", kind: "dunes"
+    },
+    {
+      id: "cyber", label: "Futuristic City",
+      sky: ["#050812", "#0C152B", "#162646", "#253E66"],
+      orb: { x: 0.50, y: 0.25, r: 0.14, color: "rgba(116,220,255,.22)", glow: "rgba(92,210,255,.32)" },
+      far: "#0E1A30", mid: "#070E1D",
+      groundTop: "#0C1628", groundBot: "#05070D",
+      roadTop: "#101929", roadBot: "#06080E",
+      rail: "rgba(96,222,255,.72)", dash: "rgba(200,241,105,.65)",
+      particle: "rgba(130,230,255,", kind: "city"
+    },
+    {
+      id: "forest", label: "Forest Highway",
+      sky: ["#060E0C", "#0F221C", "#1A372D", "#2E5847"],
+      orb: { x: 0.34, y: 0.15, r: 0.068, color: "rgba(228,252,235,.82)", glow: "rgba(154,230,176,.35)" },
+      far: "#142B22", mid: "#0A1713",
+      groundTop: "#13261E", groundBot: "#070C0A",
+      roadTop: "#141D18", roadBot: "#080B09",
+      rail: "rgba(168,230,126,.66)", dash: "rgba(218,248,176,.62)",
+      particle: "rgba(200,241,105,", kind: "forest"
+    },
+    {
+      id: "mountain", label: "Alpine Pass",
+      sky: ["#080D18", "#172740", "#2C4563", "#5A7492"],
+      orb: { x: 0.62, y: 0.17, r: 0.065, color: "rgba(255,244,214,.88)", glow: "rgba(255,204,132,.36)" },
+      far: "#263B54", mid: "#152132",
+      groundTop: "#1B2533", groundBot: "#090C11",
+      roadTop: "#181E27", roadBot: "#090B0E",
+      rail: "rgba(200,241,105,.68)", dash: "rgba(242,240,233,.64)",
+      particle: "rgba(235,242,255,", kind: "peaks"
+    },
+    {
+      id: "neon", label: "Neon Midnight",
+      sky: ["#05040B", "#110924", "#210E40", "#3D1862"],
+      orb: { x: 0.50, y: 0.21, r: 0.10, color: "rgba(255,158,196,.78)", glow: "rgba(196,102,255,.42)" },
+      far: "#1A0D31", mid: "#0C071A",
+      groundTop: "#150C26", groundBot: "#06040B",
+      roadTop: "#140E22", roadBot: "#06050A",
+      rail: "rgba(200,241,105,.78)", dash: "rgba(198,136,255,.68)",
+      particle: "rgba(220,170,255,", kind: "neon"
+    },
+    {
+      id: "coastal", label: "Coastal Route",
+      sky: ["#07111C", "#11283C", "#1F4760", "#4A7890"],
+      orb: { x: 0.72, y: 0.18, r: 0.072, color: "rgba(255,232,190,.9)", glow: "rgba(255,180,115,.4)" },
+      far: "#17374B", mid: "#0D1E2B",
+      groundTop: "#132B3A", groundBot: "#070D12",
+      roadTop: "#151D24", roadBot: "#080B0E",
+      rail: "rgba(148,236,214,.72)", dash: "rgba(242,240,233,.65)",
+      particle: "rgba(215,244,255,", kind: "coastal"
+    },
+    {
+      id: "space", label: "Deep Orbit",
+      sky: ["#030408", "#070A15", "#0E1428", "#182140"],
+      orb: { x: 0.68, y: 0.14, r: 0.068, color: "rgba(198,220,255,.85)", glow: "rgba(130,176,255,.36)", ringed: true },
+      far: "#10172C", mid: "#080C17",
+      groundTop: "#0D1220", groundBot: "#05060B",
+      roadTop: "#101420", roadBot: "#06070B",
+      rail: "rgba(200,241,105,.76)", dash: "rgba(164,206,255,.66)",
+      particle: "rgba(232,242,255,", kind: "space"
+    }
+  ];
+
+  var currentTheme = THEMES[0];
+  var lastThemeIdx = -1;
+
+  /* pre-seeded deterministic ambient particles & skyline data */
+  var stars = [];
+  var motes = [];
+  var clouds = [];
+  var buildings = [];
+  for (var si = 0; si < 72; si++){
+    stars.push({
+      x: (Math.sin(si * 12.9898) * 43758.5453) % 1,
+      y: ((Math.sin(si * 78.233) * 19341.123) % 1) * 0.65,
+      r: 0.6 + (si % 3) * 0.55,
+      sp: 0.6 + (si % 5) * 0.35,
+      ph: si * 0.9
+    });
+    if (stars[si].x < 0) stars[si].x += 1;
+    if (stars[si].y < 0) stars[si].y = Math.abs(stars[si].y);
+  }
+  for (var mi = 0; mi < 38; mi++){
+    motes.push({
+      x: ((mi * 37) % 100) / 100,
+      y: ((mi * 53) % 82) / 100,
+      vx: 0.008 + (mi % 4) * 0.004,
+      vy: -0.004 - (mi % 3) * 0.003,
+      r: 1 + (mi % 3) * 0.8,
+      a: 0.16 + (mi % 4) * 0.08
+    });
+  }
+  for (var ci = 0; ci < 7; ci++){
+    clouds.push({
+      x: (ci * 0.18) % 1.15 - 0.1,
+      y: 0.07 + (ci % 4) * 0.045,
+      w: 0.14 + (ci % 3) * 0.08,
+      h: 0.024 + (ci % 2) * 0.012,
+      sp: 0.004 + (ci % 3) * 0.002
+    });
+  }
+  for (var bi = 0; bi < 22; bi++){
+    var side = bi < 11 ? 0 : 1;
+    var slot = bi % 11;
+    var bx = side === 0 ? slot * 0.036 : 0.61 + slot * 0.036;
+    var distFromCenter = side === 0 ? (11 - slot) : (slot + 1);
+    buildings.push({
+      x: bx,
+      w: 0.028 + (bi % 3) * 0.009,
+      h: 0.05 + (distFromCenter * 0.014) + ((bi * 7) % 5) * 0.024,
+      lit: (bi % 2) === 0,
+      tier: bi % 2
+    });
   }
 
-  function idxFromX(value){
-    if (!step) return 0;
-    return Math.max(0, Math.min(stops.length - 1, Math.round(value / step)));
+  /* ---------- state & layout geometry ---------- */
+  var active = false;
+  var pos = 0, targetPos = 0, vel = 0;
+  var activeIndex = 0, startIndex = 0, startY = 0, traveled = false;
+  var rafId = 0, snapTimer = 0, touch = null;
+  var W = 1280, H = 800, DPR = 1;
+  var horizonY = 220, deckTop = 340, deckH = 380, deckW = 960, persp = 940;
+  var isMobile = false, isTablet = false;
+
+  function measure(){
+    W = window.innerWidth || root.clientWidth || 1280;
+    H = window.innerHeight || root.clientHeight || 800;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    isMobile = W <= 620;
+    isTablet = W > 620 && W <= 1024;
+
+    horizonY = Math.round(H * (isMobile ? 0.19 : (isTablet ? 0.21 : 0.23)));
+    deckTop = Math.round(H * (isMobile ? 0.34 : (isTablet ? 0.40 : 0.45)));
+    var deckBot = isMobile ? 96 : (isTablet ? 114 : 84);
+    deckH = Math.max(220, H - deckTop - deckBot);
+    deckW = isMobile ? Math.max(260, W - 20) : (isTablet ? Math.min(800, W - 56) : Math.min(980, W - 120));
+    persp = isMobile ? 1200 : (isTablet ? 1020 : 920);
+
+    root.style.setProperty("--road-horizon-y", horizonY + "px");
+    root.style.setProperty("--road-deck-top", deckTop + "px");
+    root.style.setProperty("--road-deck-h", deckH + "px");
+    root.style.setProperty("--road-deck-w", deckW + "px");
+    root.style.setProperty("--road-persp", persp + "px");
+
+    canvas.width = Math.max(1, Math.round(W * DPR));
+    canvas.height = Math.max(1, Math.round(H * DPR));
+  }
+
+  function idxFromPos(v){
+    return Math.max(0, Math.min(stops.length - 1, Math.round(v)));
   }
 
   function setActive(i){
@@ -6608,7 +7578,6 @@ void main(){
     if (nowEl) nowEl.textContent = stops[i].name;
     if (countEl) countEl.textContent = pad2(i + 1) + " / " + pad2(stops.length);
     if (statusEl) statusEl.textContent = stops[i].name + ", stop " + (i + 1) + " of " + stops.length;
-    signs.forEach(function(el, j){ el.classList.toggle("is-active", j === i); });
     chips.forEach(function(el, j){
       el.classList.toggle("is-active", j === i);
       if (j === i) el.setAttribute("aria-current", "true");
@@ -6622,35 +7591,465 @@ void main(){
     });
   }
 
-  function apply(){
-    root.style.setProperty("--road-x", x.toFixed(2) + "px");
-    if (barEl) barEl.style.transform = "scaleX(" + (maxX > 0 ? Math.min(Math.max(x / maxX, 0), 1) : 0) + ")";
-    var i = idxFromX(x);
-    if (i !== activeIndex) setActive(i);
+  function updateSlabs(){
+    var maxPos = Math.max(1, stops.length - 1);
+    if (barEl) barEl.style.transform = "scaleX(" + Math.min(Math.max(pos / maxPos, 0), 1).toFixed(4) + ")";
+
+    var idx = idxFromPos(pos);
+    if (idx !== activeIndex) setActive(idx);
+
+    var reduce = reduceMq.matches;
+    var tiltMax = isMobile ? 34 : (isTablet ? 48 : 58);
+    var zStep = isMobile ? 340 : 520;
+
+    for (var i = 0; i < stops.length; i++){
+      var el = stops[i].el;
+      var cue = stops[i].cueEl;
+      var d = i - pos;
+
+      if (d > 3.6 || d < -1.05){
+        el.style.opacity = "0";
+        el.style.visibility = "hidden";
+        el.style.pointerEvents = "none";
+        el.style.transform = "translate3d(0,0,-2400px)";
+        el.removeAttribute("data-road-state");
+        continue;
+      }
+
+      el.style.visibility = "visible";
+
+      if (reduce){
+        var near = Math.abs(d) < 0.35;
+        el.style.opacity = near ? String((1 - Math.abs(d) * 2.5).toFixed(3)) : "0";
+        el.style.transform = "translate3d(0,0,0)";
+        el.style.zIndex = near ? "900" : "10";
+        el.style.pointerEvents = near ? "auto" : "none";
+        el.setAttribute("data-road-state", near ? "active" : (d > 0 ? "ahead" : "behind"));
+        if (cue) cue.textContent = near ? "Active Stop" : "Jump Here";
+        continue;
+      }
+
+      if (Math.abs(d) < 0.008 && Math.abs(vel) < 0.004){
+        el.style.transform = "translate3d(0,0,0)";
+        el.style.opacity = "1";
+        el.style.zIndex = "900";
+        el.style.pointerEvents = "auto";
+        el.setAttribute("data-road-state", "active");
+        if (cue) cue.textContent = "Active Stop";
+      } else if (d >= 0){
+        var tilt = tiltMax * (1 - Math.exp(-3.4 * d));
+        var z = -d * zStep;
+        var yLift = -Math.min(14, d * 4);
+        var fade = d <= 2.3 ? 1 : Math.max(0, 1 - (d - 2.3) / 1.3);
+        var isInteractive = d < 0.22;
+        el.style.transform = "translate3d(0," + yLift.toFixed(1) + "px," + z.toFixed(1) + "px) rotateX(" + tilt.toFixed(2) + "deg)";
+        el.style.opacity = fade.toFixed(3);
+        el.style.zIndex = String(Math.round(900 - d * 120));
+        el.style.pointerEvents = fade > 0.08 ? "auto" : "none";
+        el.setAttribute("data-road-state", isInteractive ? "active" : "ahead");
+        if (cue) cue.textContent = isInteractive ? "Active Stop" : "Click to Travel";
+      } else {
+        var back = -d;
+        var isBackActive = back < 0.22;
+        var tiltBack = (isMobile ? 28 : 48) * (1 - Math.exp(-3.8 * back));
+        var yDrop = back * (isMobile ? 190 : 300);
+        var zNear = Math.min(persp * 0.28, back * 230);
+        var fadeBack = back < 0.25 ? 1 : Math.max(0, 1 - (back - 0.25) / 0.72);
+        el.style.transform = "translate3d(0," + yDrop.toFixed(1) + "px," + zNear.toFixed(1) + "px) rotateX(" + tiltBack.toFixed(2) + "deg)";
+        el.style.opacity = fadeBack.toFixed(3);
+        el.style.zIndex = String(Math.round(920 + back * 60));
+        el.style.pointerEvents = fadeBack > 0.15 ? "auto" : "none";
+        el.setAttribute("data-road-state", isBackActive ? "active" : "behind");
+        if (cue) cue.textContent = isBackActive ? "Active Stop" : "Passed";
+      }
+    }
   }
 
-  function frame(){
-    rafId = 0;
-    var diff = targetX - x;
-    if (Math.abs(diff) < 0.5){ x = targetX; apply(); return; }
-    x += diff * 0.18;
-    apply();
-    rafId = requestAnimationFrame(frame);
+  /* ---------- canvas horizon & perspective road renderer ---------- */
+  function drawSkyAndScenery(t, th){
+    var sky = ctx.createLinearGradient(0, 0, 0, horizonY + 12);
+    sky.addColorStop(0, th.sky[0]);
+    sky.addColorStop(0.36, th.sky[1]);
+    sky.addColorStop(0.72, th.sky[2]);
+    sky.addColorStop(1, th.sky[3]);
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, horizonY + 14);
+
+    /* stars for night/space/mountain */
+    if (th.id === "space" || th.id === "neon" || th.id === "cyber" || th.id === "mountain"){
+      var starAlpha = th.id === "space" ? 0.85 : (th.id === "neon" ? 0.52 : 0.28);
+      for (var i = 0; i < stars.length; i++){
+        var st = stars[i];
+        var sx = ((st.x - pos * 0.004 * st.sp) % 1 + 1) % 1 * W;
+        var sy = st.y * horizonY * 1.15;
+        var tw = 0.45 + 0.55 * Math.sin(t * 1.4 * st.sp + st.ph);
+        ctx.fillStyle = "rgba(240,246,255," + (starAlpha * tw).toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.arc(sx, sy, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    /* celestial sun / moon / planet */
+    var orb = th.orb;
+    var ox = (orb.x - pos * 0.008) * W;
+    var oy = orb.y * H;
+    var or = orb.r * Math.min(W, H * 1.25);
+    var halo = ctx.createRadialGradient(ox, oy, or * 0.15, ox, oy, or * 2.8);
+    halo.addColorStop(0, orb.glow);
+    halo.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(ox, oy, or * 2.8, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = orb.color;
+    ctx.beginPath();
+    ctx.arc(ox, oy, or, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (orb.ringed){
+      ctx.save();
+      ctx.translate(ox, oy);
+      ctx.rotate(-0.28);
+      ctx.strokeStyle = "rgba(200,224,255,.42)";
+      ctx.lineWidth = Math.max(1.5, or * 0.08);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, or * 1.95, or * 0.42, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* drifting soft clouds / mist */
+    if (th.id !== "space"){
+      ctx.fillStyle = th.id === "desert" ? "rgba(255,214,185,.08)" : "rgba(220,235,255,.06)";
+      for (var c = 0; c < clouds.length; c++){
+        var cl = clouds[c];
+        var cx = ((cl.x + t * cl.sp - pos * 0.012) % 1.3 + 1.3) % 1.3 - 0.15;
+        ctx.beginPath();
+        ctx.ellipse(cx * W, cl.y * H, cl.w * W * 0.5, cl.h * H, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    /* parallax horizon silhouettes parting cleanly at 0.50 road pass */
+    var shiftFar = -pos * 0.014 * W;
+    var shiftMid = -pos * 0.026 * W;
+
+    if (th.kind === "dunes"){
+      ctx.fillStyle = th.far;
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY + 8);
+      ctx.bezierCurveTo(W * 0.18 + shiftFar * 0.3, horizonY - H * 0.13, W * 0.36, horizonY - H * 0.06, W * 0.47, horizonY - 2);
+      ctx.lineTo(W * 0.53, horizonY - 2);
+      ctx.bezierCurveTo(W * 0.65, horizonY - H * 0.08, W * 0.80 + shiftFar * 0.3, horizonY - H * 0.16, W, horizonY - H * 0.04);
+      ctx.lineTo(W, horizonY + 8);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = th.mid;
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY + 8);
+      ctx.bezierCurveTo(W * 0.14 + shiftMid * 0.3, horizonY - H * 0.09, W * 0.34, horizonY - H * 0.03, W * 0.45, horizonY + 2);
+      ctx.lineTo(W * 0.55, horizonY + 2);
+      ctx.bezierCurveTo(W * 0.66, horizonY - H * 0.05, W * 0.84 + shiftMid * 0.3, horizonY - H * 0.11, W, horizonY - H * 0.01);
+      ctx.lineTo(W, horizonY + 8);
+      ctx.closePath();
+      ctx.fill();
+    } else if (th.kind === "city"){
+      ctx.fillStyle = th.far;
+      ctx.fillRect(0, horizonY - H * 0.02, W, H * 0.04);
+      for (var b = 0; b < buildings.length; b++){
+        var bd = buildings[b];
+        var bx = bd.x * W + (bd.tier === 0 ? shiftFar * 0.25 : shiftMid * 0.3);
+        var bw = bd.w * W;
+        var bh = bd.h * H;
+        ctx.fillStyle = bd.tier === 0 ? th.far : th.mid;
+        ctx.fillRect(bx, horizonY - bh, bw, bh + 6);
+        if (bd.lit){
+          ctx.fillStyle = "rgba(120,224,255,.22)";
+          for (var wy = horizonY - bh + 8; wy < horizonY - 8; wy += 10){
+            ctx.fillRect(bx + 4, wy, Math.max(3, bw - 8), 2);
+          }
+        }
+      }
+    } else if (th.kind === "forest"){
+      ctx.fillStyle = th.far;
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY + 8);
+      for (var fx = 0; fx <= 24; fx++){
+        var u = fx / 24;
+        var gap = Math.max(0, 1 - Math.exp(-Math.pow((u - 0.5) * 7.5, 2)));
+        var treeH = (0.04 + 0.07 * Math.abs(Math.sin(fx * 2.4 + 0.7))) * H * gap;
+        ctx.lineTo(u * W, horizonY - treeH);
+      }
+      ctx.lineTo(W, horizonY + 8);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = th.mid;
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY + 8);
+      for (var mx = 0; mx <= 32; mx++){
+        var mu = mx / 32;
+        var mgap = Math.max(0, 1 - Math.exp(-Math.pow((mu - 0.5) * 6.5, 2)));
+        var mh = (0.02 + 0.055 * Math.abs(Math.cos(mx * 3.1))) * H * mgap;
+        ctx.lineTo(mu * W, horizonY - mh);
+      }
+      ctx.lineTo(W, horizonY + 8);
+      ctx.closePath();
+      ctx.fill();
+    } else if (th.kind === "coastal"){
+      /* ocean horizon band with gentle sun shimmer & sweeping headland cliffs */
+      var sea = ctx.createLinearGradient(0, horizonY - H * 0.02, W, horizonY + 4);
+      sea.addColorStop(0, "#102737");
+      sea.addColorStop(0.55, "#193A4F");
+      sea.addColorStop(1, "#2A5872");
+      ctx.fillStyle = sea;
+      ctx.fillRect(0, horizonY - H * 0.018, W, H * 0.02 + 6);
+
+      ctx.fillStyle = "rgba(255,220,165,.22)";
+      for (var wr = 0; wr < 4; wr++){
+        var rw = (0.14 - wr * 0.025) * W;
+        var rx = ox - rw * 0.5 + Math.sin(t * 1.4 + wr) * 6;
+        ctx.fillRect(rx, horizonY - H * 0.014 + wr * 3, rw, 1.5);
+      }
+
+      ctx.fillStyle = th.far;
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY + 6);
+      ctx.bezierCurveTo(W * 0.14 + shiftFar * 0.2, horizonY - H * 0.10, W * 0.30, horizonY - H * 0.055, W * 0.46, horizonY + 2);
+      ctx.lineTo(0, horizonY + 6);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = th.mid;
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY + 6);
+      ctx.bezierCurveTo(W * 0.12 + shiftMid * 0.2, horizonY - H * 0.075, W * 0.26, horizonY - H * 0.035, W * 0.41, horizonY + 2);
+      ctx.lineTo(0, horizonY + 6);
+      ctx.closePath();
+      ctx.fill();
+    } else {
+      /* jagged alpine / neon / lunar ridges parting at 0.50 */
+      ctx.fillStyle = th.far;
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY + 6);
+      var ptsF = [[0,0.08],[0.12,0.14],[0.24,0.06],[0.36,0.11],[0.46,0.01],[0.54,0.01],[0.64,0.10],[0.76,0.05],[0.88,0.15],[1,0.07]];
+      for (var pf = 0; pf < ptsF.length; pf++){
+        ctx.lineTo(ptsF[pf][0] * W + shiftFar * 0.15, horizonY - ptsF[pf][1] * H);
+      }
+      ctx.lineTo(W, horizonY + 6);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = th.mid;
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY + 6);
+      var ptsM = [[0,0.05],[0.16,0.09],[0.30,0.04],[0.43,0.01],[0.57,0.01],[0.70,0.05],[0.85,0.10],[1,0.04]];
+      for (var pm = 0; pm < ptsM.length; pm++){
+        ctx.lineTo(ptsM[pm][0] * W + shiftMid * 0.2, horizonY - ptsM[pm][1] * H);
+      }
+      ctx.lineTo(W, horizonY + 6);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    /* ambient drifting motes / fireflies / dust */
+    for (var m = 0; m < motes.length; m++){
+      var mt = motes[m];
+      var mx2 = ((mt.x + t * mt.vx - pos * 0.018) % 1 + 1) % 1 * W;
+      var my2 = ((mt.y + t * mt.vy) % 0.85 + 0.85) % 0.85 * H;
+      ctx.fillStyle = th.particle + mt.a.toFixed(2) + ")";
+      ctx.beginPath();
+      ctx.arc(mx2, my2, mt.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
 
-  function kick(){ if (!rafId) rafId = requestAnimationFrame(frame); }
+  function drawRoadway(t, th){
+    var gnd = ctx.createLinearGradient(0, horizonY, 0, H);
+    gnd.addColorStop(0, th.groundTop);
+    gnd.addColorStop(1, th.groundBot);
+    ctx.fillStyle = gnd;
+    ctx.fillRect(0, horizonY, W, H - horizonY);
 
-  function setTargetX(value){
-    targetX = Math.max(0, Math.min(maxX, value));
+    /* road perspective trapezoid aligned directly to CSS slab widths & horizon */
+    var vx = W * 0.5;
+    var roadSpanY = Math.max(120, H - horizonY);
+    var uDeck = Math.max(0.18, (deckTop - horizonY) / roadSpanY);
+    var topHalf = Math.max(22, deckW * 0.055);
+    var deckShoulderHalf = deckW * 0.535;
+    var botHalf = topHalf + (deckShoulderHalf - topHalf) / uDeck;
+
+    var roadGrad = ctx.createLinearGradient(0, horizonY, 0, H);
+    roadGrad.addColorStop(0, th.roadTop);
+    roadGrad.addColorStop(1, th.roadBot);
+    ctx.fillStyle = roadGrad;
+    ctx.beginPath();
+    ctx.moveTo(vx - topHalf, horizonY);
+    ctx.lineTo(vx + topHalf, horizonY);
+    ctx.lineTo(vx + botHalf, H);
+    ctx.lineTo(vx - botHalf, H);
+    ctx.closePath();
+    ctx.fill();
+
+    /* subtle center specular sheen */
+    var sheen = ctx.createLinearGradient(0, horizonY, 0, H);
+    sheen.addColorStop(0, "rgba(255,255,255,.07)");
+    sheen.addColorStop(0.5, "rgba(255,255,255,.02)");
+    sheen.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = sheen;
+    ctx.beginPath();
+    ctx.moveTo(vx - topHalf * 0.45, horizonY);
+    ctx.lineTo(vx + topHalf * 0.45, horizonY);
+    ctx.lineTo(vx + botHalf * 0.45, H);
+    ctx.lineTo(vx - botHalf * 0.45, H);
+    ctx.closePath();
+    ctx.fill();
+
+    /* perspective shoulder rails */
+    ctx.strokeStyle = th.rail;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(vx - topHalf, horizonY);
+    ctx.lineTo(vx - botHalf, H);
+    ctx.moveTo(vx + topHalf, horizonY);
+    ctx.lineTo(vx + botHalf, H);
+    ctx.stroke();
+
+    /* 1/z animated dashed center lines & roadside guide posts synced to pos */
+    var segs = 16;
+    var scrollPhase = (pos * 3.8) % 1;
+    if (scrollPhase < 0) scrollPhase += 1;
+
+    for (var s = 0; s < segs; s++){
+      var z0 = (s + (1 - scrollPhase)) / segs;
+      var z1 = (s + 0.48 + (1 - scrollPhase)) / segs;
+      if (z1 > 1) z1 = 1;
+      if (z0 <= 0.02 || z0 >= z1) continue;
+
+      /* perspective depth curve: u = z^2.1 concentrates spacing near horizon */
+      var u0 = Math.pow(z0, 2.15);
+      var u1 = Math.pow(z1, 2.15);
+      var y0 = horizonY + u0 * roadSpanY;
+      var y1 = horizonY + u1 * roadSpanY;
+      var half0 = topHalf + (botHalf - topHalf) * u0;
+      var half1 = topHalf + (botHalf - topHalf) * u1;
+
+      /* center dashes */
+      var dw0 = Math.max(1, 3.2 * u0);
+      var dw1 = Math.max(1.5, 4.6 * u1);
+      ctx.fillStyle = th.dash;
+      ctx.globalAlpha = Math.min(0.85, 0.25 + u0 * 0.8);
+      ctx.beginPath();
+      ctx.moveTo(vx - dw0, y0);
+      ctx.lineTo(vx + dw0, y0);
+      ctx.lineTo(vx + dw1, y1);
+      ctx.lineTo(vx - dw1, y1);
+      ctx.closePath();
+      ctx.fill();
+
+      /* glowing roadside guide beacons every 2nd segment */
+      if (s % 2 === 0){
+        var rSize = Math.max(1.2, 3.4 * u0);
+        ctx.fillStyle = th.rail;
+        ctx.beginPath();
+        ctx.arc(vx - half0 * 1.03, y0, rSize, 0, Math.PI * 2);
+        ctx.arc(vx + half0 * 1.03, y0, rSize, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    /* subtle speed lines at edges during fast camera travel */
+    var speed = Math.min(1, Math.abs(vel) * 14);
+    if (speed > 0.08 && !reduceMq.matches){
+      ctx.strokeStyle = th.dash;
+      ctx.globalAlpha = speed * 0.24;
+      ctx.lineWidth = 1.2;
+      for (var k = 0; k < 6; k++){
+        var frac = ((k / 6 + t * 1.6) % 1);
+        var sy0 = horizonY + Math.pow(frac, 2.1) * roadSpanY;
+        var sy1 = horizonY + Math.pow(Math.min(1, frac + 0.14), 2.1) * roadSpanY;
+        var sideSign = k % 2 === 0 ? -1 : 1;
+        var sx0 = vx + sideSign * (topHalf + (botHalf - topHalf) * Math.pow(frac, 2.1)) * 1.08;
+        var sx1 = vx + sideSign * (topHalf + (botHalf - topHalf) * Math.pow(Math.min(1, frac + 0.14), 2.1)) * 1.12;
+        ctx.beginPath();
+        ctx.moveTo(sx0, sy0);
+        ctx.lineTo(sx1, sy1);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    /* crisp horizon seam glow */
+    var hLine = ctx.createLinearGradient(0, 0, W, 0);
+    hLine.addColorStop(0, "rgba(0,0,0,0)");
+    hLine.addColorStop(0.5, th.rail);
+    hLine.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = hLine;
+    ctx.globalAlpha = 0.45;
+    ctx.fillRect(0, horizonY - 1, W, 2);
+    ctx.globalAlpha = 1;
+  }
+
+  function renderCanvas(nowMs){
+    var t = (nowMs || 0) * 0.001;
+    ctx.save();
+    ctx.scale(DPR, DPR);
+    ctx.clearRect(0, 0, W, H);
+    drawSkyAndScenery(t, currentTheme);
+    drawRoadway(t, currentTheme);
+    ctx.restore();
+  }
+
+  /* ---------- animation loop (runs ONLY while road mode is active) ---------- */
+  function tick(nowMs){
+    if (!active){ rafId = 0; return; }
+    var reduce = reduceMq.matches;
+    if (!reduce){
+      var force = (targetPos - pos) * 0.14;
+      vel = (vel + force) * 0.68;
+      pos += vel;
+      if (Math.abs(targetPos - pos) < 0.002 && Math.abs(vel) < 0.0012){
+        pos = targetPos;
+        vel = 0;
+      }
+    } else {
+      pos = targetPos;
+      vel = 0;
+    }
+    updateSlabs();
+    renderCanvas(nowMs);
+    if (!reduce && !document.hidden){
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = 0;
+    }
+  }
+
+  function kick(){
+    if (active && !rafId) rafId = requestAnimationFrame(tick);
+  }
+
+  function setTargetPos(v){
+    targetPos = Math.max(0, Math.min(stops.length - 1, v));
   }
 
   function goTo(i){
     if (!active) return;
     i = Math.max(0, Math.min(stops.length - 1, i));
-    targetX = i * step;
+    targetPos = i;
     traveled = i !== startIndex;
     clearTimeout(snapTimer);
-    if (reduceMq.matches){ x = targetX; apply(); return; }
+    if (reduceMq.matches){
+      pos = targetPos;
+      vel = 0;
+      updateSlabs();
+      renderCanvas(performance.now());
+      return;
+    }
     kick();
   }
 
@@ -6659,36 +8058,39 @@ void main(){
     return node.closest("#main > section");
   }
 
-  /* wheel: scroll a destination's content first, then travel the road */
+  /* ---------- input handlers ---------- */
   function onWheel(e){
     if (!active) return;
     var dx = e.deltaX || 0, dy = e.deltaY || 0;
     if (!dx && !dy) return;
     var horizontal = Math.abs(dx) > Math.abs(dy);
     var panel = closestPanel(e.target);
-    if (panel && !horizontal){
+    if (panel && panel.getAttribute("data-road-state") === "active" && !horizontal){
       var room = panel.scrollHeight - panel.clientHeight;
       if (room > 4){
-        if (dy > 0 && panel.scrollTop < room - 1) return;
-        if (dy < 0 && panel.scrollTop > 1) return;
+        if (dy > 0 && panel.scrollTop < room - 2) return;
+        if (dy < 0 && panel.scrollTop > 2) return;
       }
     }
     if (e.cancelable) e.preventDefault();
-    var unit = e.deltaMode === 1 ? 18 : (e.deltaMode === 2 ? window.innerHeight : 1);
-    setTargetX(targetX + (horizontal ? dx : dy) * unit * 1.05);
+    var unit = e.deltaMode === 1 ? 22 : (e.deltaMode === 2 ? H : 1);
+    var raw = (horizontal ? dx : dy) * unit;
+    setTargetPos(targetPos + raw / 440);
+    traveled = true;
     clearTimeout(snapTimer);
-    if (!reduceMq.matches) kick();
-    snapTimer = setTimeout(function(){ if (active) goTo(idxFromX(targetX)); }, 300);
+    kick();
+    snapTimer = setTimeout(function(){
+      if (active) goTo(idxFromPos(targetPos));
+    }, 260);
   }
 
-  /* touch: horizontal swipe travels, vertical swipe reads the panel */
   function onTouchStart(e){
     if (!active || e.touches.length !== 1) return;
     var t = e.touches[0];
     touch = {
-      sx: t.clientX, sy: t.clientY, startX: x, axis: null,
+      sx: t.clientX, sy: t.clientY, startPos: pos, axis: null,
       panel: closestPanel(e.target),
-      lx: t.clientX, lt: Date.now(), v: 0
+      ly: t.clientY, lx: t.clientX, lt: Date.now(), v: 0, handledInner: false
     };
     clearTimeout(snapTimer);
   }
@@ -6699,30 +8101,38 @@ void main(){
     var dx = t.clientX - touch.sx;
     var dy = t.clientY - touch.sy;
     if (!touch.axis){
-      if (Math.abs(dx) < 9 && Math.abs(dy) < 9) return;
-      touch.axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? "x" : "y";
-      if (touch.axis === "y"){
-        var room = touch.panel ? touch.panel.scrollHeight - touch.panel.clientHeight : 0;
-        if (!touch.panel || room > 4) { touch = null; return; }
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      touch.axis = Math.abs(dx) > Math.abs(dy) * 1.15 ? "x" : "y";
+      if (touch.axis === "y" && touch.panel && touch.panel.getAttribute("data-road-state") === "active"){
+        var room = touch.panel.scrollHeight - touch.panel.clientHeight;
+        if (room > 4){
+          if (dy < 0 && touch.panel.scrollTop < room - 2){ touch.handledInner = true; return; }
+          if (dy > 0 && touch.panel.scrollTop > 2){ touch.handledInner = true; return; }
+        }
       }
     }
-    if (!touch || touch.axis !== "x") return;
+    if (touch.handledInner) return;
     if (e.cancelable) e.preventDefault();
-    if (rafId){ cancelAnimationFrame(rafId); rafId = 0; }
-    x = Math.max(0, Math.min(maxX, touch.startX - dx));
-    targetX = x;
-    apply();
+    var delta = touch.axis === "x" ? -dx : -dy;
+    setTargetPos(touch.startPos + delta / 220);
+    pos = targetPos;
+    vel = 0;
+    traveled = true;
+    updateSlabs();
+    renderCanvas(performance.now());
     var now = Date.now();
-    touch.v = (t.clientX - touch.lx) / Math.max(1, now - touch.lt);
+    var moveDelta = touch.axis === "x" ? (t.clientX - touch.lx) : (t.clientY - touch.ly);
+    touch.v = -moveDelta / Math.max(1, now - touch.lt);
     touch.lx = t.clientX;
+    touch.ly = t.clientY;
     touch.lt = now;
   }
 
   function onTouchEnd(){
     if (!touch) return;
-    if (touch.axis === "x"){
-      var projected = x - (touch.v || 0) * 320;
-      goTo(idxFromX(projected));
+    if (!touch.handledInner && touch.axis){
+      var projected = pos + (touch.v || 0) * 1.35;
+      goTo(idxFromPos(projected));
     }
     touch = null;
   }
@@ -6740,10 +8150,10 @@ void main(){
     }
     if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown"){
       if (e.cancelable) e.preventDefault();
-      goTo(idxFromX(targetX) + 1);
+      goTo(idxFromPos(targetPos) + 1);
     } else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp"){
       if (e.cancelable) e.preventDefault();
-      goTo(idxFromX(targetX) - 1);
+      goTo(idxFromPos(targetPos) - 1);
     } else if (e.key === "Home"){
       if (e.cancelable) e.preventDefault();
       goTo(0);
@@ -6753,7 +8163,6 @@ void main(){
     }
   }
 
-  /* keep in-page links (nav, hero, footer) working while on the road */
   function onDocClick(e){
     if (!active) return;
     var a = e.target && typeof e.target.closest === "function" ? e.target.closest('a[href^="#"]') : null;
@@ -6769,8 +8178,6 @@ void main(){
     goTo(i);
   }
 
-  /* keyboard focus follows the road: tabbing into an off-screen destination
-     travels there instead of focusing something nobody can see */
   function onFocusIn(e){
     if (!active) return;
     var panel = closestPanel(e.target);
@@ -6781,14 +8188,24 @@ void main(){
 
   function onResize(){
     if (!active) return;
-    var keep = activeIndex;
     measure();
-    x = targetX = Math.max(0, Math.min(maxX, keep * step));
-    apply();
+    updateSlabs();
+    renderCanvas(performance.now());
+  }
+
+  function pickRandomTheme(){
+    var idx = Math.floor(Math.random() * THEMES.length);
+    if (THEMES.length > 1 && idx === lastThemeIdx){
+      idx = (idx + 1 + Math.floor(Math.random() * (THEMES.length - 1))) % THEMES.length;
+    }
+    lastThemeIdx = idx;
+    currentTheme = THEMES[idx];
+    road.setAttribute("data-road-env", currentTheme.id);
+    if (envTagEl) envTagEl.textContent = currentTheme.label;
   }
 
   function pageIndex(){
-    var line = startY + Math.min(160, window.innerHeight * 0.3);
+    var line = startY + Math.min(180, window.innerHeight * 0.35);
     var best = 0;
     sections.forEach(function(sec, i){ if (sec.offsetTop <= line) best = i; });
     return best;
@@ -6798,7 +8215,10 @@ void main(){
     if (active || root.classList.contains("road-leaving")) return;
     startY = window.pageYOffset || root.scrollTop || 0;
     startIndex = pageIndex();
+    traveled = false;
     active = true;
+
+    pickRandomTheme();
 
     document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in", "settled"); });
     if (document.body.classList.contains("menu-open")){
@@ -6812,11 +8232,14 @@ void main(){
     root.classList.add("road-mode");
     road.hidden = false;
     hud.hidden = false;
+    stops.forEach(function(st){ st.el.scrollTop = 0; });
     measure();
 
-    x = targetX = startIndex * step;
-    apply();
+    pos = targetPos = startIndex;
+    vel = 0;
     setActive(startIndex);
+    updateSlabs();
+    renderCanvas(performance.now());
 
     toggle.setAttribute("aria-pressed", "true");
     toggle.setAttribute("aria-label", "Exit Page Road mode");
@@ -6830,6 +8253,8 @@ void main(){
     document.addEventListener("touchcancel", onTouchEnd, {passive:true});
     document.addEventListener("click", onDocClick, true);
 
+    kick();
+
     setTimeout(function(){
       if (!active) return;
       var focused = document.activeElement;
@@ -6837,7 +8262,7 @@ void main(){
         try { hud.focus({preventScroll:true}); } catch (err) { hud.focus(); }
       }
       window.dispatchEvent(new Event("resize"));
-    }, reduceMq.matches ? 0 : 480);
+    }, reduceMq.matches ? 0 : 420);
   }
 
   function restoreScroll(destIndex){
@@ -6869,12 +8294,21 @@ void main(){
     document.removeEventListener("click", onDocClick, true);
 
     root.classList.add("road-leaving");
-    var destination = idxFromX(targetX);
+    var destination = idxFromPos(targetPos);
 
     var done = function(){
       root.classList.remove("road-mode", "road-leaving");
       road.hidden = true;
       hud.hidden = true;
+      stops.forEach(function(st){
+        st.el.scrollTop = 0;
+        st.el.style.transform = "";
+        st.el.style.opacity = "";
+        st.el.style.visibility = "";
+        st.el.style.pointerEvents = "";
+        st.el.style.zIndex = "";
+        st.el.removeAttribute("data-road-state");
+      });
       restoreScroll(destination);
       toggle.setAttribute("aria-pressed", "false");
       toggle.setAttribute("aria-label", "Enter Page Road mode");
@@ -6884,15 +8318,18 @@ void main(){
     };
 
     if (reduceMq.matches) done();
-    else setTimeout(done, 300);
+    else setTimeout(done, 280);
   }
 
   toggle.addEventListener("click", function(){ active ? exit() : enter(); });
-  if (prevBtn) prevBtn.addEventListener("click", function(){ goTo(idxFromX(targetX) - 1); });
-  if (nextBtn) nextBtn.addEventListener("click", function(){ goTo(idxFromX(targetX) + 1); });
+  if (prevBtn) prevBtn.addEventListener("click", function(){ goTo(idxFromPos(targetPos) - 1); });
+  if (nextBtn) nextBtn.addEventListener("click", function(){ goTo(idxFromPos(targetPos) + 1); });
   if (exitBtn) exitBtn.addEventListener("click", exit);
   window.addEventListener("resize", onResize, {passive:true});
   document.addEventListener("focusin", onFocusIn);
+  document.addEventListener("visibilitychange", function(){
+    if (active && !document.hidden) kick();
+  });
 })();
 </script>
 <script>
@@ -6900,8 +8337,8 @@ void main(){
    Floating stylized character decorations (v3)
    Spider-Man (top-left), Thor (bottom-left), Ben 10 (middle-right), and
    Iron Man (bottom-right). Supports hover, click, keyboard, mouse/touch/pen
-   drag with momentum & viewport clamping, Ben 10 Omnitrix hover/click
-   sequences + cursor reticle, and opt-in Web Audio SFX.
+   drag with momentum & viewport clamping, and Ben 10 Omnitrix hover/click
+   sequences + cursor reticle (silent visual interaction).
    ========================================================================== */
 (function(){
   "use strict";
@@ -6914,163 +8351,12 @@ void main(){
   var vh = document.documentElement.clientHeight || window.innerHeight;
   var PAD = 8;
   var KEY = "ab.portfolio.marvel.pos.v2";
-  var AUDIO_KEY = "ab.portfolio.sfx.v1";
 
   var items = [];
   var byName = {};
   var drag = null;
   var resetBtn = document.getElementById("marvelReset");
-  var audioBtn = document.getElementById("marvelAudio");
   var benCursor = document.getElementById("benCursor");
-
-  var audioEnabled = false;
-  var audioCtx = null;
-
-  try {
-    audioEnabled = localStorage.getItem(AUDIO_KEY) === "1";
-  } catch (err) {
-    audioEnabled = false;
-  }
-
-  function syncAudioBtn(){
-    if (!audioBtn) return;
-    audioBtn.setAttribute("aria-pressed", audioEnabled ? "true" : "false");
-    audioBtn.setAttribute("aria-label", audioEnabled ? "Disable character sound effects" : "Enable character sound effects");
-    audioBtn.title = audioEnabled ? "Sound effects enabled (click to mute)" : "Enable character sound effects";
-  }
-  syncAudioBtn();
-
-  function getAudioCtx(){
-    if (!audioEnabled) return null;
-    var Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return null;
-    if (!audioCtx) audioCtx = new Ctx();
-    if (audioCtx.state === "suspended") audioCtx.resume().catch(function(){});
-    return audioCtx;
-  }
-
-  function playOmnitrixSfx(){
-    if (!audioEnabled) return;
-    var ctx = getAudioCtx();
-    if (!ctx) return;
-    try {
-      var now = ctx.currentTime;
-      var master = ctx.createGain();
-      master.gain.setValueAtTime(0.0001, now);
-      master.gain.exponentialRampToValueAtTime(0.07, now + 0.03);
-      master.gain.exponentialRampToValueAtTime(0.0001, now + 0.56);
-      master.connect(ctx.destination);
-
-      // Soft resonant filter sweep
-      var filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(640, now);
-      filter.frequency.exponentialRampToValueAtTime(2400, now + 0.16);
-      filter.frequency.exponentialRampToValueAtTime(900, now + 0.52);
-      filter.connect(master);
-
-      // Warm sub charge + ascending crystalline sci-fi Omnitrix triad
-      [
-        { f0: 260, f1: 390, t: 0.0, d: 0.22, type: "sine", g: 0.45 },
-        { f0: 523.25, f1: 587.33, t: 0.05, d: 0.20, type: "triangle", g: 0.35 },
-        { f0: 783.99, f1: 880.0, t: 0.12, d: 0.26, type: "sine", g: 0.40 },
-        { f0: 1046.5, f1: 1174.66, t: 0.20, d: 0.34, type: "sine", g: 0.30 }
-      ].forEach(function(n){
-        var osc = ctx.createOscillator();
-        var g = ctx.createGain();
-        osc.type = n.type;
-        osc.frequency.setValueAtTime(n.f0, now + n.t);
-        osc.frequency.exponentialRampToValueAtTime(n.f1, now + n.t + n.d);
-        g.gain.setValueAtTime(0.0001, now + n.t);
-        g.gain.exponentialRampToValueAtTime(n.g, now + n.t + 0.025);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
-        osc.connect(g);
-        g.connect(filter);
-        osc.start(now + n.t);
-        osc.stop(now + n.t + n.d + 0.02);
-      });
-    } catch (err) {}
-  }
-
-  function playAlienXSfx(){
-    if (!audioEnabled) return;
-    var ctx = getAudioCtx();
-    if (!ctx) return;
-    try {
-      var now = ctx.currentTime;
-      var master = ctx.createGain();
-      master.gain.setValueAtTime(0.0001, now);
-      master.gain.exponentialRampToValueAtTime(0.055, now + 0.08);
-      master.gain.exponentialRampToValueAtTime(0.0001, now + 0.95);
-      master.connect(ctx.destination);
-
-      var filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(1400, now);
-      filter.frequency.exponentialRampToValueAtTime(420, now + 0.9);
-      filter.connect(master);
-
-      [
-        { f0: 146.83, f1: 110.0, t: 0.0, d: 0.85, type: "sine", g: 0.55 },
-        { f0: 220.0, f1: 220.0, t: 0.02, d: 0.82, type: "triangle", g: 0.30 },
-        { f0: 440.0, f1: 659.25, t: 0.04, d: 0.52, type: "sine", g: 0.25 }
-      ].forEach(function(n){
-        var osc = ctx.createOscillator();
-        var g = ctx.createGain();
-        osc.type = n.type;
-        osc.frequency.setValueAtTime(n.f0, now + n.t);
-        osc.frequency.exponentialRampToValueAtTime(n.f1, now + n.t + n.d);
-        g.gain.setValueAtTime(0.0001, now + n.t);
-        g.gain.exponentialRampToValueAtTime(n.g, now + n.t + 0.04);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
-        osc.connect(g);
-        g.connect(filter);
-        osc.start(now + n.t);
-        osc.stop(now + n.t + n.d + 0.03);
-      });
-    } catch (err) {}
-  }
-
-  function playRevertSfx(){
-    if (!audioEnabled) return;
-    var ctx = getAudioCtx();
-    if (!ctx) return;
-    try {
-      var now = ctx.currentTime;
-      var master = ctx.createGain();
-      master.gain.setValueAtTime(0.0001, now);
-      master.gain.exponentialRampToValueAtTime(0.05, now + 0.03);
-      master.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
-      master.connect(ctx.destination);
-
-      [
-        { f0: 783.99, f1: 392.0, t: 0.0, d: 0.35, type: "sine", g: 0.42 },
-        { f0: 523.25, f1: 261.63, t: 0.05, d: 0.35, type: "triangle", g: 0.28 }
-      ].forEach(function(n){
-        var osc = ctx.createOscillator();
-        var g = ctx.createGain();
-        osc.type = n.type;
-        osc.frequency.setValueAtTime(n.f0, now + n.t);
-        osc.frequency.exponentialRampToValueAtTime(n.f1, now + n.t + n.d);
-        g.gain.setValueAtTime(0.0001, now + n.t);
-        g.gain.exponentialRampToValueAtTime(n.g, now + n.t + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
-        osc.connect(g);
-        g.connect(master);
-        osc.start(now + n.t);
-        osc.stop(now + n.t + n.d + 0.02);
-      });
-    } catch (err) {}
-  }
-
-  if (audioBtn){
-    audioBtn.addEventListener("click", function(){
-      audioEnabled = !audioEnabled;
-      syncAudioBtn();
-      try { localStorage.setItem(AUDIO_KEY, audioEnabled ? "1" : "0"); } catch (err) {}
-      if (audioEnabled) playOmnitrixSfx();
-    });
-  }
 
   /* Alien Force Ben 10 -> Alien X transformation state machine */
   var benPhase = "idle"; /* "idle" | "anticipating" | "activating" | "alienx" | "reverting" */
@@ -7115,7 +8401,6 @@ void main(){
     clearBenTimers();
     ben.busy = true;
     setBenPhase("reverting");
-    playRevertSfx();
     var isReduce = !!(reduce && reduce.matches);
     benPhaseTimer = window.setTimeout(function(){
       setBenPhase("idle");
@@ -7141,7 +8426,6 @@ void main(){
       /* 2. Omnitrix glow, dial spin, rings, particles & green flash */
       setBenPhase("activating");
       if (benCursor) benCursor.classList.add("is-bursting");
-      playOmnitrixSfx();
 
       benPhaseTimer = window.setTimeout(function(){
         if (drag && drag.item === ben && drag.moved){
@@ -7154,7 +8438,6 @@ void main(){
         setBenPhase("alienx");
         ben.busy = false;
         hideBenCursor();
-        playAlienXSfx();
         scheduleBenRevert(isReduce ? 3600 : 4800);
       }, isReduce ? 420 : 1060);
     }, isReduce ? 140 : 380);
