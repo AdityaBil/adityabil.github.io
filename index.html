@@ -1543,6 +1543,527 @@ html.is-theming *::after{
   .lamp__bulb{width:21px;height:23px}
   .lamp__string{top:33px;height:46px}
 }
+
+/* ==========================================================================
+   Page Road mode — flat, continuous road view of the same page.
+   The real sections become stops along one road; nothing is duplicated, so
+   every link, button, image and interaction keeps working.
+   ========================================================================== */
+.road-toggle{
+  display:inline-flex;align-items:center;gap:8px;flex:none;white-space:nowrap;
+  padding:8px 14px;border:1px solid rgba(var(--accent-rgb),.4);border-radius:999px;
+  background:rgba(var(--accent-rgb),.08);color:var(--paper);
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;
+  transition:border-color .3s,color .3s,background .3s,transform .3s var(--ease-out),box-shadow .3s;
+}
+.road-toggle:hover{border-color:var(--lime);color:var(--lime);background:rgba(var(--accent-rgb),.16);box-shadow:0 8px 22px -12px rgba(var(--accent-rgb),.5)}
+.road-toggle:active{transform:scale(.97)}
+.road-toggle__ico{display:grid;place-items:center;width:16px;height:16px;color:var(--lime);transition:transform .35s var(--ease-spring)}
+.road-toggle:hover .road-toggle__ico{transform:translateY(-1px)}
+.road-toggle[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--on-accent)}
+.road-toggle[aria-pressed="true"] .road-toggle__ico{color:var(--on-accent)}
+.road-toggle__short{display:none}
+@media (max-width:1100px){
+  .road-toggle__label{display:none}
+  .road-toggle__short{display:inline}
+}
+@media (max-width:640px){
+  .road-toggle__label{display:none}
+  .road-toggle__short{display:inline}
+  .road-toggle{padding:7px 11px}
+}
+@media (max-width:420px){
+  .nav{gap:10px}
+  .road-toggle{height:36px;padding:0 10px}
+}
+@media (max-width:340px){
+  .nav{gap:6px;padding-inline:12px}
+  .road-toggle{height:34px;padding:0 8px}
+}
+
+html.road-restoring{scroll-behavior:auto!important}
+html.road-mode,html.road-mode body{height:100%;overflow:hidden}
+html.road-mode body{position:fixed;inset:0;width:100%;overscroll-behavior:none}
+html.road-mode{scroll-behavior:auto;overscroll-behavior:none}
+html.road-mode .progress{opacity:0}
+html.road-mode .ticker{display:none}
+html.road-mode .nav{background:rgba(var(--bg-rgb),.92);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px);border-bottom-color:var(--line)}
+html.road-mode .nav__links a.is-active{color:var(--lime)}
+
+/* road scene ------------------------------------------------------------- */
+.road{
+  position:fixed;inset:0;z-index:55;overflow:hidden;pointer-events:none;
+  opacity:0;visibility:hidden;--road-paint:#DDF6A0;
+  transition:opacity .5s var(--ease-out),visibility .5s;
+}
+html[data-theme="light"] .road{--road-paint:#E0A83F}
+html.road-mode .road{opacity:1;visibility:visible}
+html.road-mode.road-leaving .road{opacity:0;transition-duration:.28s}
+.road__scene{position:absolute;inset:0;overflow:hidden;background:var(--ink)}
+.road__sky{
+  position:absolute;left:0;right:0;top:0;height:66%;
+  background:
+    radial-gradient(90% 70% at 50% 100%,rgba(var(--accent-rgb),.14),transparent 62%),
+    linear-gradient(180deg,var(--ink) 0%,rgba(var(--bg-rgb),1) 58%,rgba(var(--fg-rgb),.05) 100%);
+}
+.road__sun{
+  position:absolute;top:12%;right:10%;width:clamp(96px,12vw,180px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(var(--accent-rgb),.55),rgba(var(--accent-rgb),.12) 58%,transparent 72%);
+  opacity:.65;filter:blur(2px);
+  transform:translate3d(calc(var(--road-x,0px) * -.03),0,0);
+}
+.road__ridge{position:absolute;left:-20%;width:140%;bottom:34%;pointer-events:none}
+.road__ridge--far{
+  height:26%;background:rgba(var(--fg-rgb),.055);
+  clip-path:polygon(0 68%,6% 52%,11% 58%,17% 38%,23% 55%,30% 46%,37% 62%,44% 44%,50% 58%,57% 40%,64% 56%,71% 48%,78% 60%,85% 42%,91% 55%,100% 50%,100% 100%,0 100%);
+  transform:translate3d(calc(var(--road-x,0px) * -.10),0,0);
+}
+.road__ridge--mid{
+  height:15%;background:rgba(var(--fg-rgb),.09);
+  clip-path:polygon(0 72%,8% 48%,15% 66%,24% 52%,33% 70%,42% 50%,51% 68%,60% 46%,69% 66%,78% 54%,87% 70%,95% 52%,100% 64%,100% 100%,0 100%);
+  transform:translate3d(calc(var(--road-x,0px) * -.16),0,0);
+}
+.road__horizon{
+  position:absolute;left:0;right:0;bottom:34%;height:1px;opacity:.5;
+  background:linear-gradient(90deg,transparent,rgba(var(--accent-rgb),.55),transparent);
+}
+.road__ground{
+  position:absolute;left:0;right:0;bottom:0;height:34%;
+  background:linear-gradient(180deg,rgba(var(--fg-rgb),.07),rgba(var(--fg-rgb),.025) 42%,transparent 88%);
+}
+.road__bed{
+  position:absolute;left:0;right:0;bottom:0;height:30%;
+  background:linear-gradient(180deg,rgba(var(--fg-rgb),.15),rgba(var(--fg-rgb),.05) 26%,rgba(var(--fg-rgb),.02));
+  border-top:1px solid rgba(var(--fg-rgb),.14);
+}
+.road__edge{position:absolute;left:0;right:0;height:2px;background:var(--road-paint);opacity:.7;box-shadow:0 0 14px rgba(var(--accent-rgb),.35)}
+.road__edge--top{top:0}
+.road__edge--bottom{bottom:clamp(10px,2.4vh,24px);opacity:.42}
+.road__lane{
+  position:absolute;left:0;right:0;top:26%;height:4px;border-radius:2px;opacity:.55;
+  background-image:repeating-linear-gradient(90deg,var(--road-paint) 0 70px,transparent 70px 158px);
+  background-position:calc(var(--road-x,0px) * -1) 0;
+}
+.road__lane--thin{
+  top:46%;height:2px;opacity:.2;
+  background-image:repeating-linear-gradient(90deg,var(--road-paint) 0 26px,transparent 26px 84px);
+}
+.road__reflectors{
+  position:absolute;left:0;right:0;bottom:calc(30% + 9px);height:6px;opacity:.5;
+  background-image:radial-gradient(circle,var(--road-paint) 0 2px,transparent 2.6px);
+  background-size:clamp(90px,9vw,150px) 6px;background-repeat:repeat-x;
+  background-position:calc(var(--road-x,0px) * -1) 0;
+}
+.road__signs{position:absolute;inset:0;pointer-events:none}
+.road__sign{
+  position:absolute;left:50%;bottom:calc(26% + 4px);pointer-events:auto;
+  display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 8px;border-radius:9px;
+  border:1px solid rgba(var(--fg-rgb),.22);background:rgba(var(--glass-rgb),.96);color:var(--paper);
+  font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;
+  box-shadow:0 16px 30px -18px rgba(0,0,0,.9);white-space:nowrap;opacity:.62;
+  transform:translate3d(calc(-50% + var(--si,0) * var(--road-step,1080px) - var(--road-x,0px)),0,0);
+  transition:opacity .3s,border-color .3s,background .3s,color .3s;
+}
+.road__sign::after{
+  content:"";position:absolute;left:50%;top:100%;width:1px;height:clamp(16px,3vh,30px);
+  background:linear-gradient(rgba(var(--fg-rgb),.4),transparent);transform:translateX(-50%);
+}
+.road__sign-n{
+  display:grid;place-items:center;width:20px;height:20px;border-radius:5px;flex:none;
+  background:rgba(var(--accent-rgb),.14);color:var(--lime);font-size:.48rem;
+}
+.road__sign:hover,.road__sign.is-active{opacity:1;color:var(--lime);border-color:rgba(var(--accent-rgb),.55);background:rgba(var(--glass-rgb),1)}
+.road__sign.is-active{box-shadow:0 0 0 1px rgba(var(--accent-rgb),.22),0 18px 34px -18px rgba(0,0,0,.9)}
+
+/* road HUD --------------------------------------------------------------- */
+.road__hud{
+  position:fixed;left:50%;bottom:14px;z-index:208;transform:translateX(-50%);
+  width:min(1120px,calc(100vw - 20px));
+  display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) auto;align-items:center;gap:12px;
+  padding:9px 10px 9px 16px;border-radius:16px;border:1px solid var(--line-2);
+  background:rgba(var(--glass-rgb),.95);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 26px 60px -32px rgba(0,0,0,.95);
+  opacity:0;visibility:hidden;translate:0 16px;pointer-events:auto;
+  transition:opacity .4s var(--ease-out),translate .5s var(--ease-out),visibility .4s;
+}
+.road[hidden],.road__hud[hidden]{display:none}
+html.road-mode .road__hud{opacity:1;visibility:visible;translate:0 0;transition-delay:.12s}
+html.road-mode.road-leaving .road__hud{opacity:0;translate:0 16px;transition-delay:0s}
+.road__hud:focus{outline:none}
+.road__hud:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.road__meter{min-width:0}
+.road__now{margin:0;display:flex;flex-direction:column;gap:1px;line-height:1.1}
+.road__now-k{font-family:var(--mono);font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.road__now strong{font-family:var(--serif);font-size:1.05rem;font-weight:400;letter-spacing:-.01em;color:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.road__bar{margin-top:7px;height:2px;border-radius:2px;background:rgba(var(--fg-rgb),.12);overflow:hidden}
+.road__bar span{display:block;height:100%;background:var(--lime);transform:scaleX(0);transform-origin:0 50%;box-shadow:0 0 8px rgba(var(--accent-rgb),.6)}
+.road__route{display:flex;align-items:center;gap:4px;min-width:0;overflow-x:auto;padding:2px;scrollbar-width:none}
+.road__route::-webkit-scrollbar{display:none}
+.road__stop{
+  display:inline-flex;align-items:center;gap:6px;flex:none;padding:5px 9px;border-radius:999px;
+  border:1px solid transparent;color:var(--dim);white-space:nowrap;
+  font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;
+  transition:color .25s,border-color .25s,background .25s;
+}
+.road__stop .n{color:var(--lime);font-size:.47rem}
+.road__stop:hover{color:var(--paper);background:rgba(var(--fg-rgb),.05)}
+.road__stop.is-active{color:var(--paper);border-color:rgba(var(--accent-rgb),.35);background:rgba(var(--accent-rgb),.10)}
+.road__controls{display:flex;align-items:center;gap:6px;flex:none}
+.road__btn{
+  width:32px;height:32px;display:grid;place-items:center;border-radius:50%;
+  border:1px solid var(--line-2);color:var(--paper);
+  transition:border-color .25s,color .25s,background .25s,transform .2s var(--ease-out),opacity .25s;
+}
+.road__btn:hover{border-color:var(--lime);color:var(--lime);background:rgba(var(--accent-rgb),.09)}
+.road__btn:active{transform:scale(.94)}
+.road__btn[disabled]{opacity:.28;pointer-events:none}
+.road__count{min-width:54px;text-align:center;font-family:var(--mono);font-size:.5rem;letter-spacing:.1em;color:var(--dim)}
+.road__exit{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;
+  border:1px solid rgba(var(--accent-rgb),.42);background:rgba(var(--accent-rgb),.10);color:var(--paper);
+  font-family:var(--mono);font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;
+  transition:background .25s,color .25s,border-color .25s,transform .2s var(--ease-out);
+}
+.road__exit:hover{background:var(--lime);color:var(--on-accent);border-color:var(--lime)}
+.road__exit:active{transform:scale(.96)}
+
+/* sections become destinations ------------------------------------------- */
+html.road-mode #main{position:fixed;inset:0;z-index:60;overflow:hidden}
+html.road-mode #main > section{
+  position:absolute;left:0;right:0;top:96px;bottom:36vh;bottom:36dvh;
+  width:min(1080px,calc(100vw - 48px));margin-inline:auto;height:auto;
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding:clamp(18px,2.4vw,32px) clamp(16px,2.6vw,32px) clamp(22px,3vw,38px);
+  border:1px solid var(--line-2);border-radius:20px;
+  background:rgba(var(--glass-rgb),.97);
+  box-shadow:0 60px 100px -60px rgba(0,0,0,.95),0 0 0 1px rgba(var(--accent-rgb),.05) inset;
+  transform:translate3d(calc(var(--ri,0) * var(--road-step,1080px) - var(--road-x,0px)),0,0);
+  will-change:transform;scrollbar-width:thin;scrollbar-color:rgba(var(--fg-rgb),.25) transparent;
+  animation:roadPanelIn .6s var(--ease-out) both;animation-delay:calc(var(--ri,0) * 45ms);
+}
+html.road-mode #main > section::-webkit-scrollbar{width:8px}
+html.road-mode #main > section::-webkit-scrollbar-thumb{background:rgba(var(--fg-rgb),.18);border-radius:8px}
+html.road-mode .wrap{max-width:none;padding-inline:0}
+html.road-mode .hero__inner{max-width:none}
+html.road-mode.road-leaving #main > section{animation:roadPanelOut .3s var(--ease-out) both}
+@keyframes roadPanelIn{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+@keyframes roadPanelOut{from{opacity:1;translate:0 0}to{opacity:0;translate:0 22px}}
+
+@media (max-width:900px){
+  html.road-mode #main > section{top:80px;bottom:34vh;bottom:34dvh;width:calc(100vw - 28px);border-radius:16px;padding:18px 16px 22px}
+  .road__hud{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;padding:9px 10px 9px 14px}
+  .road__route{grid-column:1/-1;grid-row:2;border-top:1px solid var(--line);padding-top:6px;margin-top:2px}
+  .road__sign{font-size:.5rem;padding:5px 10px 5px 6px}
+  .road__sign-t{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:620px){
+  html.road-mode #main > section{top:74px;bottom:30vh;bottom:30dvh;width:calc(100vw - 18px);padding:16px 13px 20px;animation-delay:calc(var(--ri,0) * 26ms)}
+  .road__hud{width:calc(100vw - 12px);bottom:8px;border-radius:14px;gap:6px 8px}
+  .road__now strong{font-size:.95rem}
+  .road__count{display:none}
+  .road__exit{width:36px;height:36px;padding:0;justify-content:center;border-radius:50%}
+  .road__exit span{display:none}
+  .road__sign-t{max-width:96px}
+  .road__sign{bottom:calc(24% + 4px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .road,.road__hud{transition:none!important}
+  html.road-mode #main > section{animation:none!important}
+}
+
+/* ==========================================================================
+   Marvel character decorations (v2)
+   Three hand-drawn vector characters fixed above the page. Only painted
+   shapes take the pointer, they are draggable with momentum, and they step
+   aside for the mobile menu and Page Road mode.
+   ========================================================================== */
+.marvel{
+  position:fixed;z-index:150;display:block;padding:0;border:0;background:none;
+  line-height:0;color:inherit;pointer-events:none;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;user-select:none;
+  transition:opacity .45s var(--ease-out),visibility .45s;
+  will-change:transform;
+}
+.marvel__art{
+  display:block;width:100%;pointer-events:none;opacity:.97;
+  transform:rotate(var(--mv-rot,0deg)) scale(var(--mv-scale,1));
+  transform-origin:50% 58%;
+  transition:transform .42s var(--ease-out),opacity .3s var(--ease-out),filter .3s var(--ease-out);
+  filter:drop-shadow(0 14px 18px rgba(0,0,0,.5)) drop-shadow(0 2px 5px rgba(0,0,0,.35));
+}
+.marvel svg{display:block;width:100%;height:auto;overflow:visible;pointer-events:none;cursor:grab;touch-action:none}
+.marvel svg *{pointer-events:visiblePainted;touch-action:none}
+.marvel svg .sp-web,
+.marvel svg .sp-eye-glow,
+.marvel svg .marvel__aura,
+.marvel svg .im-beam,
+.marvel svg .im-palm,
+.marvel svg .im-spark,
+.marvel svg .im-streak,
+.marvel svg .im-eye-glow,
+.marvel svg .th-flash,
+.marvel svg .th-bolt,
+.marvel svg .th-ring,
+.marvel svg .th-hammer-glow{pointer-events:none}
+.marvel:focus{outline:none}
+.marvel:focus-visible .marvel__art{outline:2px solid var(--lime);outline-offset:5px;border-radius:14px}
+@media (hover:hover){
+  .marvel:not(.is-dragging):hover .marvel__art{
+    opacity:1;
+    filter:drop-shadow(0 18px 24px rgba(0,0,0,.58)) drop-shadow(0 2px 6px rgba(0,0,0,.4));
+  }
+}
+html[data-theme="light"] .marvel__art{filter:drop-shadow(0 12px 16px rgba(84,62,24,.3)) drop-shadow(0 2px 4px rgba(84,62,24,.2))}
+html[data-theme="light"] .marvel:not(.is-dragging):hover .marvel__art{filter:drop-shadow(0 16px 22px rgba(84,62,24,.36))}
+
+.marvel--spidey{left:-18px;top:clamp(88px,13vh,116px);width:clamp(68px,7vw,90px)}
+.marvel--iron{right:-16px;top:46%;width:clamp(74px,7.4vw,98px);transform:translateY(-50%)}
+.marvel--thor{left:-14px;bottom:8px;width:clamp(74px,7.2vw,104px)}
+
+/* dragging --------------------------------------------------------------- */
+.marvel.is-dragging{z-index:160;transition:none}
+.marvel.is-dragging .marvel__art{transition:none;cursor:grabbing;filter:drop-shadow(0 24px 32px rgba(0,0,0,.55))}
+.marvel.is-dragging svg{cursor:grabbing}
+body.mv-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing}
+body.mv-dragging a,body.mv-dragging button{cursor:grabbing}
+.marvel.is-dragging{--mv-scale:1.035}
+
+/* Spider-Man ------------------------------------------------------------- */
+.sp-body{transform-box:view-box;transform-origin:60px 24px;animation:spIdle 6.6s ease-in-out infinite}
+@keyframes spIdle{0%,100%{transform:rotate(-2.1deg)}50%{transform:rotate(2.1deg)}}
+.sp-legs{transform-box:view-box;transform-origin:60px 122px;animation:spLegs 6.6s ease-in-out infinite}
+@keyframes spLegs{0%,100%{transform:rotate(1.5deg)}50%{transform:rotate(-1.5deg)}}
+.sp-eye-glow{opacity:.45;animation:spEyes 5.4s ease-in-out infinite}
+@keyframes spEyes{0%,100%{opacity:.3}50%{opacity:.6}}
+
+/* web overlay ------------------------------------------------------------ */
+.spidey-web{
+  position:fixed;left:0;top:0;width:100%;height:100%;z-index:149;
+  pointer-events:none;overflow:visible;opacity:1;
+  transition:opacity .45s var(--ease-out),visibility .45s;
+}
+.spidey-web path{fill:none;stroke-linecap:round}
+.spidey-web__glow{stroke:rgba(186,224,255,.16);stroke-width:5.5;pointer-events:none}
+.spidey-web__line{stroke:rgba(236,248,255,.78);stroke-width:1.6;pointer-events:none;filter:drop-shadow(0 0 2px rgba(200,235,255,.35))}
+.spidey-web__hit{stroke:rgba(0,0,0,0);stroke-width:22;pointer-events:stroke;cursor:grab;touch-action:none}
+.spidey-web.is-dragging .spidey-web__hit{cursor:grabbing}
+.spidey-web.is-dragging .spidey-web__line{stroke-width:1.9;stroke:rgba(236,248,255,.92)}
+.spidey-web.is-taut .spidey-web__line{animation:spTaut 1.15s cubic-bezier(.3,.8,.3,1) both}
+@keyframes spTaut{0%,100%{stroke-width:1.6;opacity:.78}16%{stroke-width:2.2;opacity:1}48%{stroke-width:1.9;opacity:.9}}
+html[data-theme="light"] .spidey-web__line{stroke:rgba(68,90,120,.62)}
+html[data-theme="light"] .spidey-web__glow{stroke:rgba(68,90,120,.12)}
+html.road-mode .spidey-web,body.menu-open .spidey-web{opacity:0;visibility:hidden}
+
+/* Iron Man --------------------------------------------------------------- */
+.im-body{transform-box:view-box;transform-origin:85px 100px;animation:imHover 5.2s ease-in-out infinite}
+@keyframes imHover{0%,100%{transform:translateY(-4px) rotate(-.7deg)}50%{transform:translateY(4px) rotate(.7deg)}}
+.im-thrust{animation:imThrust 1.3s steps(2,end) infinite}
+@keyframes imThrust{0%,100%{opacity:.55;transform:scaleY(.85)}50%{opacity:1;transform:scaleY(1.08)}}
+.im-reactor{animation:imCore 3.2s ease-in-out infinite}
+@keyframes imCore{0%,100%{opacity:.82}50%{opacity:1}}
+.im-eye-glow{opacity:.5;animation:imEyesIdle 4.8s ease-in-out infinite}
+@keyframes imEyesIdle{0%,100%{opacity:.35}50%{opacity:.65}}
+.im-beam{opacity:0;transform-box:view-box;transform-origin:35px 137px}
+.im-palm{transform-box:fill-box;transform-origin:center}
+.im-spark{opacity:0;transform-box:fill-box;transform-origin:center}
+.im-streak{opacity:0}
+.im-aura{opacity:.8}
+
+/* Thor ------------------------------------------------------------------- */
+.th-figure{transform-box:view-box;transform-origin:92px 180px;animation:thBob 5.8s ease-in-out infinite}
+@keyframes thBob{0%,100%{transform:translateY(0) rotate(-.35deg)}50%{transform:translateY(-2.6px) rotate(.35deg)}}
+.th-cape{transform-box:view-box;transform-origin:86px 74px;animation:thCape 7s ease-in-out infinite}
+@keyframes thCape{0%,100%{transform:rotate(-1.6deg) scaleX(1)}50%{transform:rotate(1.8deg) scaleX(1.03)}}
+.th-cape2{transform-box:view-box;transform-origin:86px 74px;animation:thCape2 8.6s ease-in-out infinite}
+@keyframes thCape2{0%,100%{transform:rotate(1.1deg) scaleX(1.01)}50%{transform:rotate(-1.4deg) scaleX(.99)}}
+.th-arm{transform-box:view-box;transform-origin:110px 78px}
+.th-bolt{opacity:0}
+.th-flash{opacity:0}
+.th-ring{opacity:0;transform-box:fill-box;transform-origin:center}
+.th-hammer-glow{opacity:.16;animation:thHammerIdle 5.4s ease-in-out infinite}
+@keyframes thHammerIdle{0%,100%{opacity:.1}50%{opacity:.26}}
+
+/* hover / click actions -------------------------------------------------- */
+.marvel--spidey.is-poked .sp-body{animation:spSwing 1.75s cubic-bezier(.3,.86,.22,1) both}
+@keyframes spSwing{
+  0%{transform:rotate(0)}
+  20%{transform:rotate(11deg)}
+  42%{transform:rotate(-8.5deg)}
+  62%{transform:rotate(5deg)}
+  80%{transform:rotate(-2.4deg)}
+  100%{transform:rotate(0)}
+}
+.marvel--spidey.is-poked .sp-legs{animation:spLegsSwing 1.75s cubic-bezier(.3,.86,.22,1) both}
+@keyframes spLegsSwing{
+  0%{transform:rotate(0)}
+  32%{transform:rotate(-8deg)}
+  56%{transform:rotate(6deg)}
+  76%{transform:rotate(-2.5deg)}
+  100%{transform:rotate(0)}
+}
+
+.marvel--iron.is-poked .im-body{animation:imFly 2.15s cubic-bezier(.25,.8,.2,1) both}
+@keyframes imFly{
+  0%{transform:translateY(0) rotate(0)}
+  12%{transform:translateY(5px) rotate(.6deg)}
+  34%{transform:translateY(-52px) rotate(-7deg)}
+  52%{transform:translateY(-66px) rotate(-1.5deg)}
+  70%{transform:translateY(-44px) rotate(3.5deg)}
+  86%{transform:translateY(-14px) rotate(-1deg)}
+  100%{transform:translateY(0) rotate(0)}
+}
+.marvel--iron.is-poked .im-eye-glow{animation:imEyes 1.5s ease-out both}
+@keyframes imEyes{0%{opacity:.5}12%{opacity:1}60%{opacity:1}100%{opacity:.55}}
+.marvel--iron.is-poked .im-reactor{animation:imReactor 1.6s ease-out both}
+@keyframes imReactor{0%,100%{opacity:.9;transform:scale(1)}25%{opacity:1;transform:scale(1.3)}55%{transform:scale(1.12)}}
+.marvel--iron.is-poked .im-beam{animation:imBeam 1.55s ease-out both}
+@keyframes imBeam{
+  0%{opacity:0;transform:scaleX(.2)}
+  8%{opacity:1;transform:scaleX(1)}
+  30%{opacity:.95;transform:scaleX(1.02)}
+  56%{opacity:.55;transform:scaleX(1.06)}
+  100%{opacity:0;transform:scaleX(1.1)}
+}
+.marvel--iron.is-poked .im-palm{animation:imPalm 1.4s ease-out both}
+@keyframes imPalm{0%,100%{opacity:.9;transform:scale(1)}18%{opacity:1;transform:scale(2.1)}62%{opacity:.85;transform:scale(1.3)}}
+.marvel--iron.is-poked .im-thrust{animation:imThrustBurst 1.7s ease-out both}
+@keyframes imThrustBurst{
+  0%,100%{opacity:.6;transform:scaleY(.9)}
+  22%{opacity:1;transform:scaleY(2)}
+  48%{opacity:.9;transform:scaleY(1.5)}
+  70%{opacity:.7;transform:scaleY(1.2)}
+}
+.marvel--iron.is-poked .im-spark{animation:imSpark 1.15s ease-out both}
+@keyframes imSpark{
+  0%{opacity:0;transform:translate(0,0) scale(.4)}
+  18%{opacity:1;transform:translate(-2px,2px) scale(1)}
+  70%{opacity:.7;transform:translate(-7px,9px) scale(.8)}
+  100%{opacity:0;transform:translate(-12px,16px) scale(.3)}
+}
+.marvel--iron.is-poked .im-spark:nth-of-type(2){animation-delay:.08s}
+.marvel--iron.is-poked .im-spark:nth-of-type(3){animation-delay:.15s}
+.marvel--iron.is-poked .im-spark:nth-of-type(4){animation-delay:.05s}
+.marvel--iron.is-poked .im-spark:nth-of-type(5){animation-delay:.12s}
+.marvel--iron.is-poked .im-spark:nth-of-type(6){animation-delay:.2s}
+.marvel--iron.is-poked .im-streak{animation:imStreak 1.3s ease-out both}
+@keyframes imStreak{
+  0%{opacity:0;transform:translateY(8px)}
+  25%{opacity:.5;transform:translateY(0)}
+  70%{opacity:.2;transform:translateY(-6px)}
+  100%{opacity:0;transform:translateY(-10px)}
+}
+.marvel--iron.is-poked .im-streak:nth-of-type(2){animation-delay:.07s}
+.marvel--iron.is-poked .im-streak:nth-of-type(3){animation-delay:.12s}
+.marvel--iron.is-poked .im-streak:nth-of-type(4){animation-delay:.17s}
+.marvel--iron.is-poked .im-aura{animation:imAura 1.8s ease-out both}
+@keyframes imAura{0%,100%{opacity:.7}30%{opacity:1}}
+
+.marvel--thor.is-poked .th-arm{animation:thRaise 1.8s cubic-bezier(.22,.9,.2,1) both}
+@keyframes thRaise{
+  0%{transform:rotate(0)}
+  22%{transform:rotate(-168deg)}
+  42%{transform:rotate(-156deg)}
+  60%{transform:rotate(-164deg)}
+  100%{transform:rotate(0)}
+}
+.marvel--thor.is-poked .th-cape{animation:thCapeFlare 1.8s cubic-bezier(.3,.8,.2,1) both}
+@keyframes thCapeFlare{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg) scaleX(1.07)}70%{transform:rotate(3deg)}}
+.marvel--thor.is-poked .th-cape2{animation:thCapeFlare2 1.8s cubic-bezier(.3,.8,.2,1) both}
+@keyframes thCapeFlare2{0%,100%{transform:rotate(0)}28%{transform:rotate(-10deg) scaleX(1.05)}65%{transform:rotate(4deg)}}
+.marvel--thor.is-poked .th-bolt{animation:thBolt .95s steps(1,end) both;filter:drop-shadow(0 0 6px #8FE9FF)}
+.marvel--thor.is-poked .th-bolt:nth-of-type(2){animation-delay:.1s}
+.marvel--thor.is-poked .th-bolt:nth-of-type(3){animation-delay:.22s}
+@keyframes thBolt{
+  0%,100%{opacity:0}
+  8%,20%{opacity:1}
+  28%{opacity:.1}
+  38%,54%{opacity:1}
+  62%{opacity:0}
+}
+.marvel--thor.is-poked .th-flash{animation:thFlash 1.2s ease-out both}
+@keyframes thFlash{0%{opacity:0}16%{opacity:.8}40%{opacity:.2}58%{opacity:.55}100%{opacity:0}}
+.marvel--thor.is-poked .th-hammer-glow{animation:thHammerGlow 1.5s ease-out both}
+@keyframes thHammerGlow{0%,100%{opacity:.12}25%{opacity:1}70%{opacity:.4}}
+.marvel--thor.is-poked .th-ring{animation:thRing 1s ease-out both}
+@keyframes thRing{0%{opacity:0;transform:scale(.3)}20%{opacity:.9}100%{opacity:0;transform:scale(1.8)}}
+
+.marvel.is-poked .marvel__art{filter:drop-shadow(0 18px 26px rgba(0,0,0,.58))}
+
+/* drag-specific character reactions -------------------------------------- */
+.marvel--iron.is-dragging .im-thrust{animation:imThrustDrag .24s steps(2,end) infinite;opacity:1}
+@keyframes imThrustDrag{0%,100%{transform:scaleY(1.35);opacity:.8}50%{transform:scaleY(1.9);opacity:1}}
+.marvel--iron.is-dragging .im-eye-glow{opacity:1;filter:drop-shadow(0 0 5px #7DEFFF)}
+.marvel--iron.is-dragging .im-reactor{filter:drop-shadow(0 0 7px #7DEFFF)}
+.marvel--iron.is-dragging .im-streak{opacity:.35}
+.marvel--thor.is-dragging .th-cape{animation:thCapeDrag 1.15s ease-in-out infinite}
+@keyframes thCapeDrag{0%,100%{transform:rotate(-4deg) scaleX(1.04)}50%{transform:rotate(3deg) scaleX(1)}}
+.marvel--thor.is-dragging .th-cape2{animation:thCapeDrag 1.5s ease-in-out infinite reverse}
+
+/* reset control ---------------------------------------------------------- */
+.marvel-reset{
+  position:fixed;right:16px;bottom:16px;z-index:152;display:inline-flex;align-items:center;gap:8px;
+  padding:9px 13px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(12,14,17,.74);color:var(--paper);
+  font-family:var(--mono);font-size:.6rem;font-weight:500;line-height:1;letter-spacing:.1em;
+  text-transform:uppercase;cursor:pointer;backdrop-filter:blur(12px);
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
+  transition:border-color .25s,transform .25s,background .25s;
+}
+.marvel-reset[hidden]{display:none}
+.marvel-reset:hover{border-color:var(--lime);transform:translateY(-1px)}
+.marvel-reset:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.marvel-reset svg{width:13px;height:13px;flex:none}
+.marvel-reset__short{display:none}
+html[data-theme="light"] .marvel-reset{background:rgba(255,255,255,.86);color:#1A1913;box-shadow:0 8px 20px rgba(84,62,24,.2)}
+html.road-mode .marvel-reset,body.menu-open .marvel-reset{display:none}
+
+/* step aside for overlays, road mode and print --------------------------- */
+html.road-mode .marvel,body.menu-open .marvel{opacity:0;visibility:hidden;pointer-events:none}
+html.road-mode .marvel *,body.menu-open .marvel *{animation-play-state:paused!important}
+html.road-mode .spidey-web,body.menu-open .spidey-web{visibility:hidden}
+
+@media (max-width:1100px){
+  .marvel--iron{right:-16px;width:70px}
+  .marvel--spidey{left:-21px;width:68px}
+  .marvel--thor{left:-24px;width:72px}
+}
+@media (max-width:600px){
+  .marvel--spidey{width:48px;left:-22px;top:88px}
+  .marvel--iron{width:50px;right:-22px;top:50%}
+  .marvel--thor{width:50px;left:-21px;bottom:8px}
+  .marvel__art{opacity:.92}
+  .marvel-reset{right:10px;bottom:10px;padding:8px 11px;gap:6px}
+  .marvel-reset__full{display:none}
+  .marvel-reset__short{display:inline}
+}
+@media (max-height:540px){
+  .marvel--iron{top:auto;bottom:78px;transform:none}
+  .marvel--spidey{top:68px}
+}
+@media print{
+  .marvel,.spidey-web,.marvel-reset{display:none!important}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .sp-body,.sp-legs,.sp-eye-glow,.im-body,.im-thrust,.im-reactor,.im-eye-glow,.th-figure,.th-cape,.th-cape2,.th-hammer-glow{animation:none!important}
+  .marvel__art{transition:none!important}
+  .marvel--spidey.is-poked .sp-body,
+  .marvel--spidey.is-poked .sp-legs,
+  .marvel--iron.is-poked .im-body,
+  .marvel--thor.is-poked .th-arm,
+  .marvel--thor.is-poked .th-cape,
+  .marvel--thor.is-poked .th-cape2{animation:none!important;transform:none!important}
+  .marvel--iron.is-poked .im-beam,
+  .marvel--iron.is-poked .im-spark,
+  .marvel--iron.is-poked .im-streak,
+  .marvel--thor.is-poked .th-bolt,
+  .marvel--thor.is-poked .th-flash,
+  .marvel--thor.is-poked .th-ring,
+  .marvel--thor.is-poked .th-hammer-glow{animation:mvFlash .6s ease-out both!important}
+  .spidey-web.is-taut .spidey-web__line{animation:none!important}
+}
+@keyframes mvFlash{0%,100%{opacity:0}35%{opacity:.9}}
 </style>
 </head>
 <body id="top">
@@ -1568,6 +2089,13 @@ html.is-theming *::after{
   <a class="nav__cta" href="#contact">Get in touch
     <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
+  <button class="road-toggle" id="roadToggle" type="button" aria-pressed="false" aria-controls="road" aria-label="Enter Page Road mode" title="Enter Page Road mode">
+    <span class="road-toggle__ico" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 14 6 2M14 14 10 2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M8 4v2M8 8v2M8 12v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".6"/></svg>
+    </span>
+    <span class="road-toggle__label">Page road</span>
+    <span class="road-toggle__short" aria-hidden="true">Road</span>
+  </button>
   <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
     <span></span><span></span>
   </button>
@@ -2338,6 +2866,454 @@ html.is-theming *::after{
     </a>
   </div>
 </footer>
+
+<!-- PAGE ROAD MODE -->
+<div class="road" id="road" hidden>
+  <div class="road__scene" aria-hidden="true">
+    <div class="road__sky"></div>
+    <div class="road__sun"></div>
+    <div class="road__ridge road__ridge--far"></div>
+    <div class="road__ridge road__ridge--mid"></div>
+    <div class="road__horizon"></div>
+    <div class="road__ground"></div>
+    <div class="road__reflectors"></div>
+    <div class="road__bed">
+      <i class="road__edge road__edge--top"></i>
+      <i class="road__lane"></i>
+      <i class="road__lane road__lane--thin"></i>
+      <i class="road__edge road__edge--bottom"></i>
+    </div>
+  </div>
+  <div class="road__signs" id="roadSigns" role="group" aria-label="Roadside stops"></div>
+</div>
+
+<div class="road__hud" id="roadHud" role="group" aria-label="Page Road controls" tabindex="-1" hidden>
+  <div class="road__meter">
+    <p class="road__now"><span class="road__now-k">Now at</span><strong id="roadNow">Home</strong></p>
+    <div class="road__bar" aria-hidden="true"><span id="roadBar"></span></div>
+  </div>
+  <div class="road__route" id="roadRoute" role="group" aria-label="Jump to a stop"></div>
+  <div class="road__controls">
+    <button class="road__btn" id="roadPrev" type="button" aria-label="Previous stop">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <span class="road__count" id="roadCount">01 / 07</span>
+    <button class="road__btn" id="roadNext" type="button" aria-label="Next stop">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="road__exit" id="roadExit" type="button" aria-label="Exit road mode">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span>Exit road mode</span>
+    </button>
+  </div>
+  <p class="road__status sr-only" id="roadStatus" role="status" aria-live="polite"></p>
+</div>
+
+<!-- Spider-Man's web is a separate fixed layer so it can stretch while he is dragged -->
+<svg class="spidey-web" id="spideyWeb" aria-hidden="true" focusable="false">
+  <path class="spidey-web__glow" d=""/>
+  <path class="spidey-web__line" d=""/>
+  <path class="spidey-web__hit" d=""/>
+</svg>
+
+<!-- MARVEL CHARACTER DECORATIONS -->
+<button class="marvel marvel--spidey" type="button" data-marvel="spidey" data-duration="1800" aria-label="Swing Spider-Man. Drag to move him.">
+  <span class="marvel__art">
+    <svg viewBox="0 0 120 200" role="presentation" focusable="false">
+      <defs>
+        <radialGradient id="mvSpRed" cx=".34" cy=".22" r=".92">
+          <stop offset="0" stop-color="#FF7A66"/>
+          <stop offset=".36" stop-color="#E23A44"/>
+          <stop offset=".7" stop-color="#AE1529"/>
+          <stop offset="1" stop-color="#6E0A19"/>
+        </radialGradient>
+        <linearGradient id="mvSpBlue" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#5E8CF2"/>
+          <stop offset=".45" stop-color="#3153B8"/>
+          <stop offset="1" stop-color="#0D1844"/>
+        </linearGradient>
+        <linearGradient id="mvSpLimb" x1="0" y1="0" x2="1" y2=".2">
+          <stop offset="0" stop-color="#5C88EC"/>
+          <stop offset=".5" stop-color="#2A459F"/>
+          <stop offset="1" stop-color="#101B4C"/>
+        </linearGradient>
+        <linearGradient id="mvSpGlove" x1="0" y1="0" x2=".4" y2="1">
+          <stop offset="0" stop-color="#F1594E"/>
+          <stop offset="1" stop-color="#961224"/>
+        </linearGradient>
+        <linearGradient id="mvSpRim" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#D8E9FF" stop-opacity=".75"/>
+          <stop offset=".6" stop-color="#D8E9FF" stop-opacity=".12"/>
+          <stop offset="1" stop-color="#D8E9FF" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="mvSpEye" cx=".4" cy=".28" r=".9">
+          <stop offset="0" stop-color="#FFFFFF"/>
+          <stop offset=".62" stop-color="#EEF7FF"/>
+          <stop offset="1" stop-color="#B5CCE6"/>
+        </radialGradient>
+        <radialGradient id="mvSpGlow">
+          <stop offset="0" stop-color="#EAF6FF" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#EAF6FF" stop-opacity="0"/>
+        </radialGradient>
+        <clipPath id="mvSpHeadClip"><path d="M60 29 C75 29 83 39 82 53 C81 66 72 75 60 75 C48 75 39 66 38 53 C37 39 45 29 60 29Z"/></clipPath>
+        <clipPath id="mvSpTorsoClip"><path d="M60 68 C73 68 85 75 87 85 L82 111 C78 121 70 126 60 126 C50 126 42 121 38 111 L33 85 C35 75 47 68 60 68Z"/></clipPath>
+      </defs>
+      <g class="sp-body">
+        <!-- rear arm -->
+        <path d="M79 82 C86 70 86 58 78 47" stroke="url(#mvSpLimb)" stroke-width="11.5" stroke-linecap="round" fill="none"/>
+        <path d="M78 47 C73 40 69 34 66 29" stroke="url(#mvSpGlove)" stroke-width="9.5" stroke-linecap="round" fill="none"/>
+        <circle cx="65" cy="27" r="4.9" fill="url(#mvSpGlove)" stroke="#5C0A18" stroke-width=".6"/>
+        <path d="M80 79 C86 68 86 58 79 48" stroke="#C9DEFF" stroke-opacity=".22" stroke-width="1.5" fill="none"/>
+        <!-- legs -->
+        <g class="sp-legs">
+          <path d="M54 120 C50 137 48 153 47 168" stroke="url(#mvSpLimb)" stroke-width="15" stroke-linecap="round" fill="none"/>
+          <path d="M47 165 C46 174 45 182 44 188" stroke="#B81B2E" stroke-width="12.5" stroke-linecap="round" fill="none"/>
+          <path d="M44 187 C41 192 37 195 33 196" stroke="#93101F" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <path d="M66 120 C71 136 77 146 85 154" stroke="url(#mvSpLimb)" stroke-width="15" stroke-linecap="round" fill="none"/>
+          <path d="M85 152 C90 159 94 163 97 165" stroke="#B81B2E" stroke-width="12.5" stroke-linecap="round" fill="none"/>
+          <path d="M97 165 C101 167 104 169 106 170" stroke="#93101F" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <path d="M52 126 C49 141 47 156 46 169" stroke="#0B1640" stroke-opacity=".32" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M68 126 C73 141 79 150 86 157" stroke="#0B1640" stroke-opacity=".32" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M57 124 C54 140 52 154 50 165" stroke="#D6E7FF" stroke-opacity=".22" stroke-width="1.6" fill="none"/>
+          <path d="M63 124 C68 138 73 148 80 155" stroke="#D6E7FF" stroke-opacity=".18" stroke-width="1.6" fill="none"/>
+        </g>
+        <!-- neck -->
+        <path d="M54 66 H66 L65 80 H55Z" fill="#8E1022"/>
+        <!-- torso -->
+        <path d="M60 68 C73 68 85 75 87 85 L82 111 C78 121 70 126 60 126 C50 126 42 121 38 111 L33 85 C35 75 47 68 60 68Z" fill="url(#mvSpRed)" stroke="#5C0A18" stroke-width=".8"/>
+        <g clip-path="url(#mvSpTorsoClip)">
+          <path d="M33 82 C30 95 31 108 36 116 L49 121 L53 86Z" fill="url(#mvSpBlue)"/>
+          <path d="M87 82 C90 95 89 108 84 116 L71 121 L67 86Z" fill="url(#mvSpBlue)"/>
+          <path d="M53 86 L49 121 C44 118 40 114 38 108 L34 88Z" fill="#0A1238" opacity=".35"/>
+          <path d="M67 86 L71 121 C76 118 80 114 82 108 L86 88Z" fill="#0A1238" opacity=".35"/>
+          <path d="M60 70 C72 70 82 75 85 84 L60 94Z" fill="#FFD7D0" opacity=".1"/>
+          <path d="M60 96 C70 100 80 98 84 94 L82 110 C78 120 70 125 60 125Z" fill="#3A0610" opacity=".28"/>
+          <g fill="none" stroke="#6B0A17" stroke-width=".9" opacity=".6">
+            <path d="M42 80 Q60 86 78 80"/>
+            <path d="M40 90 Q60 97 80 90"/>
+            <path d="M40 101 Q60 108 80 101"/>
+            <path d="M41 112 Q60 118 79 112"/>
+            <path d="M60 72 V124"/>
+            <path d="M52 74 L48 122"/>
+            <path d="M68 74 L72 122"/>
+          </g>
+          <g fill="#140609">
+            <ellipse cx="60" cy="101" rx="3" ry="5"/>
+            <ellipse cx="60" cy="94" rx="2.1" ry="2.5"/>
+            <path d="M58 95 l-6-5 M58 98 l-7-1 M58 101 l-6 4 M62 95 l6-5 M62 98 l7-1 M62 101 l6 4" stroke="#140609" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          </g>
+          <path d="M38 84 C36 95 37 105 40 112" stroke="url(#mvSpRim)" stroke-width="2" fill="none"/>
+        </g>
+        <path d="M46 121 Q60 126 74 121 L73 127 Q60 132 47 127Z" fill="#5C0A18" opacity=".65"/>
+        <!-- head -->
+        <g transform="translate(60 74) scale(.8) translate(-60 -74) rotate(-4 60 74)">
+          <path d="M60 29 C75 29 83 39 82 53 C81 66 72 75 60 75 C48 75 39 66 38 53 C37 39 45 29 60 29Z" fill="url(#mvSpRed)" stroke="#5C0A18" stroke-width=".8"/>
+          <g clip-path="url(#mvSpHeadClip)">
+            <path d="M60 30 C73 30 81 39 81 52 L60 46Z" fill="#FFD9D2" opacity=".1"/>
+            <path d="M60 75 C71 75 80 67 81 55 L82 60 C81 68 72 75 60 75Z" fill="#3C0610" opacity=".35"/>
+            <g fill="none" stroke="#6B0A17" stroke-width=".8" opacity=".55">
+              <path d="M60 30 V74"/>
+              <path d="M39 49 Q60 56 81 49"/>
+              <path d="M38 59 Q60 66 82 59"/>
+              <path d="M40 68 Q60 74 80 68"/>
+              <path d="M44 34 Q60 40 76 34"/>
+              <path d="M50 31 L45 73"/>
+              <path d="M70 31 L75 73"/>
+            </g>
+            <ellipse cx="52" cy="40" rx="9" ry="5.5" fill="#FFD9D2" opacity=".18" transform="rotate(-18 52 40)"/>
+          </g>
+          <path class="sp-eye-glow" d="M44 52 C46 43 56 41 58 48 C59 54 54 59 49 56 C46 54 44 53 44 52Z" fill="url(#mvSpGlow)"/>
+          <path class="sp-eye-glow" d="M76 52 C74 43 64 41 62 48 C61 54 66 59 71 56 C74 54 76 53 76 52Z" fill="url(#mvSpGlow)"/>
+          <path d="M44 52 C46 43 56 41 58 48 C59 54 54 59 49 56 C46 54 44 53 44 52Z" fill="url(#mvSpEye)" stroke="#0E0509" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M76 52 C74 43 64 41 62 48 C61 54 66 59 71 56 C74 54 76 53 76 52Z" fill="url(#mvSpEye)" stroke="#0E0509" stroke-width="1.4" stroke-linejoin="round"/>
+          <ellipse cx="49" cy="47" rx="2.2" ry="1.3" fill="#FFFFFF" opacity=".9" transform="rotate(-25 49 47)"/>
+          <ellipse cx="71" cy="47" rx="2.2" ry="1.3" fill="#FFFFFF" opacity=".9" transform="rotate(25 71 47)"/>
+          <path d="M47 67 Q60 75 73 67" stroke="#4A0712" stroke-width="2" fill="none" opacity=".3" stroke-linecap="round"/>
+        </g>
+        <!-- front arm -->
+        <path d="M40 82 C34 70 35 57 44 46" stroke="url(#mvSpLimb)" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M44 46 C49 39 53 33 56 29" stroke="url(#mvSpGlove)" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <circle cx="57" cy="27" r="5" fill="url(#mvSpGlove)" stroke="#5C0A18" stroke-width=".6"/>
+        <path d="M42 78 C37 68 38 57 46 47" stroke="#C9DEFF" stroke-opacity=".28" stroke-width="1.5" fill="none"/>
+      </g>
+    </svg>
+  </span>
+</button>
+
+<button class="marvel marvel--iron" type="button" data-marvel="iron" data-duration="2200" aria-label="Fire Iron Man's repulsor. Drag to fly him around.">
+  <span class="marvel__art">
+    <svg viewBox="0 0 170 210" role="presentation" focusable="false">
+      <defs>
+        <linearGradient id="mvImRed" x1=".1" y1="0" x2=".9" y2="1">
+          <stop offset="0" stop-color="#FF7C63"/>
+          <stop offset=".22" stop-color="#E23A3C"/>
+          <stop offset=".6" stop-color="#B31226"/>
+          <stop offset="1" stop-color="#6E0816"/>
+        </linearGradient>
+        <linearGradient id="mvImGold" x1="0" y1="0" x2=".8" y2="1">
+          <stop offset="0" stop-color="#FFF6D8"/>
+          <stop offset=".3" stop-color="#F2C878"/>
+          <stop offset=".65" stop-color="#D69A3C"/>
+          <stop offset="1" stop-color="#8F5B18"/>
+        </linearGradient>
+        <linearGradient id="mvImDark" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#59606B"/>
+          <stop offset="1" stop-color="#14171C"/>
+        </linearGradient>
+        <radialGradient id="mvImCore" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#FFFFFF"/>
+          <stop offset=".32" stop-color="#DFFDFF"/>
+          <stop offset=".64" stop-color="#7DEFFF"/>
+          <stop offset="1" stop-color="#24B9E8" stop-opacity=".12"/>
+        </radialGradient>
+        <linearGradient id="mvImBeam" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFFFFF"/>
+          <stop offset=".3" stop-color="#B9FBFF"/>
+          <stop offset=".72" stop-color="#4CDFFF"/>
+          <stop offset="1" stop-color="#38D5FF" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="mvImPalm">
+          <stop offset="0" stop-color="#FFFFFF"/>
+          <stop offset=".4" stop-color="#C8FDFF"/>
+          <stop offset="1" stop-color="#38D5FF" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="mvImAura">
+          <stop offset="0" stop-color="#5CE9FF" stop-opacity=".2"/>
+          <stop offset="1" stop-color="#5CE9FF" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse class="marvel__aura im-aura" cx="85" cy="108" rx="64" ry="82" fill="url(#mvImAura)"/>
+      <g class="im-streaks" stroke="#BFEFFF" stroke-linecap="round" fill="none">
+        <path class="im-streak" d="M46 70 V52" stroke-width="2"/>
+        <path class="im-streak" d="M122 72 V54" stroke-width="2"/>
+        <path class="im-streak" d="M70 198 V184" stroke-width="1.6"/>
+        <path class="im-streak" d="M102 200 V186" stroke-width="1.6"/>
+      </g>
+      <g class="im-body">
+        <!-- rear arm -->
+        <path d="M112 78 Q122 78 123 88 Q114 93 106 86Z" fill="url(#mvImRed)" stroke="#5E0714" stroke-width="1"/>
+        <path d="M114 82 Q120 82 121 88" stroke="#F0C878" stroke-width="1.4" fill="none" opacity=".7"/>
+        <path d="M115 86 C119 94 121 100 121 106" stroke="url(#mvImRed)" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <circle cx="121" cy="107" r="6" fill="url(#mvImGold)" stroke="#7A4A12" stroke-width=".8"/>
+        <path d="M121 108 C118 116 115 121 112 126" stroke="url(#mvImGold)" stroke-width="11.5" stroke-linecap="round" fill="none"/>
+        <circle cx="110" cy="131" r="6" fill="url(#mvImRed)" stroke="#5E0714" stroke-width=".8"/>
+        <path d="M107 129 q3 2 6 0" stroke="#F0C878" stroke-width="1.2" fill="none" opacity=".8"/>
+        <!-- boot thrusters -->
+        <g class="im-thrust">
+          <path d="M62 196 q-2 10 2 16 q5 -6 5 -15Z" fill="#7DEFFF" opacity=".45"/>
+          <path d="M106 194 q-1 9 3 14 q4 -6 4 -13Z" fill="#7DEFFF" opacity=".45"/>
+          <path d="M64 198 q0 6 2 10 q3 -4 3 -9Z" fill="#DFFDFF"/>
+          <path d="M108 196 q0 5 2 8 q2 -4 2 -7Z" fill="#DFFDFF"/>
+        </g>
+        <!-- legs -->
+        <path d="M78 142 C75 152 74 160 73 166" stroke="url(#mvImRed)" stroke-width="16" stroke-linecap="round" fill="none"/>
+        <path d="M73 166 C72 176 71 184 70 190" stroke="url(#mvImRed)" stroke-width="13" stroke-linecap="round" fill="none"/>
+        <ellipse cx="73" cy="166" rx="7" ry="6" fill="url(#mvImGold)" stroke="#7A4A12" stroke-width=".8"/>
+        <path d="M70 190 C69 194 68 198 66 201" stroke="url(#mvImGold)" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M66 200 C62 202 58 202 55 201" stroke="url(#mvImGold)" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <path d="M92 142 C95 152 97 158 99 164" stroke="url(#mvImRed)" stroke-width="16" stroke-linecap="round" fill="none"/>
+        <path d="M99 164 C102 174 104 180 106 185" stroke="url(#mvImRed)" stroke-width="13" stroke-linecap="round" fill="none"/>
+        <ellipse cx="99" cy="164" rx="7" ry="6" fill="url(#mvImGold)" stroke="#7A4A12" stroke-width=".8"/>
+        <path d="M106 185 C107 189 109 193 111 196" stroke="url(#mvImGold)" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M111 195 C115 197 119 197 122 196" stroke="url(#mvImGold)" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <path d="M80 146 C77 154 76 161 75 166" stroke="#6E0816" stroke-width="3" fill="none" opacity=".5"/>
+        <path d="M90 146 C93 154 95 160 97 164" stroke="#FF9E8B" stroke-width="1.6" fill="none" opacity=".35"/>
+        <path d="M63 198 q2 3 5 3" stroke="#FFF6D8" stroke-width="1.2" fill="none" opacity=".6"/>
+        <path d="M107 193 q2 3 5 3" stroke="#FFF6D8" stroke-width="1.2" fill="none" opacity=".6"/>
+        <!-- torso -->
+        <path d="M85 66 C99 66 111 71 116 79 L112 97 L105 122 C100 132 93 136 85 136 C77 136 70 132 65 122 L58 97 L54 79 C59 71 71 66 85 66Z" fill="url(#mvImRed)" stroke="#5A0714" stroke-width="1"/>
+        <path d="M61 76 Q70 70 78 74 L76 82 Q68 79 62 84Z" fill="url(#mvImGold)" stroke="#8A5A18" stroke-width=".6"/>
+        <path d="M109 76 Q100 70 92 74 L94 82 Q102 79 108 84Z" fill="url(#mvImGold)" stroke="#8A5A18" stroke-width=".6"/>
+        <path d="M58 85 Q69 78 81 86 L79 97 Q68 93 57 100Z" fill="#C8202F" stroke="#6E0816" stroke-width=".8"/>
+        <path d="M112 85 Q101 78 89 86 L91 97 Q102 93 113 100Z" fill="#C8202F" stroke="#6E0816" stroke-width=".8"/>
+        <path d="M58 85 Q69 78 81 86" stroke="#F0C878" stroke-width="1.6" fill="none" opacity=".8"/>
+        <path d="M112 85 Q101 78 89 86" stroke="#F0C878" stroke-width="1.6" fill="none" opacity=".8"/>
+        <path d="M58 97 L65 122 C68 128 73 132 78 134 L72 120 L60 88Z" fill="#3A0510" opacity=".28"/>
+        <path d="M112 97 L105 122 C102 128 97 132 92 134 L98 120 L110 88Z" fill="#3A0510" opacity=".28"/>
+        <path d="M60 80 Q70 74 78 76" stroke="#FFD9CE" stroke-width="2" fill="none" opacity=".45"/>
+        <path d="M63 90 Q69 86 75 90" stroke="#FFFFFF" stroke-width="1" fill="none" opacity=".3"/>
+        <ellipse cx="85" cy="98" rx="20" ry="20" fill="url(#mvImPalm)" opacity=".35"/>
+        <circle cx="85" cy="98" r="13.5" fill="url(#mvImGold)" stroke="#7A4A12" stroke-width="1"/>
+        <circle cx="85" cy="98" r="10" fill="#08222B" stroke="#2C6B78" stroke-width="1"/>
+        <circle class="im-reactor" cx="85" cy="98" r="7" fill="url(#mvImCore)"/>
+        <circle cx="85" cy="98" r="3" fill="#FFFFFF"/>
+        <path d="M73 111 Q85 115 97 111 L96 120 Q85 124 74 120Z" fill="url(#mvImGold)" stroke="#8A5A18" stroke-width=".6" opacity=".95"/>
+        <path d="M74 122 Q85 126 96 122 L94 131 Q85 135 76 131Z" fill="#B31226" stroke="#6E0816" stroke-width=".7"/>
+        <path d="M76 133 H94 L92 140 H78Z" fill="#1A1D23"/>
+        <path d="M81 133 H89 L88 138 H82Z" fill="url(#mvImGold)"/>
+        <path d="M85 78 V86" stroke="#8F1020" stroke-width="3"/>
+        <path d="M79 78 h12" stroke="#8F1020" stroke-width="1.4"/>
+        <path d="M85 70 V78" stroke="#FF9E8B" stroke-width="1.2" opacity=".5"/>
+        <!-- pelvis -->
+        <path d="M76 140 H94 L92 150 Q85 154 78 150Z" fill="url(#mvImRed)" stroke="#5A0714" stroke-width=".7"/>
+        <path d="M78 146 q7 3 14 0" stroke="#F0C878" stroke-width="1" fill="none" opacity=".7"/>
+        <!-- extended arm -->
+        <path d="M58 76 Q48 78 47 88 Q56 92 63 85Z" fill="url(#mvImRed)" stroke="#5E0714" stroke-width="1"/>
+        <path d="M50 82 Q54 80 58 82" stroke="#F0C878" stroke-width="1.4" fill="none" opacity=".8"/>
+        <path d="M55 86 C50 94 47 102 45 108" stroke="url(#mvImRed)" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <circle cx="45" cy="109" r="6" fill="url(#mvImGold)" stroke="#7A4A12" stroke-width=".8"/>
+        <path d="M45 110 C42 118 39 126 36 132" stroke="url(#mvImGold)" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M44 112 C41 120 39 126 37 130" stroke="#8F5B18" stroke-width="1" fill="none" opacity=".6"/>
+        <circle cx="35" cy="136" r="6.5" fill="url(#mvImRed)" stroke="#5E0714" stroke-width=".8"/>
+        <circle class="im-palm" cx="33" cy="138" r="3.2" fill="#DFFDFF"/>
+        <path d="M57 87 C52 95 49 102 47 107" stroke="#FFD9CE" stroke-width="1.4" fill="none" opacity=".4"/>
+        <path d="M47 112 C44 119 41 125 39 130" stroke="#FFF0C9" stroke-width="1.2" fill="none" opacity=".55"/>
+        <!-- head -->
+        <path d="M79 62 H91 L90 74 H80Z" fill="url(#mvImDark)" stroke="#0E1116" stroke-width=".6"/>
+        <g transform="translate(85 70) scale(.82) translate(-85 -70)">
+        <path d="M85 24 C97 24 104 32 104 45 L104 53 C104 64 96 71 85 71 C74 71 66 64 66 53 L66 45 C66 32 73 24 85 24Z" fill="url(#mvImRed)" stroke="#5A0714" stroke-width="1"/>
+        <path d="M70 36 Q85 30 100 36" stroke="#8F1020" stroke-width="1.4" fill="none"/>
+        <path d="M68 44 Q85 38 102 44" stroke="#8F1020" stroke-width=".9" fill="none" opacity=".7"/>
+        <circle cx="66" cy="50" r="4.2" fill="url(#mvImGold)" stroke="#7A4A12" stroke-width=".7"/>
+        <circle cx="104" cy="50" r="4.2" fill="url(#mvImGold)" stroke="#7A4A12" stroke-width=".7"/>
+        <path d="M85 30 C94 30 99 37 99 46 L99 52 C99 61 93 67 85 67 C77 67 71 61 71 52 L71 46 C71 37 76 30 85 30Z" fill="url(#mvImGold)" stroke="#8A5A18" stroke-width=".8"/>
+        <path d="M85 31 V66" stroke="#B9802F" stroke-width=".8" opacity=".7"/>
+        <path d="M72 51 Q85 55 98 51" stroke="#B9802F" stroke-width=".7" fill="none" opacity=".55"/>
+        <path d="M73 58 Q85 63 97 58" stroke="#B9802F" stroke-width=".7" fill="none" opacity=".5"/>
+        <path d="M79 64 Q85 67 91 64" stroke="#B9802F" stroke-width=".8" fill="none" opacity=".6"/>
+        <path d="M80 55 h10" stroke="#B9802F" stroke-width="1.2" opacity=".7"/>
+        <path d="M71 55 Q76 62 82 65" stroke="#F0C878" stroke-width="1.2" fill="none" opacity=".8"/>
+        <path d="M99 55 Q94 62 88 65" stroke="#F0C878" stroke-width="1.2" fill="none" opacity=".8"/>
+        <path class="im-eye-glow" d="M74 47 L84 44 L84 49 L75 51Z" fill="#8FF2FF"/>
+        <path class="im-eye-glow" d="M96 47 L86 44 L86 49 L95 51Z" fill="#8FF2FF"/>
+        <path d="M75 47 L84 44.5 L84 48.5 L76 50Z" fill="#F2FFFF"/>
+        <path d="M95 47 L86 44.5 L86 48.5 L94 50Z" fill="#F2FFFF"/>
+        <path d="M72 41 Q76 33 85 31" stroke="#FFD9CE" stroke-width="2.2" fill="none" opacity=".5" stroke-linecap="round"/>
+        <path d="M99 40 Q101 46 100 52" stroke="#FFB9AC" stroke-width="1.2" fill="none" opacity=".35"/>
+        </g>
+        <!-- repulsor beam -->
+        <g class="im-beam">
+          <path d="M37 140 L45 132 L4 198 L0 186Z" fill="url(#mvImBeam)" opacity=".92"/>
+          <path d="M38 139 L42 136 L7 193" stroke="#F2FFFF" stroke-width="2.6" fill="none" opacity=".95"/>
+          <ellipse cx="35" cy="137" rx="15" ry="15" fill="url(#mvImPalm)"/>
+          <circle cx="33" cy="138" r="4" fill="#FFFFFF"/>
+        </g>
+        <g class="im-sparks">
+          <circle class="im-spark" cx="30" cy="146" r="1.8" fill="#C8FDFF"/>
+          <circle class="im-spark" cx="26" cy="154" r="1.3" fill="#C8FDFF"/>
+          <circle class="im-spark" cx="41" cy="150" r="1.2" fill="#DFFDFF"/>
+          <circle class="im-spark" cx="62" cy="204" r="1.4" fill="#C8FDFF"/>
+          <circle class="im-spark" cx="104" cy="202" r="1.4" fill="#C8FDFF"/>
+          <circle class="im-spark" cx="112" cy="194" r="1.1" fill="#DFFDFF"/>
+        </g>
+      </g>
+    </svg>
+  </span>
+</button>
+
+<button class="marvel marvel--thor" type="button" data-marvel="thor" data-duration="1900" aria-label="Raise Thor's hammer. Drag to move him.">
+  <span class="marvel__art">
+    <svg viewBox="0 0 170 200" role="presentation" focusable="false">
+      <defs>
+        <linearGradient id="mvThCape" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#C02B3A"/>
+          <stop offset=".55" stop-color="#8A1224"/>
+          <stop offset="1" stop-color="#510816"/>
+        </linearGradient>
+        <linearGradient id="mvThGold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFE9B0"/>
+          <stop offset=".55" stop-color="#E9C06A"/>
+          <stop offset="1" stop-color="#B07C2A"/>
+        </linearGradient>
+        <linearGradient id="mvThTunic" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#4A556E"/>
+          <stop offset=".55" stop-color="#333C50"/>
+          <stop offset="1" stop-color="#1D2331"/>
+        </linearGradient>
+        <linearGradient id="mvThSteel" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#F3F8FF"/>
+          <stop offset=".45" stop-color="#C4D0E0"/>
+          <stop offset="1" stop-color="#77869B"/>
+        </linearGradient>
+        <radialGradient id="mvThFlash">
+          <stop offset="0" stop-color="#E6FAFF" stop-opacity=".85"/>
+          <stop offset=".55" stop-color="#7FD8FF" stop-opacity=".25"/>
+          <stop offset="1" stop-color="#7FD8FF" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="mvThAura">
+          <stop offset="0" stop-color="#8FD4FF" stop-opacity=".16"/>
+          <stop offset="1" stop-color="#8FD4FF" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="mvThGlow">
+          <stop offset="0" stop-color="#EAF9FF" stop-opacity=".75"/>
+          <stop offset="1" stop-color="#8FE1FF" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse class="marvel__aura" cx="90" cy="110" rx="70" ry="76" fill="url(#mvThAura)"/>
+      <circle class="th-flash" cx="92" cy="96" r="86" fill="url(#mvThFlash)"/>
+      <circle class="th-ring" cx="92" cy="180" r="30" fill="none" stroke="#BFEFFF" stroke-width="2"/>
+      <g class="th-figure">
+        <path class="th-cape2" d="M78 72 C58 86 44 118 30 154 C44 148 54 157 66 150 L84 84Z" fill="#5A0A17" stroke="#3E0610" stroke-width=".8"/>
+        <path class="th-cape" d="M74 70 C56 82 44 112 32 148 C42 143 49 151 57 145 C66 138 70 147 80 140 L86 82Z" fill="url(#mvThCape)" stroke="#4A0712" stroke-width="1"/>
+        <path d="M74 76 C66 92 60 110 54 128" stroke="#E4555D" stroke-width="1.3" fill="none" opacity=".4"/>
+        <path d="M50 146 C56 143 62 148 68 145" stroke="#FF8E96" stroke-width="1.2" fill="none" opacity=".35"/>
+        <path d="M80 116 L78 152" stroke="#2B3140" stroke-width="13" stroke-linecap="round"/>
+        <path d="M104 116 L106 152" stroke="#2B3140" stroke-width="13" stroke-linecap="round"/>
+        <path d="M78 150 L77 168" stroke="#3C4557" stroke-width="12" stroke-linecap="round"/>
+        <path d="M106 150 L107 168" stroke="#3C4557" stroke-width="12" stroke-linecap="round"/>
+        <path d="M77 156 C76 162 76 166 76 169" stroke="#8FA3BE" stroke-width="1.3" fill="none" opacity=".4"/>
+        <path d="M105 156 C105 162 105 166 106 169" stroke="#8FA3BE" stroke-width="1.3" fill="none" opacity=".4"/>
+        <path d="M70 172 h12M100 172 h12" stroke="#1B2029" stroke-width="6" stroke-linecap="round"/>
+        <path d="M70 172 h12" stroke="#4E5A6D" stroke-width="1" stroke-linecap="round"/>
+        <path d="M100 172 h12" stroke="#4E5A6D" stroke-width="1" stroke-linecap="round"/>
+        <path d="M72 74 Q92 65 112 74 L108 118 Q92 126 76 118 Z" fill="url(#mvThTunic)" stroke="#1B2029" stroke-width="1"/>
+        <path d="M72 78 C78 82 82 90 84 100 L76 118 Z" fill="#0C0F16" opacity=".35"/>
+        <path d="M78 80 Q92 73 106 80 L104 92 Q92 98 80 92 Z" fill="url(#mvThGold)" opacity=".94"/>
+        <path d="M78 80 Q92 74 106 80" stroke="#FFF0C4" stroke-width="1.6" fill="none" opacity=".8"/>
+        <path d="M80 90 Q92 95 104 90" stroke="#8A5C1E" stroke-width="1.1" fill="none" opacity=".55"/>
+        <circle cx="92" cy="99" r="5.2" fill="none" stroke="#E9C06A" stroke-width="2"/>
+        <circle cx="92" cy="99" r="2" fill="#FFE9B0" opacity=".8"/>
+        <path d="M78 112 h28" stroke="#8A5C1E" stroke-width="4" stroke-linecap="round"/>
+        <path d="M78 112 h28" stroke="#FFE9B0" stroke-width="1" stroke-linecap="round" opacity=".5"/>
+        <path d="M72 78 C67 92 65 103 64 112" stroke="#DCE8F7" stroke-width="1.2" fill="none" opacity=".25"/>
+        <path d="M72 78 C66 92 64 104 63 114" stroke="#3C4557" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <path d="M70 84 C66 95 65 105 64 112" stroke="#8FA3BE" stroke-width="1.2" fill="none" opacity=".4"/>
+        <circle cx="63" cy="117" r="4.6" fill="#E8B98E"/>
+        <path d="M60 115 q3 -2 6 0" stroke="#C08E68" stroke-width=".9" fill="none" opacity=".7"/>
+        <circle cx="92" cy="52" r="17" fill="#E8B98E"/>
+        <path d="M75 50 Q77 33 92 32 Q107 33 109 50 Q105 40 92 40 Q79 40 75 50Z" fill="#E8C878"/>
+        <path d="M75 50 q-3 12 0 20 q4 -8 5 -16Z" fill="#E8C878"/>
+        <path d="M109 50 q3 12 0 20 q-4 -8 -5 -16Z" fill="#E8C878"/>
+        <path d="M75 50 Q77 34 92 33" stroke="#FFF3CE" stroke-width="1.4" fill="none" opacity=".55"/>
+        <path d="M84 58 q8 8 16 0 q-1 9 -8 9 q-7 0 -8 -9Z" fill="#D9C089"/>
+        <path d="M85 62 q7 5 14 0" stroke="#B99E67" stroke-width=".9" fill="none" opacity=".7"/>
+        <circle cx="86" cy="52" r="1.6" fill="#2B2A28"/>
+        <circle cx="98" cy="52" r="1.6" fill="#2B2A28"/>
+        <path d="M83 47 q3 -2 6 0 M95 47 q3 -2 6 0" stroke="#B08A3C" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <path d="M88 60 q4 2 8 0" stroke="#8C6A3E" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <path d="M79 48 Q82 38 90 35" stroke="#FFE3BE" stroke-width="1.6" fill="none" opacity=".35"/>
+        <path d="M107 40 Q110 48 108 56" stroke="#B08A3C" stroke-width="1.1" fill="none" opacity=".35"/>
+        <g class="th-arm">
+          <path d="M110 78 C118 92 122 104 126 114" stroke="#3C4557" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <path d="M113 82 C119 93 122 103 125 111" stroke="#8FA3BE" stroke-width="1.2" fill="none" opacity=".4"/>
+          <circle cx="126" cy="117" r="4.6" fill="#E8B98E"/>
+          <path d="M126 112 l2 26" stroke="#6B4A2A" stroke-width="5" stroke-linecap="round"/>
+          <path d="M127 113 l1.6 24" stroke="#A9824E" stroke-width="1" stroke-linecap="round" opacity=".6"/>
+          <g class="th-hammer">
+            <rect x="114" y="134" width="28" height="14" rx="3" fill="url(#mvThSteel)" stroke="#4E5A6D" stroke-width="1"/>
+            <path d="M116 137 h24 M116 145 h24" stroke="#E9C06A" stroke-width="1.2" opacity=".7"/>
+            <path d="M120 139 l3 3 -3 3 M132 139 l3 3 -3 3" stroke="#4E5A6D" stroke-width="1" fill="none" opacity=".8"/>
+            <path d="M116 137 h24" stroke="#FFFFFF" stroke-width="1" opacity=".5"/>
+            <path d="M114 134 h28" stroke="#FFFFFF" stroke-width=".8" opacity=".35"/>
+            <path d="M128 148 v4" stroke="#6B4A2A" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <circle class="th-hammer-glow" cx="128" cy="141" r="22" fill="url(#mvThGlow)"/>
+        </g>
+      </g>
+      <g class="th-bolts" fill="none" stroke="#CFF3FF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path class="th-bolt" d="M30 46 L18 72 L30 68 L16 100"/>
+        <path class="th-bolt" d="M141 32 L129 58 L141 54 L127 84"/>
+        <path class="th-bolt" d="M48 16 L40 34 L49 32 L41 50"/>
+      </g>
+    </svg>
+  </span>
+</button>
+
+<button class="marvel-reset" id="marvelReset" type="button" aria-label="Reset character positions" hidden>
+  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2v3.2h3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="marvel-reset__full">Reset characters</span>
+  <span class="marvel-reset__short">Reset</span>
+</button>
 
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
   <span class="toast__dot" aria-hidden="true"></span>
@@ -5314,6 +6290,833 @@ void main(){
       toggle();
     });
   }
+})();
+</script>
+<script>
+/* ==========================================================================
+   Page Road mode
+   Lays the real sections out as stops along one straight road and moves the
+   camera with a single transform, so every link, button, image and script
+   interaction keeps working. Travel by wheel, touch, arrow keys or the HUD.
+   Presentation only: nothing leaves the page.
+   ========================================================================== */
+(function(){
+  "use strict";
+
+  var root = document.documentElement;
+  var reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var toggle = document.getElementById("roadToggle");
+  var road = document.getElementById("road");
+  var hud = document.getElementById("roadHud");
+  var main = document.getElementById("main");
+  if (!toggle || !road || !hud || !main) return;
+
+  var sections = Array.prototype.filter.call(main.children, function(el){
+    return el.tagName === "SECTION";
+  });
+  if (sections.length < 2) return;
+
+  var signWrap = document.getElementById("roadSigns");
+  var routeWrap = document.getElementById("roadRoute");
+  var nowEl = document.getElementById("roadNow");
+  var countEl = document.getElementById("roadCount");
+  var barEl = document.getElementById("roadBar");
+  var statusEl = document.getElementById("roadStatus");
+  var prevBtn = document.getElementById("roadPrev");
+  var nextBtn = document.getElementById("roadNext");
+  var exitBtn = document.getElementById("roadExit");
+
+  var NAMES = {about:"About", toolkit:"Toolkit", work:"Work", experience:"Experience", beyond:"Beyond", contact:"Contact"};
+  var stops = sections.map(function(sec, i){
+    var heading = sec.querySelector("h1, h2");
+    var name = NAMES[sec.id] || (heading ? heading.textContent.replace(/\s+/g, " ").trim() : "Stop " + (i + 1));
+    return {el: sec, name: name || ("Stop " + (i + 1))};
+  });
+  stops[0].name = "Home";
+
+  var pad2 = function(n){ return n < 10 ? "0" + n : String(n); };
+  var signs = [];
+  var chips = [];
+
+  function makeSpan(cls, text){
+    var s = document.createElement("span");
+    s.className = cls;
+    s.textContent = text;
+    return s;
+  }
+
+  var active = false, x = 0, targetX = 0, step = 0, maxX = 0;
+  var activeIndex = 0, startIndex = 0, startY = 0, traveled = false;
+  var rafId = 0, snapTimer = 0, touch = null;
+
+  stops.forEach(function(stop, i){
+    stop.el.style.setProperty("--ri", i);
+
+    var sign = document.createElement("button");
+    sign.type = "button";
+    sign.className = "road__sign";
+    sign.style.setProperty("--si", i);
+    sign.setAttribute("aria-label", "Travel to " + stop.name);
+    sign.appendChild(makeSpan("road__sign-n", pad2(i + 1)));
+    sign.appendChild(makeSpan("road__sign-t", stop.name));
+    sign.addEventListener("click", function(){ goTo(i); });
+    signWrap.appendChild(sign);
+    signs.push(sign);
+
+    var chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "road__stop";
+    chip.setAttribute("aria-label", "Travel to " + stop.name);
+    chip.appendChild(makeSpan("n", pad2(i + 1)));
+    chip.appendChild(makeSpan("t", stop.name));
+    chip.addEventListener("click", function(){ goTo(i); });
+    routeWrap.appendChild(chip);
+    chips.push(chip);
+  });
+
+  function measure(){
+    var vw = window.innerWidth || root.clientWidth;
+    var panelW = sections[0].getBoundingClientRect().width || Math.min(1080, vw - 48);
+    var gap = Math.max(88, Math.min(300, vw * 0.14));
+    step = panelW + gap;
+    maxX = Math.max(0, (stops.length - 1) * step);
+    root.style.setProperty("--road-step", step.toFixed(2) + "px");
+  }
+
+  function idxFromX(value){
+    if (!step) return 0;
+    return Math.max(0, Math.min(stops.length - 1, Math.round(value / step)));
+  }
+
+  function setActive(i){
+    activeIndex = i;
+    if (nowEl) nowEl.textContent = stops[i].name;
+    if (countEl) countEl.textContent = pad2(i + 1) + " / " + pad2(stops.length);
+    if (statusEl) statusEl.textContent = stops[i].name + ", stop " + (i + 1) + " of " + stops.length;
+    signs.forEach(function(el, j){ el.classList.toggle("is-active", j === i); });
+    chips.forEach(function(el, j){
+      el.classList.toggle("is-active", j === i);
+      if (j === i) el.setAttribute("aria-current", "true");
+      else el.removeAttribute("aria-current");
+    });
+    if (prevBtn) prevBtn.disabled = i === 0;
+    if (nextBtn) nextBtn.disabled = i === stops.length - 1;
+    document.querySelectorAll(".nav__links a").forEach(function(link){
+      var id = stops[i].el.id;
+      link.classList.toggle("is-active", !!id && link.getAttribute("href") === "#" + id);
+    });
+  }
+
+  function apply(){
+    root.style.setProperty("--road-x", x.toFixed(2) + "px");
+    if (barEl) barEl.style.transform = "scaleX(" + (maxX > 0 ? Math.min(Math.max(x / maxX, 0), 1) : 0) + ")";
+    var i = idxFromX(x);
+    if (i !== activeIndex) setActive(i);
+  }
+
+  function frame(){
+    rafId = 0;
+    var diff = targetX - x;
+    if (Math.abs(diff) < 0.5){ x = targetX; apply(); return; }
+    x += diff * 0.18;
+    apply();
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function kick(){ if (!rafId) rafId = requestAnimationFrame(frame); }
+
+  function setTargetX(value){
+    targetX = Math.max(0, Math.min(maxX, value));
+  }
+
+  function goTo(i){
+    if (!active) return;
+    i = Math.max(0, Math.min(stops.length - 1, i));
+    targetX = i * step;
+    traveled = i !== startIndex;
+    clearTimeout(snapTimer);
+    if (reduceMq.matches){ x = targetX; apply(); return; }
+    kick();
+  }
+
+  function closestPanel(node){
+    if (!node || typeof node.closest !== "function") return null;
+    return node.closest("#main > section");
+  }
+
+  /* wheel: scroll a destination's content first, then travel the road */
+  function onWheel(e){
+    if (!active) return;
+    var dx = e.deltaX || 0, dy = e.deltaY || 0;
+    if (!dx && !dy) return;
+    var horizontal = Math.abs(dx) > Math.abs(dy);
+    var panel = closestPanel(e.target);
+    if (panel && !horizontal){
+      var room = panel.scrollHeight - panel.clientHeight;
+      if (room > 4){
+        if (dy > 0 && panel.scrollTop < room - 1) return;
+        if (dy < 0 && panel.scrollTop > 1) return;
+      }
+    }
+    if (e.cancelable) e.preventDefault();
+    var unit = e.deltaMode === 1 ? 18 : (e.deltaMode === 2 ? window.innerHeight : 1);
+    setTargetX(targetX + (horizontal ? dx : dy) * unit * 1.05);
+    clearTimeout(snapTimer);
+    if (!reduceMq.matches) kick();
+    snapTimer = setTimeout(function(){ if (active) goTo(idxFromX(targetX)); }, 300);
+  }
+
+  /* touch: horizontal swipe travels, vertical swipe reads the panel */
+  function onTouchStart(e){
+    if (!active || e.touches.length !== 1) return;
+    var t = e.touches[0];
+    touch = {
+      sx: t.clientX, sy: t.clientY, startX: x, axis: null,
+      panel: closestPanel(e.target),
+      lx: t.clientX, lt: Date.now(), v: 0
+    };
+    clearTimeout(snapTimer);
+  }
+
+  function onTouchMove(e){
+    if (!active || !touch || e.touches.length !== 1) return;
+    var t = e.touches[0];
+    var dx = t.clientX - touch.sx;
+    var dy = t.clientY - touch.sy;
+    if (!touch.axis){
+      if (Math.abs(dx) < 9 && Math.abs(dy) < 9) return;
+      touch.axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? "x" : "y";
+      if (touch.axis === "y"){
+        var room = touch.panel ? touch.panel.scrollHeight - touch.panel.clientHeight : 0;
+        if (!touch.panel || room > 4) { touch = null; return; }
+      }
+    }
+    if (!touch || touch.axis !== "x") return;
+    if (e.cancelable) e.preventDefault();
+    if (rafId){ cancelAnimationFrame(rafId); rafId = 0; }
+    x = Math.max(0, Math.min(maxX, touch.startX - dx));
+    targetX = x;
+    apply();
+    var now = Date.now();
+    touch.v = (t.clientX - touch.lx) / Math.max(1, now - touch.lt);
+    touch.lx = t.clientX;
+    touch.lt = now;
+  }
+
+  function onTouchEnd(){
+    if (!touch) return;
+    if (touch.axis === "x"){
+      var projected = x - (touch.v || 0) * 320;
+      goTo(idxFromX(projected));
+    }
+    touch = null;
+  }
+
+  function onKey(e){
+    if (!active) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.key === "Escape"){
+      if (document.body.classList.contains("menu-open")) return;
+      if (e.cancelable) e.preventDefault();
+      exit();
+      return;
+    }
+    if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown"){
+      if (e.cancelable) e.preventDefault();
+      goTo(idxFromX(targetX) + 1);
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp"){
+      if (e.cancelable) e.preventDefault();
+      goTo(idxFromX(targetX) - 1);
+    } else if (e.key === "Home"){
+      if (e.cancelable) e.preventDefault();
+      goTo(0);
+    } else if (e.key === "End"){
+      if (e.cancelable) e.preventDefault();
+      goTo(stops.length - 1);
+    }
+  }
+
+  /* keep in-page links (nav, hero, footer) working while on the road */
+  function onDocClick(e){
+    if (!active) return;
+    var a = e.target && typeof e.target.closest === "function" ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var href = a.getAttribute("href");
+    if (!href || href.length < 2) return;
+    var target = null;
+    try { target = document.querySelector(href); } catch (err) { return; }
+    var i = -1;
+    stops.forEach(function(stop, j){ if (stop.el === target) i = j; });
+    if (i < 0) return;
+    e.preventDefault();
+    goTo(i);
+  }
+
+  /* keyboard focus follows the road: tabbing into an off-screen destination
+     travels there instead of focusing something nobody can see */
+  function onFocusIn(e){
+    if (!active) return;
+    var panel = closestPanel(e.target);
+    if (!panel) return;
+    var i = sections.indexOf(panel);
+    if (i > -1 && i !== activeIndex) goTo(i);
+  }
+
+  function onResize(){
+    if (!active) return;
+    var keep = activeIndex;
+    measure();
+    x = targetX = Math.max(0, Math.min(maxX, keep * step));
+    apply();
+  }
+
+  function pageIndex(){
+    var line = startY + Math.min(160, window.innerHeight * 0.3);
+    var best = 0;
+    sections.forEach(function(sec, i){ if (sec.offsetTop <= line) best = i; });
+    return best;
+  }
+
+  function enter(){
+    if (active || root.classList.contains("road-leaving")) return;
+    startY = window.pageYOffset || root.scrollTop || 0;
+    startIndex = pageIndex();
+    active = true;
+
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in", "settled"); });
+    if (document.body.classList.contains("menu-open")){
+      document.body.classList.remove("menu-open");
+      var mt = document.getElementById("menuToggle");
+      var mm = document.getElementById("mobileMenu");
+      if (mt) mt.setAttribute("aria-expanded", "false");
+      if (mm) mm.setAttribute("aria-hidden", "true");
+    }
+
+    root.classList.add("road-mode");
+    road.hidden = false;
+    hud.hidden = false;
+    measure();
+
+    x = targetX = startIndex * step;
+    apply();
+    setActive(startIndex);
+
+    toggle.setAttribute("aria-pressed", "true");
+    toggle.setAttribute("aria-label", "Exit Page Road mode");
+    toggle.setAttribute("title", "Leave Page Road mode");
+
+    document.addEventListener("wheel", onWheel, {passive:false});
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("touchstart", onTouchStart, {passive:true});
+    document.addEventListener("touchmove", onTouchMove, {passive:false});
+    document.addEventListener("touchend", onTouchEnd, {passive:true});
+    document.addEventListener("touchcancel", onTouchEnd, {passive:true});
+    document.addEventListener("click", onDocClick, true);
+
+    setTimeout(function(){
+      if (!active) return;
+      var focused = document.activeElement;
+      if (focused === toggle || focused === document.body){
+        try { hud.focus({preventScroll:true}); } catch (err) { hud.focus(); }
+      }
+      window.dispatchEvent(new Event("resize"));
+    }, reduceMq.matches ? 0 : 480);
+  }
+
+  function restoreScroll(destIndex){
+    var y = startY;
+    var target = typeof destIndex === "number" ? stops[destIndex] : null;
+    if (traveled && target){
+      var rect = target.el.getBoundingClientRect();
+      y = rect.top + (window.pageYOffset || 0);
+      if (destIndex > 0) y = Math.max(0, y - 96);
+    }
+    root.classList.add("road-restoring");
+    window.scrollTo(0, Math.max(0, y));
+    setTimeout(function(){ root.classList.remove("road-restoring"); }, 120);
+  }
+
+  function exit(){
+    if (!active) return;
+    active = false;
+    clearTimeout(snapTimer);
+    if (rafId){ cancelAnimationFrame(rafId); rafId = 0; }
+    touch = null;
+
+    document.removeEventListener("wheel", onWheel, {passive:false});
+    document.removeEventListener("keydown", onKey);
+    document.removeEventListener("touchstart", onTouchStart, {passive:true});
+    document.removeEventListener("touchmove", onTouchMove, {passive:false});
+    document.removeEventListener("touchend", onTouchEnd, {passive:true});
+    document.removeEventListener("touchcancel", onTouchEnd, {passive:true});
+    document.removeEventListener("click", onDocClick, true);
+
+    root.classList.add("road-leaving");
+    var destination = idxFromX(targetX);
+
+    var done = function(){
+      root.classList.remove("road-mode", "road-leaving");
+      road.hidden = true;
+      hud.hidden = true;
+      restoreScroll(destination);
+      toggle.setAttribute("aria-pressed", "false");
+      toggle.setAttribute("aria-label", "Enter Page Road mode");
+      toggle.setAttribute("title", "Enter Page Road mode");
+      try { toggle.focus({preventScroll:true}); } catch (err) { toggle.focus(); }
+      window.dispatchEvent(new Event("resize"));
+    };
+
+    if (reduceMq.matches) done();
+    else setTimeout(done, 300);
+  }
+
+  toggle.addEventListener("click", function(){ active ? exit() : enter(); });
+  if (prevBtn) prevBtn.addEventListener("click", function(){ goTo(idxFromX(targetX) - 1); });
+  if (nextBtn) nextBtn.addEventListener("click", function(){ goTo(idxFromX(targetX) + 1); });
+  if (exitBtn) exitBtn.addEventListener("click", exit);
+  window.addEventListener("resize", onResize, {passive:true});
+  document.addEventListener("focusin", onFocusIn);
+})();
+</script>
+<script>
+/* ==========================================================================
+   Marvel character decorations (v2)
+   Hover or click plays each character's move. All three can be dragged with a
+   pointer (mouse, touch, pen): Spider-Man from his web or body, Iron Man and
+   Thor from anywhere on their art. Positions are clamped to the viewport,
+   given light inertia, saved for the session, and can be reset.
+   ========================================================================== */
+(function(){
+  "use strict";
+
+  var els = document.querySelectorAll("[data-marvel]");
+  if (!els.length) return;
+
+  var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var vw = document.documentElement.clientWidth || window.innerWidth;
+  var vh = document.documentElement.clientHeight || window.innerHeight;
+  var PAD = 6;
+  var KEY = "ab.portfolio.marvel.pos.v1";
+
+  var items = [];
+  var byName = {};
+  var drag = null;
+  var resetBtn = document.getElementById("marvelReset");
+
+  var lastHand = { x: -1, y: -1 };
+  var web = document.getElementById("spideyWeb");
+  var webLine = web ? web.querySelector(".spidey-web__line") : null;
+  var webGlow = web ? web.querySelector(".spidey-web__glow") : null;
+  var webHit = web ? web.querySelector(".spidey-web__hit") : null;
+
+  function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+  function bodyOf(item){
+    return item.el.querySelector(".sp-body") ||
+           item.el.querySelector(".im-body") ||
+           item.el.querySelector(".th-figure");
+  }
+
+  Array.prototype.forEach.call(els, function(el){
+    var item = {
+      el: el,
+      name: el.getAttribute("data-marvel"),
+      duration: parseInt(el.getAttribute("data-duration"), 10) || 1800,
+      busy: false,
+      timer: 0,
+      settleTimer: 0,
+      suppressUntil: 0
+    };
+    el.__mvItem = item;
+    items.push(item);
+    byName[item.name] = item;
+
+    el.addEventListener("pointerenter", function(e){
+      if (e.pointerType === "touch") return;
+      play(item);
+    });
+    el.addEventListener("click", function(e){
+      e.preventDefault();
+      if (performance.now() < item.suppressUntil) return;
+      play(item);
+    });
+    el.addEventListener("keydown", function(e){
+      if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+      e.preventDefault();
+      play(item);
+    });
+    el.addEventListener("dragstart", function(e){ e.preventDefault(); });
+    el.addEventListener("pointerdown", onDown);
+  });
+
+  function play(item){
+    if (!item || drag) return;
+    if (item.busy) return;
+    item.busy = true;
+    item.el.classList.add("is-poked");
+    if (item.name === "spidey" && web) web.classList.add("is-taut");
+    clearTimeout(item.timer);
+    item.timer = window.setTimeout(function(){
+      item.el.classList.remove("is-poked");
+      item.busy = false;
+      if (item.name === "spidey" && web) web.classList.remove("is-taut");
+    }, item.duration + 80);
+  }
+
+  /* ---------------------------------------------------------------- web --- */
+  function renderWeb(hx, hy){
+    if (!webLine || !webHit) return;
+    lastHand.x = hx;
+    lastHand.y = hy;
+    var ax = clamp(vw * 0.012, 10, 20);
+    var ay = 0;
+    var dx = hx - ax, dy = hy - ay;
+    var len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var mx = (ax + hx) / 2, my = (ay + hy) / 2;
+    var sag = Math.min(14, len * 0.045);
+    var nx = -dy / len, ny = dx / len;
+    var cx = mx + nx * sag, cy = my + ny * sag;
+    var d = "M" + ax.toFixed(1) + " " + ay + " Q" + cx.toFixed(1) + " " + cy.toFixed(1) +
+            " " + hx.toFixed(1) + " " + hy.toFixed(1);
+    webLine.setAttribute("d", d);
+    if (webGlow) webGlow.setAttribute("d", d);
+
+    var grab = Math.min(len * 0.85, 90);
+    var tt = clamp(1 - grab / len, 0.12, 0.9);
+    var ax1 = ax + (cx - ax) * tt, ay1 = ay + (cy - ay) * tt;
+    var bx1 = cx + (hx - cx) * tt, by1 = cy + (hy - cy) * tt;
+    var px = ax1 + (bx1 - ax1) * tt, py = ay1 + (by1 - ay1) * tt;
+    webHit.setAttribute("d", "M" + px.toFixed(1) + " " + py.toFixed(1) +
+      " Q" + bx1.toFixed(1) + " " + by1.toFixed(1) + " " + hx.toFixed(1) + " " + hy.toFixed(1));
+  }
+
+  function updateWeb(){
+    var sp = byName.spidey;
+    if (!sp) return;
+    var r = sp.el.getBoundingClientRect();
+    renderWeb(r.left + r.width * 0.5, r.top + r.height * 0.134);
+  }
+
+  if (webHit){
+    webHit.addEventListener("pointerdown", function(e){
+      startDrag(byName.spidey, e, true);
+    });
+    webHit.addEventListener("dragstart", function(e){ e.preventDefault(); });
+  }
+
+  /* --------------------------------------------------------------- drag --- */
+  function onDown(e){
+    startDrag(e.currentTarget.__mvItem, e, false);
+  }
+
+  function startDrag(item, e, fromWeb){
+    if (!item || drag) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    vw = document.documentElement.clientWidth || window.innerWidth;
+    vh = document.documentElement.clientHeight || window.innerHeight;
+    var r = item.el.getBoundingClientRect();
+    drag = {
+      item: item,
+      fromWeb: !!fromWeb,
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      startL: r.left,
+      startT: r.top,
+      w: r.width,
+      h: r.height,
+      curL: r.left,
+      curT: r.top,
+      moved: false,
+      lastX: e.clientX,
+      lastY: e.clientY,
+      lastT: e.timeStamp || performance.now(),
+      vx: 0,
+      vy: 0
+    };
+    window.addEventListener("pointermove", onMove, { passive: false });
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onCancel);
+  }
+
+  function beginDrag(d){
+    d.moved = true;
+    var item = d.item, el = item.el;
+    if (item.busy){
+      el.classList.remove("is-poked");
+      item.busy = false;
+      clearTimeout(item.timer);
+      if (item.name === "spidey" && web) web.classList.remove("is-taut");
+    }
+    clearTimeout(item.settleTimer);
+    el.classList.add("is-dragging");
+    document.body.classList.add("mv-dragging");
+    el.style.left = d.startL + "px";
+    el.style.top = d.startT + "px";
+    el.style.right = "auto";
+    el.style.bottom = "auto";
+    el.style.transform = "translate3d(0,0,0)";
+    el.style.setProperty("--mv-rot", "0deg");
+    if (item.name === "spidey"){
+      if (web) web.classList.add("is-dragging");
+      var b = bodyOf(item);
+      b.style.animation = "none";
+      b.style.transition = "none";
+      b.style.transform = "rotate(0deg)";
+    }
+  }
+
+  function onMove(e){
+    var d = drag;
+    if (!d || e.pointerId !== d.pointerId) return;
+    var dx = e.clientX - d.startX;
+    var dy = e.clientY - d.startY;
+
+    if (!d.moved){
+      if (Math.abs(dx) < 5 && Math.abs(dy) < 5) return;
+      beginDrag(d);
+    }
+    if (e.cancelable) e.preventDefault();
+
+    var nl = clamp(d.startL + dx, PAD, Math.max(PAD, vw - d.w - PAD));
+    var nt = clamp(d.startT + dy, PAD, Math.max(PAD, vh - d.h - PAD));
+    d.curL = nl;
+    d.curT = nt;
+
+    var t = e.timeStamp || performance.now();
+    var dt = Math.max(8, t - d.lastT);
+    d.vx = d.vx * 0.55 + ((e.clientX - d.lastX) / dt) * 0.45;
+    d.vy = d.vy * 0.55 + ((e.clientY - d.lastY) / dt) * 0.45;
+    d.lastX = e.clientX;
+    d.lastY = e.clientY;
+    d.lastT = t;
+
+    d.item.el.style.transform = "translate3d(" + (nl - d.startL).toFixed(2) + "px," +
+      (nt - d.startT).toFixed(2) + "px,0)";
+
+    if (d.item.name === "spidey"){
+      var b = bodyOf(d.item);
+      b.style.transform = "rotate(" + clamp(d.vx * 150, -15, 15).toFixed(2) + "deg)";
+      renderWeb(nl + d.w * 0.5, nt + d.h * 0.134);
+    } else if (!reduce || !reduce.matches){
+      d.item.el.style.setProperty("--mv-rot", clamp(d.vx * 120, -17, 17).toFixed(2) + "deg");
+    }
+  }
+
+  function onUp(e){
+    var d = drag;
+    if (!d || e.pointerId !== d.pointerId) return;
+    drag = null;
+    removeDragListeners();
+    if (!d.moved){
+      if (d.fromWeb) play(d.item);
+      return;
+    }
+    d.item.suppressUntil = performance.now() + 450;
+    endDrag(d);
+  }
+
+  function onCancel(e){
+    var d = drag;
+    if (!d || e.pointerId !== d.pointerId) return;
+    drag = null;
+    removeDragListeners();
+    if (d.moved) settle(d);
+  }
+
+  function removeDragListeners(){
+    window.removeEventListener("pointermove", onMove);
+    window.removeEventListener("pointerup", onUp);
+    window.removeEventListener("pointercancel", onCancel);
+  }
+
+  function endDrag(d){
+    var item = d.item, el = item.el;
+    var vx = clamp(d.vx, -2.6, 2.6);
+    var vy = clamp(d.vy, -2.6, 2.6);
+    var speed = Math.sqrt(vx * vx + vy * vy);
+
+    if ((reduce && reduce.matches) || speed < 0.04){
+      settle(d);
+      return;
+    }
+
+    var posL = d.curL, posT = d.curT;
+    var last = performance.now();
+    var safety = window.setTimeout(function(){
+      if (d.done) return;
+      d.done = true;
+      settle(d);
+    }, 1500);
+
+    function step(t){
+      if (d.done) return;
+      var dt = Math.min(48, t - last);
+      last = t;
+      posL += vx * dt;
+      posT += vy * dt;
+      var nl = clamp(posL, PAD, Math.max(PAD, vw - d.w - PAD));
+      var nt = clamp(posT, PAD, Math.max(PAD, vh - d.h - PAD));
+      if (nl !== posL) vx *= -0.3;
+      if (nt !== posT) vy *= -0.3;
+      posL = nl;
+      posT = nt;
+      var f = Math.pow(0.9, dt / 16.7);
+      vx *= f;
+      vy *= f;
+      el.style.transform = "translate3d(" + (posL - d.startL).toFixed(2) + "px," +
+        (posT - d.startT).toFixed(2) + "px,0)";
+      if (item.name === "spidey") renderWeb(posL + d.w * 0.5, posT + d.h * 0.134);
+      if (Math.sqrt(vx * vx + vy * vy) < 0.02){
+        d.curL = posL;
+        d.curT = posT;
+        d.done = true;
+        window.clearTimeout(safety);
+        settle(d);
+        return;
+      }
+      window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+  }
+
+  function settle(d){
+    var item = d.item, el = item.el;
+    el.style.left = d.curL.toFixed(2) + "px";
+    el.style.top = d.curT.toFixed(2) + "px";
+    el.style.transform = "none";
+    el.classList.remove("is-dragging");
+    el.style.setProperty("--mv-rot", "0deg");
+    document.body.classList.remove("mv-dragging");
+
+    if (item.name === "spidey"){
+      if (web) web.classList.remove("is-dragging");
+      var b = bodyOf(item);
+      if (reduce && reduce.matches){
+        b.style.animation = "";
+        b.style.transition = "";
+        b.style.transform = "";
+      } else {
+        b.style.transition = "transform .45s cubic-bezier(.16,1,.3,1)";
+        b.style.transform = "rotate(0deg)";
+        clearTimeout(item.settleTimer);
+        item.settleTimer = window.setTimeout(function(){
+          b.style.transition = "";
+          b.style.transform = "";
+          b.style.animation = "";
+        }, 470);
+      }
+      renderWeb(d.curL + d.w * 0.5, d.curT + d.h * 0.134);
+    }
+    savePositions();
+    showReset();
+  }
+
+  /* ------------------------------------------------------------ storage --- */
+  function savePositions(){
+    var data = {};
+    items.forEach(function(it){
+      if (!it.el.style.left) return;
+      var r = it.el.getBoundingClientRect();
+      data[it.name] = {
+        x: +(r.left / Math.max(1, vw - r.width)).toFixed(4),
+        y: +(r.top / Math.max(1, vh - r.height)).toFixed(4)
+      };
+    });
+    try { sessionStorage.setItem(KEY, JSON.stringify(data)); } catch (err) {}
+  }
+
+  function showReset(){
+    if (resetBtn) resetBtn.hidden = false;
+  }
+
+  (function restore(){
+    var data = null;
+    try { data = JSON.parse(sessionStorage.getItem(KEY)); } catch (err) { data = null; }
+    if (!data) return;
+    var any = false;
+    items.forEach(function(it){
+      var p = data[it.name];
+      if (!p || typeof p.x !== "number" || typeof p.y !== "number") return;
+      var r = it.el.getBoundingClientRect();
+      var maxX = Math.max(0, vw - r.width);
+      var maxY = Math.max(0, vh - r.height);
+      var l = clamp(p.x * maxX, PAD, Math.max(PAD, maxX - PAD));
+      var t = clamp(p.y * maxY, PAD, Math.max(PAD, maxY - PAD));
+      it.el.style.right = "auto";
+      it.el.style.bottom = "auto";
+      it.el.style.transform = "none";
+      it.el.style.left = l.toFixed(2) + "px";
+      it.el.style.top = t.toFixed(2) + "px";
+      any = true;
+    });
+    if (any) showReset();
+  })();
+
+  if (resetBtn){
+    resetBtn.addEventListener("click", function(){
+      if (drag) return;
+      items.forEach(function(it){
+        it.el.classList.remove("is-poked", "is-dragging");
+        it.el.style.left = "";
+        it.el.style.top = "";
+        it.el.style.right = "";
+        it.el.style.bottom = "";
+        it.el.style.transform = "";
+        it.el.style.removeProperty("--mv-rot");
+        it.busy = false;
+        clearTimeout(it.timer);
+        clearTimeout(it.settleTimer);
+        var b = bodyOf(it);
+        if (b){
+          b.style.animation = "";
+          b.style.transition = "";
+          b.style.transform = "";
+        }
+      });
+      if (web) web.classList.remove("is-dragging", "is-taut");
+      document.body.classList.remove("mv-dragging");
+      try { sessionStorage.removeItem(KEY); } catch (err) {}
+      resetBtn.hidden = true;
+      updateWeb();
+    });
+  }
+
+  /* ------------------------------------------------------------- resize --- */
+  var resizeTimer = 0;
+  function scheduleClamp(){
+    clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(function(){
+      vw = document.documentElement.clientWidth || window.innerWidth;
+      vh = document.documentElement.clientHeight || window.innerHeight;
+      items.forEach(function(it){
+        if (!it.el.style.left) return;
+        var r = it.el.getBoundingClientRect();
+        it.el.style.left = clamp(r.left, PAD, Math.max(PAD, vw - r.width - PAD)).toFixed(1) + "px";
+        it.el.style.top = clamp(r.top, PAD, Math.max(PAD, vh - r.height - PAD)).toFixed(1) + "px";
+        it.el.style.transform = "none";
+      });
+      updateWeb();
+    }, 120);
+  }
+  window.addEventListener("resize", scheduleClamp);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", scheduleClamp);
+
+  updateWeb();
+  window.addEventListener("load", updateWeb);
+  window.addEventListener("pageshow", updateWeb);
+  window.addEventListener("orientationchange", updateWeb);
+
+  window.setInterval(function(){
+    if (drag) return;
+    var sp = byName.spidey;
+    if (!sp) return;
+    var r = sp.el.getBoundingClientRect();
+    var hx = r.left + r.width * 0.5;
+    var hy = r.top + r.height * 0.134;
+    if (Math.abs(hx - lastHand.x) > 0.5 || Math.abs(hy - lastHand.y) > 0.5) renderWeb(hx, hy);
+  }, 1800);
 })();
 </script>
 </body>
