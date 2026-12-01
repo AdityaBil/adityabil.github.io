@@ -1825,7 +1825,7 @@ html[data-theme="light"] .marvel:not(.is-dragging):hover .marvel__art{
 /* Responsive unclipped corner/edge placements */
 .marvel--spidey{left:clamp(4px,.7vw,14px);top:clamp(74px,9.6vh,92px);width:clamp(56px,4.9vw,72px)}
 .marvel--thor{left:clamp(4px,.6vw,10px);bottom:clamp(8px,1.4vh,18px);width:clamp(54px,4.7vw,68px)}
-.marvel--ben10{right:clamp(4px,.7vw,12px);top:53%;width:clamp(48px,4.1vw,58px);transform:translateY(-50%)}
+.marvel--ben10{right:clamp(6px,.8vw,14px);top:53%;width:clamp(34px,2.75vw,41px);transform:translateY(-50%)}
 .marvel--iron{right:clamp(6px,.9vw,14px);bottom:clamp(10px,1.5vh,20px);width:clamp(58px,5.2vw,76px)}
 
 /* dragging --------------------------------------------------------------- */
@@ -1988,9 +1988,18 @@ html.road-mode .spidey-web,body.menu-open .spidey-web{opacity:0;visibility:hidde
 .marvel--thor.is-dragging .th-cape-veil{animation:thCapeDrag 1.05s ease-in-out infinite}
 @keyframes thCapeDrag{0%,100%{transform:rotate(-5deg) scaleX(1.06)}50%{transform:rotate(3deg) scaleX(.98)}}
 
-/* Ben 10 & Omnitrix ------------------------------------------------------ */
-.ben-body{transform-box:fill-box;transform-origin:50% 86%;animation:benIdle 5.4s ease-in-out infinite}
+/* Ben 10 (Alien Force) & Alien X Transformation --------------------------- */
+.marvel--ben10{--ax-scale:1.24}
+.ben-body{position:relative;display:block;transform-box:fill-box;transform-origin:50% 86%;animation:benIdle 5.4s ease-in-out infinite}
 @keyframes benIdle{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-2.4px,0)}}
+.ben-human-wrap{
+  position:relative;display:block;width:100%;
+  transform-origin:50% 62%;
+  transition:opacity .4s var(--ease-out),transform .48s var(--ease-out);
+  will-change:opacity,transform;
+}
+.ben-eyes-glance{opacity:0;transition:opacity .16s ease}
+.ben-morph-aura{opacity:0;transform-box:fill-box;transform-origin:center}
 .ben-omni-core{opacity:.52;transform-box:fill-box;transform-origin:center;transition:opacity .3s ease,transform .35s var(--ease-out)}
 .ben-omni-hover-ring{opacity:0;transform-box:fill-box;transform-origin:center}
 .ben-omni-dial{opacity:0;transform-box:fill-box;transform-origin:center}
@@ -2000,71 +2009,244 @@ html.road-mode .spidey-web,body.menu-open .spidey-web{opacity:0;visibility:hidde
 .ben-particle{opacity:0;transform-box:fill-box;transform-origin:center}
 
 /* Subtle hover pulse on Ben 10 / Omnitrix */
-.marvel--ben10.is-hovered:not(.is-poked):not(.is-dragging) .ben-omni-core{
+.marvel--ben10.is-hovered:not(.is-anticipating):not(.is-activating):not(.is-alienx):not(.is-reverting):not(.is-dragging) .ben-omni-core{
   animation:benHoverCore 1.5s ease-in-out infinite;
 }
-.marvel--ben10.is-hovered:not(.is-poked):not(.is-dragging) .ben-omni-hover-ring{
+.marvel--ben10.is-hovered:not(.is-anticipating):not(.is-activating):not(.is-alienx):not(.is-reverting):not(.is-dragging) .ben-omni-hover-ring{
   animation:benHoverRing 1.5s ease-out infinite;
 }
 @keyframes benHoverCore{
-  0%,100%{opacity:.65;transform:scale(1)}
-  50%{opacity:1;transform:scale(1.22)}
+  0%,100%{opacity:.68;transform:scale(1)}
+  50%{opacity:1;transform:scale(1.24)}
 }
 @keyframes benHoverRing{
   0%{opacity:.72;transform:scale(.7)}
   100%{opacity:0;transform:scale(2.15)}
 }
 
-/* Full Omnitrix activation sequence on click */
-.marvel--ben10.is-poked .ben-body{animation:benReact 1.5s cubic-bezier(.22,.88,.24,1) both}
-@keyframes benReact{
-  0%{transform:translate3d(0,0,0) scale(1)}
-  14%{transform:translate3d(-1px,-4px,0) rotate(-1.4deg) scale(1.022)}
-  45%{transform:translate3d(0,-2px,0) rotate(.6deg) scale(1.01)}
-  100%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}
+/* Phase 1: Anticipation — Ben pauses and glances down at his Omnitrix */
+.marvel--ben10.is-anticipating .ben-body{
+  animation:benLookAtWatch .38s cubic-bezier(.22,.9,.28,1) forwards;
 }
-.marvel--ben10.is-poked .ben-omni-core{animation:benOmniCore 1.55s ease-out both}
+@keyframes benLookAtWatch{
+  0%{transform:translate3d(0,0,0) rotate(0deg)}
+  100%{transform:translate3d(1px,2px,0) rotate(3.2deg) scale(1.015)}
+}
+.marvel--ben10.is-anticipating .ben-eyes-glance,
+.marvel--ben10.is-activating .ben-eyes-glance{opacity:1}
+.marvel--ben10.is-anticipating .ben-omni-core{
+  opacity:.92;transform:scale(1.16);
+}
+.marvel--ben10.is-anticipating .ben-omni-hover-ring{
+  animation:benHoverRing .6s ease-out infinite;
+}
+
+/* Phase 2: Omnitrix activation + hero transformation pose + morph light burst */
+.marvel--ben10.is-activating .ben-body{
+  animation:benTransformPose 1.08s cubic-bezier(.22,.88,.26,1) forwards;
+}
+@keyframes benTransformPose{
+  0%{transform:translate3d(1px,2px,0) rotate(3.2deg) scale(1.015)}
+  28%{transform:translate3d(0,-3px,0) rotate(-.8deg) scale(1.03)}
+  62%{transform:translate3d(0,-5px,0) rotate(1deg) scale(1.045)}
+  100%{transform:translate3d(0,-2px,0) rotate(0deg) scale(1.05)}
+}
+.marvel--ben10.is-activating .ben-human-wrap{
+  animation:benHumanDissolve 1.08s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes benHumanDissolve{
+  0%,66%{opacity:1;transform:scale(1)}
+  100%{opacity:.15;transform:scale(.96)}
+}
+.marvel--ben10.is-activating .ben-omni-core{animation:benOmniCore 1.05s ease-out both}
 @keyframes benOmniCore{
-  0%{opacity:.55;transform:scale(1)}
-  18%,56%{opacity:1;transform:scale(1.42)}
-  100%{opacity:.52;transform:scale(1)}
+  0%{opacity:.85;transform:scale(1.12)}
+  24%,68%{opacity:1;transform:scale(1.52)}
+  100%{opacity:.8;transform:scale(1.2)}
 }
-.marvel--ben10.is-poked .ben-omni-dial{animation:benOmniDial 1.55s cubic-bezier(.34,1.2,.44,1) both}
+.marvel--ben10.is-activating .ben-omni-dial{animation:benOmniDial 1.02s cubic-bezier(.34,1.2,.44,1) both}
 @keyframes benOmniDial{
   0%{opacity:0;transform:scale(.6) rotate(0deg)}
-  16%{opacity:1;transform:scale(1.16) rotate(55deg)}
-  42%{opacity:1;transform:scale(1.18) rotate(185deg)}
-  68%{opacity:.95;transform:scale(1.14) rotate(310deg)}
-  86%{opacity:.55;transform:scale(1.02) rotate(360deg)}
-  100%{opacity:0;transform:scale(.8) rotate(360deg)}
+  18%{opacity:1;transform:scale(1.16) rotate(65deg)}
+  52%{opacity:1;transform:scale(1.2) rotate(220deg)}
+  82%{opacity:.9;transform:scale(1.1) rotate(340deg)}
+  100%{opacity:0;transform:scale(.85) rotate(360deg)}
 }
-.marvel--ben10.is-poked .ben-omni-alien{animation:benAlienHolo 1.45s ease-in-out both}
+.marvel--ben10.is-activating .ben-omni-alien{animation:benAlienHolo .98s ease-in-out both}
 @keyframes benAlienHolo{
   0%,14%{opacity:0;transform:scale(.5)}
-  30%,66%{opacity:.92;transform:scale(1.06)}
-  100%{opacity:0;transform:scale(.85)}
+  34%,74%{opacity:.95;transform:scale(1.12)}
+  100%{opacity:0;transform:scale(.9)}
 }
-.marvel--ben10.is-poked .ben-omni-ring{animation:benOmniRing 1.05s cubic-bezier(.16,1,.3,1) both}
-.marvel--ben10.is-poked .ben-omni-ring--b{animation-delay:.16s}
+.marvel--ben10.is-activating .ben-omni-ring{animation:benOmniRing .9s cubic-bezier(.16,1,.3,1) both}
+.marvel--ben10.is-activating .ben-omni-ring--b{animation-delay:.16s}
 @keyframes benOmniRing{
   0%{opacity:0;transform:scale(.28)}
-  18%{opacity:.95}
-  100%{opacity:0;transform:scale(2.9)}
+  20%{opacity:.96}
+  100%{opacity:0;transform:scale(3.1)}
 }
-.marvel--ben10.is-poked .ben-omni-flash{animation:benOmniFlash .55s ease-out both}
+.marvel--ben10.is-activating .ben-omni-flash{animation:benOmniFlash .7s ease-out .15s both}
 @keyframes benOmniFlash{
   0%{opacity:0;transform:scale(.5)}
-  24%{opacity:.9}
-  100%{opacity:0;transform:scale(1.55)}
+  30%{opacity:.88}
+  100%{opacity:0;transform:scale(1.65)}
 }
-.marvel--ben10.is-poked .ben-particle{animation:benParticle .95s cubic-bezier(.16,1,.3,1) both}
+.marvel--ben10.is-activating .ben-particle{animation:benParticle .92s cubic-bezier(.16,1,.3,1) both}
 @keyframes benParticle{
   0%{opacity:0;transform:translate3d(0,0,0) scale(.3)}
   20%{opacity:1;transform:translate3d(calc(var(--px) * .35),calc(var(--py) * .35),0) scale(1.1)}
   100%{opacity:0;transform:translate3d(var(--px),var(--py),0) scale(.2)}
 }
-.marvel--ben10.is-poked .marvel__art{
-  filter:drop-shadow(0 18px 26px rgba(0,0,0,.58)) drop-shadow(0 0 18px rgba(92,255,112,.45));
+.marvel--ben10.is-activating .ben-morph-aura{
+  animation:benMorphAura .72s ease-out .34s both;
+}
+@keyframes benMorphAura{
+  0%{opacity:0;transform:scale(.62)}
+  48%{opacity:.85;transform:scale(1.06)}
+  100%{opacity:0;transform:scale(1.24)}
+}
+
+/* Shared controlled green morph light veil */
+.ben-morph-veil{
+  position:absolute;inset:-18%;border-radius:50%;z-index:6;pointer-events:none;
+  opacity:0;transform:scale(.55);will-change:transform,opacity;
+  background:radial-gradient(circle,rgba(232,255,228,.86) 0%,rgba(86,255,112,.5) 42%,rgba(28,210,60,0) 72%);
+}
+.marvel--ben10.is-activating .ben-morph-veil{
+  animation:benMorphBurst .62s cubic-bezier(.22,1,.36,1) .52s both;
+}
+.marvel--ben10.is-reverting .ben-morph-veil{
+  animation:benMorphBurst .56s cubic-bezier(.22,1,.36,1) .04s both;
+}
+@keyframes benMorphBurst{
+  0%{opacity:0;transform:scale(.52)}
+  45%{opacity:.82;transform:scale(1.1)}
+  100%{opacity:0;transform:scale(1.36)}
+}
+
+/* Phase 3: Alien X — Taller cosmic silhouette, controlled growth, nebula, stars & soft aura */
+.alienx-wrap{
+  position:absolute;left:50%;bottom:-2%;width:142%;z-index:4;
+  transform-origin:64% 68%;
+  opacity:0;pointer-events:none;will-change:transform,opacity;
+  transform:translate3d(-50%,8px,0) scale(.86);
+  transition:opacity .44s var(--ease-out),transform .56s cubic-bezier(.16,1,.3,1);
+}
+.alienx__img{
+  position:relative;z-index:2;display:block;width:100%;height:auto;pointer-events:none;
+}
+.alienx__fx{
+  position:absolute;inset:0;width:100%;height:100%;z-index:3;
+  overflow:visible;pointer-events:none;
+}
+.alienx-hit{pointer-events:none;cursor:grab}
+
+.ax-aura{
+  position:absolute;inset:-28%;z-index:1;pointer-events:none;
+  opacity:0;transform:scale(.88);
+  background:
+    radial-gradient(closest-side at 48% 46%,rgba(116,138,255,.32) 0%,rgba(68,255,152,.14) 44%,rgba(18,22,44,0) 100%),
+    radial-gradient(closest-side at 54% 58%,rgba(148,96,255,.24) 0%,rgba(54,200,192,.10) 48%,rgba(12,16,32,0) 100%);
+}
+.ax-nebula{display:none}
+.ax-omni-glow,.ax-cosmic-ring,.ax-star{
+  opacity:0;transform-box:fill-box;transform-origin:center;
+}
+
+.marvel--ben10.is-alienx .ben-human-wrap{
+  opacity:0;pointer-events:none;transform:scale(.88);
+}
+.marvel--ben10.is-alienx .ben-hit,
+.marvel--ben10.is-alienx .ben-omnitrix-hit{pointer-events:none}
+.marvel--ben10.is-alienx .alienx-hit{pointer-events:auto}
+
+.marvel--ben10.is-alienx .alienx-wrap{
+  opacity:1;
+  animation:axEmergeGrow 3.5s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes axEmergeGrow{
+  0%{transform:translate3d(-50%,6px,0) scale(.92)}
+  24%{transform:translate3d(-50%,0,0) scale(1.03)}
+  100%{transform:translate3d(-52%,-4px,0) scale(var(--ax-scale,1.18))}
+}
+
+.marvel--ben10.is-alienx .ben-body{
+  animation:axFloat 4.8s ease-in-out infinite;
+}
+@keyframes axFloat{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-5px,0)}
+}
+
+.marvel--ben10.is-alienx .ax-aura{
+  animation:axAuraPulse 3.6s ease-in-out infinite;
+}
+@keyframes axAuraPulse{
+  0%,100%{opacity:.58;transform:scale(.96)}
+  50%{opacity:.92;transform:scale(1.08)}
+}
+
+.marvel--ben10.is-alienx .ax-nebula--a{animation:axNebulaA 6.4s ease-in-out infinite}
+.marvel--ben10.is-alienx .ax-nebula--b{animation:axNebulaB 5.6s ease-in-out infinite}
+@keyframes axNebulaA{
+  0%,100%{opacity:.5;transform:scale(.95) rotate(0deg)}
+  50%{opacity:.85;transform:scale(1.08) rotate(8deg)}
+}
+@keyframes axNebulaB{
+  0%,100%{opacity:.42;transform:scale(1.02) rotate(0deg)}
+  50%{opacity:.78;transform:scale(.94) rotate(-10deg)}
+}
+
+.marvel--ben10.is-alienx .ax-cosmic-ring{
+  animation:axCosmicRing 2.6s cubic-bezier(.16,1,.3,1) infinite;
+}
+@keyframes axCosmicRing{
+  0%{opacity:.82;transform:scale(.45)}
+  100%{opacity:0;transform:scale(2.85)}
+}
+
+.marvel--ben10.is-alienx .ax-omni-glow{
+  animation:axChestPulse 2.1s ease-in-out infinite;
+}
+@keyframes axChestPulse{
+  0%,100%{opacity:.72;transform:scale(.96)}
+  50%{opacity:1;transform:scale(1.18)}
+}
+
+.marvel--ben10.is-alienx .ax-star{
+  animation:axStarTwinkle 2.2s ease-in-out var(--sd,0s) infinite;
+}
+@keyframes axStarTwinkle{
+  0%,100%{opacity:.18;transform:scale(.62) rotate(0deg)}
+  50%{opacity:.98;transform:scale(1.18) rotate(22deg)}
+}
+
+/* Phase 4: Smooth shrink & morph reversion back to Alien Force Ben 10 */
+.marvel--ben10.is-reverting .alienx-wrap{
+  opacity:0;
+  transform:translate3d(-50%,6px,0) scale(.76);
+  transition:opacity .52s cubic-bezier(.4,0,.2,1),transform .58s cubic-bezier(.4,0,.2,1);
+}
+.marvel--ben10.is-reverting .ben-human-wrap{
+  opacity:1;
+  transform:scale(1);
+  transition:opacity .48s ease-out .16s,transform .56s var(--ease-out) .14s;
+}
+.marvel--ben10.is-reverting .ben-body{
+  animation:benRevertSettle .62s var(--ease-out) both;
+}
+@keyframes benRevertSettle{
+  0%{transform:translate3d(0,-3px,0) scale(1.04)}
+  60%{transform:translate3d(0,1px,0) scale(.985)}
+  100%{transform:translate3d(0,0,0) scale(1)}
+}
+
+.marvel--ben10.is-activating .marvel__art,
+.marvel--ben10.is-anticipating .marvel__art{
+  filter:drop-shadow(0 18px 26px rgba(0,0,0,.58)) drop-shadow(0 0 18px rgba(92,255,112,.48));
+}
+.marvel--ben10.is-alienx .marvel__art{
+  filter:drop-shadow(0 20px 30px rgba(0,0,0,.64)) drop-shadow(0 0 22px rgba(102,158,255,.36)) drop-shadow(0 0 12px rgba(92,255,112,.34));
 }
 
 /* Cursor-following Omnitrix reticle */
@@ -2115,24 +2297,24 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
 @media (max-width:1100px){
   .marvel--spidey{left:4px;top:74px;width:54px}
   .marvel--thor{left:4px;bottom:8px;width:52px}
-  .marvel--ben10{right:6px;top:49%;width:48px}
+  .marvel--ben10{right:8px;top:49%;width:34px;--ax-scale:1.16}
   .marvel--iron{right:6px;bottom:10px;width:58px}
   .marvel-dock{right:76px;bottom:10px}
 }
 @media (max-width:600px){
-  .marvel--spidey{left:4px;top:68px;width:40px}
-  .marvel--thor{left:4px;bottom:8px;width:44px}
-  .marvel--ben10{right:4px;top:60%;width:38px}
-  .marvel--iron{right:4px;bottom:8px;width:46px}
+  .marvel--spidey{left:2px;top:66px;width:36px}
+  .marvel--thor{left:2px;bottom:8px;width:38px}
+  .marvel--ben10{right:6px;top:29%;width:25px;--ax-scale:1.12}
+  .marvel--iron{right:2px;bottom:8px;width:40px}
   .marvel__art{opacity:.94}
-  .marvel-dock{right:60px;bottom:10px;gap:6px}
-  .marvel-pill{padding:7px 10px;gap:5px}
+  .marvel-dock{right:48px;bottom:8px;gap:6px}
+  .marvel-pill{padding:6px 9px;gap:5px}
   .marvel-reset__full,.marvel-audio__full{display:none}
   .marvel-reset__short{display:inline}
 }
 @media (max-height:540px){
   .marvel--spidey{top:64px;width:44px}
-  .marvel--ben10{top:40%;width:38px}
+  .marvel--ben10{top:40%;width:28px;--ax-scale:1.10}
   .marvel--iron{bottom:8px;width:48px}
   .marvel--thor{bottom:8px;width:46px}
 }
@@ -2141,15 +2323,39 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .sp-body,.sp-eye-sheen,.im-body,.im-thrust,.im-reactor,.im-eye-glow,.th-figure,.th-cape-veil,.th-hammer-glow,.ben-body,.ben-cursor__ring{animation:none!important}
-  .marvel__art,.ben-cursor{transition:none!important}
+  .sp-body,.sp-eye-sheen,.im-body,.im-thrust,.im-reactor,.im-eye-glow,.th-figure,.th-cape-veil,.th-hammer-glow,.ben-body,.ben-cursor__ring,.ax-aura,.ax-nebula,.ax-cosmic-ring,.ax-omni-glow,.ax-star,.alienx-wrap{animation:none!important}
+  .marvel__art,.ben-cursor,.ben-human-wrap,.ben-eyes-glance{transition:opacity .25s ease!important}
   .ben-cursor{display:none!important}
   .marvel--spidey.is-poked .sp-body,
   .marvel--iron.is-poked .im-body,
   .marvel--thor.is-poked .th-figure,
   .marvel--thor.is-poked .th-cape-veil,
-  .marvel--ben10.is-poked .ben-body,
-  .marvel--ben10.is-poked .ben-omni-dial{animation:none!important;transform:none!important}
+  .marvel--ben10.is-anticipating .ben-body,
+  .marvel--ben10.is-activating .ben-body,
+  .marvel--ben10.is-activating .ben-human-wrap,
+  .marvel--ben10.is-activating .ben-omni-dial,
+  .marvel--ben10.is-alienx .ben-body,
+  .marvel--ben10.is-reverting .ben-body{animation:none!important;transform:none!important}
+  .marvel--ben10.is-alienx .alienx-wrap{
+    opacity:1!important;
+    transform:translate3d(-50%,0,0) scale(1.04)!important;
+    transition:opacity .25s ease!important;
+  }
+  .marvel--ben10.is-reverting .alienx-wrap{
+    opacity:0!important;
+    transform:translate3d(-50%,0,0) scale(1)!important;
+    transition:opacity .25s ease!important;
+  }
+  .marvel--ben10.is-alienx .ax-omni-glow{opacity:.85!important;transform:none!important}
+  .marvel--ben10.is-alienx .ax-star{opacity:.72!important;transform:none!important}
+  .marvel--ben10.is-alienx .ax-aura{opacity:.52!important;transform:none!important}
+  .marvel--ben10.is-activating .ben-morph-veil,
+  .marvel--ben10.is-reverting .ben-morph-veil,
+  .marvel--ben10.is-activating .ben-morph-aura,
+  .marvel--ben10.is-activating .ben-omni-flash,
+  .marvel--ben10.is-activating .ben-omni-ring,
+  .marvel--ben10.is-activating .ben-particle,
+  .marvel--ben10.is-hovered .ben-omni-hover-ring{animation:mvFlash .45s ease-out both!important}
   .marvel--iron.is-poked .im-beam,
   .marvel--iron.is-poked .im-spark,
   .marvel--iron.is-poked .im-streak,
@@ -2162,8 +2368,7 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
   .marvel--ben10.is-poked .ben-omni-core,
   .marvel--ben10.is-poked .ben-omni-ring,
   .marvel--ben10.is-poked .ben-omni-flash,
-  .marvel--ben10.is-poked .ben-particle,
-  .marvel--ben10.is-hovered .ben-omni-hover-ring{animation:mvFlash .6s ease-out both!important}
+  .marvel--ben10.is-poked .ben-particle{animation:mvFlash .6s ease-out both!important}
   .spidey-web.is-taut .spidey-web__line{animation:none!important}
 }
 @keyframes mvFlash{0%,100%{opacity:0}35%{opacity:.78}}
@@ -3023,7 +3228,7 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
 <button class="marvel marvel--spidey" type="button" data-marvel="spidey" data-duration="1850" aria-label="Swing Spider-Man. Drag him or his web to move.">
   <span class="marvel__art">
     <span class="marvel__body sp-body">
-      <img class="marvel__img" src="spidey.png" width="491" height="840" alt="" draggable="false" decoding="async">
+      <img class="marvel__img" src="assets/characters/spidey.png" width="491" height="840" alt="" draggable="false" decoding="sync">
       <svg class="marvel__fx" viewBox="0 0 491 840" role="presentation" focusable="false">
         <defs>
           <radialGradient id="mvSpGlow">
@@ -3039,65 +3244,114 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
   </span>
 </button>
 
-<button class="marvel marvel--ben10" type="button" data-marvel="ben10" data-duration="1600" aria-label="Activate Ben 10's Omnitrix. Drag to move him.">
+<button class="marvel marvel--ben10" type="button" data-marvel="ben10" data-ben-state="idle" data-duration="1500" aria-label="Activate Ben 10's Omnitrix to transform into Alien X. Drag to move.">
   <span class="marvel__art">
     <span class="marvel__body ben-body">
-      <img class="marvel__img" src="ben10.png" width="393" height="840" alt="" draggable="false" decoding="async">
-      <svg class="marvel__fx" viewBox="0 0 393 840" role="presentation" focusable="false">
-        <defs>
-          <radialGradient id="mvBenCore">
-            <stop offset="0" stop-color="#FFFFFF"/>
-            <stop offset=".35" stop-color="#A8FF9E"/>
-            <stop offset=".75" stop-color="#34FF4E" stop-opacity=".75"/>
-            <stop offset="1" stop-color="#19D93B" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="mvBenFlash">
-            <stop offset="0" stop-color="#D2FFCB" stop-opacity=".92"/>
-            <stop offset=".45" stop-color="#4BFF62" stop-opacity=".38"/>
-            <stop offset="1" stop-color="#2BFF47" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <!-- Localized flash behind/around Omnitrix -->
-        <circle class="ben-omni-flash" cx="327" cy="255" r="142" fill="url(#mvBenFlash)"/>
-        <!-- Hover standby pulse -->
-        <circle class="ben-omni-hover-ring" cx="327" cy="255" r="34" fill="none" stroke="#6DFF7C" stroke-width="2.6"/>
-        <!-- Expanding activation energy rings -->
-        <circle class="ben-omni-ring" cx="327" cy="255" r="46" fill="none" stroke="#8BFF99" stroke-width="4"/>
-        <circle class="ben-omni-ring ben-omni-ring--b" cx="327" cy="255" r="46" fill="none" stroke="#D8FFD9" stroke-width="2.2"/>
-        <!-- Bright Omnitrix face glow + hourglass -->
-        <g class="ben-omni-core">
-          <circle cx="327" cy="255" r="36" fill="url(#mvBenCore)"/>
-          <polygon points="315,244 339,244 327,255" fill="#B8FFB3" opacity=".88"/>
-          <polygon points="315,266 339,266 327,255" fill="#B8FFB3" opacity=".88"/>
-        </g>
-        <!-- Rotating segmented Omnitrix selection dial -->
-        <g class="ben-omni-dial">
-          <circle cx="327" cy="255" r="30" fill="none" stroke="#9EFF9B" stroke-width="3.2" stroke-dasharray="14 8" stroke-linecap="round"/>
-          <circle cx="327" cy="255" r="22" fill="rgba(22,68,26,.45)" stroke="#E0FFDE" stroke-width="1.6"/>
-          <circle cx="327" cy="225" r="3" fill="#FFFFFF"/>
-          <circle cx="327" cy="285" r="3" fill="#FFFFFF"/>
-          <circle cx="297" cy="255" r="3" fill="#9EFF9B"/>
-          <circle cx="357" cy="255" r="3" fill="#9EFF9B"/>
-        </g>
-        <!-- Subtle holographic alien selection crest inside dial -->
-        <g class="ben-omni-alien" fill="none" stroke="#E8FFE6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M327,242 L335,250 L332,265 L322,265 L319,250 Z"/>
-          <path d="M323,253 L327,248 L331,253"/>
-        </g>
-        <!-- Energy particles bursting around Omnitrix -->
-        <g class="ben-particles">
-          <circle class="ben-particle" cx="327" cy="255" r="3.4" fill="#D5FFD2" style="--px:-62px;--py:-44px"/>
-          <circle class="ben-particle" cx="327" cy="255" r="2.8" fill="#68FF7A" style="--px:48px;--py:-64px"/>
-          <circle class="ben-particle" cx="327" cy="255" r="3.2" fill="#B2FFAE" style="--px:-72px;--py:18px"/>
-          <circle class="ben-particle" cx="327" cy="255" r="2.6" fill="#FFFFFF" style="--px:58px;--py:24px"/>
-          <circle class="ben-particle" cx="327" cy="255" r="3.0" fill="#68FF7A" style="--px:-32px;--py:66px"/>
-          <circle class="ben-particle" cx="327" cy="255" r="2.5" fill="#B2FFAE" style="--px:26px;--py:62px"/>
-          <circle class="ben-particle" cx="327" cy="255" r="2.7" fill="#D5FFD2" style="--px:0px;--py:-78px"/>
-          <circle class="ben-particle" cx="327" cy="255" r="2.4" fill="#68FF7A" style="--px:-54px;--py:-14px"/>
-        </g>
-        <polygon class="marvel__hit" points="142,14 108,61 98,109 102,157 116,205 110,252 92,300 79,348 54,396 28,443 11,491 11,539 55,587 55,634 53,682 20,730 3,778 26,826 388,826 387,778 371,730 367,682 350,634 332,587 320,539 294,491 275,443 268,396 354,348 362,300 365,252 359,205 344,157 284,109 276,61 249,14" fill="rgba(0,0,0,0)"/>
-        <circle class="ben-omnitrix-hit" cx="327" cy="255" r="36" fill="rgba(0,0,0,0)"/>
-      </svg>
+      <span class="ben-human-wrap">
+        <img class="marvel__img" src="assets/characters/ben10.png" width="257" height="840" alt="" draggable="false" decoding="sync">
+        <svg class="marvel__fx ben-human-fx" viewBox="0 0 257 840" role="presentation" focusable="false">
+          <defs>
+            <radialGradient id="mvBenCore">
+              <stop offset="0" stop-color="#FFFFFF"/>
+              <stop offset=".35" stop-color="#A8FF9E"/>
+              <stop offset=".75" stop-color="#34FF4E" stop-opacity=".75"/>
+              <stop offset="1" stop-color="#19D93B" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="mvBenFlash">
+              <stop offset="0" stop-color="#DCFFD6" stop-opacity=".92"/>
+              <stop offset=".42" stop-color="#4BFF62" stop-opacity=".42"/>
+              <stop offset="1" stop-color="#2BFF47" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="mvBenMorphAura">
+              <stop offset="0" stop-color="#EEFFEC" stop-opacity=".92"/>
+              <stop offset=".48" stop-color="#4DFF64" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#1FD93E" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- Subtle iris highlight glance toward Omnitrix wrist (160, 371) -->
+          <g class="ben-eyes-glance">
+            <circle cx="81" cy="91.5" r="2.6" fill="#52FF6A" opacity=".88"/>
+            <circle cx="81.6" cy="92.2" r="1.1" fill="#E8FFE8"/>
+            <circle cx="111.5" cy="89.5" r="2.5" fill="#52FF6A" opacity=".88"/>
+            <circle cx="112.1" cy="90.2" r="1.0" fill="#E8FFE8"/>
+          </g>
+          <!-- Localized green transformation light behind/around body -->
+          <ellipse class="ben-morph-aura" cx="132" cy="410" rx="135" ry="340" fill="url(#mvBenMorphAura)"/>
+          <!-- Localized flash around Alien Force Omnitrix at wrist (160, 371) -->
+          <circle class="ben-omni-flash" cx="160" cy="371" r="105" fill="url(#mvBenFlash)"/>
+          <!-- Hover standby pulse -->
+          <circle class="ben-omni-hover-ring" cx="160" cy="371" r="24" fill="none" stroke="#6DFF7C" stroke-width="2.2"/>
+          <!-- Expanding activation energy rings -->
+          <circle class="ben-omni-ring" cx="160" cy="371" r="34" fill="none" stroke="#8BFF99" stroke-width="3.2"/>
+          <circle class="ben-omni-ring ben-omni-ring--b" cx="160" cy="371" r="34" fill="none" stroke="#D8FFD9" stroke-width="1.8"/>
+          <!-- Bright Omnitrix face glow + hourglass -->
+          <g class="ben-omni-core">
+            <circle cx="160" cy="371" r="26" fill="url(#mvBenCore)"/>
+            <polygon points="151,363 169,363 160,371" fill="#B8FFB3" opacity=".88"/>
+            <polygon points="151,379 169,379 160,371" fill="#B8FFB3" opacity=".88"/>
+          </g>
+          <!-- Rotating segmented Omnitrix selection dial -->
+          <g class="ben-omni-dial">
+            <circle cx="160" cy="371" r="22" fill="none" stroke="#9EFF9B" stroke-width="2.5" stroke-dasharray="10 6" stroke-linecap="round"/>
+            <circle cx="160" cy="371" r="16" fill="rgba(22,68,26,.45)" stroke="#E0FFDE" stroke-width="1.3"/>
+            <circle cx="160" cy="349" r="2.2" fill="#FFFFFF"/>
+            <circle cx="160" cy="393" r="2.2" fill="#FFFFFF"/>
+            <circle cx="138" cy="371" r="2.2" fill="#9EFF9B"/>
+            <circle cx="182" cy="371" r="2.2" fill="#9EFF9B"/>
+          </g>
+          <!-- Alien X silhouette selection hologram inside dial -->
+          <g class="ben-omni-alien" fill="none" stroke="#E8FFE6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M160,359 L162,366 L166,360 L165,371 L162.5,381 L157.5,381 L155,371 L154,360 L158,366 Z"/>
+          </g>
+          <!-- Energy particles bursting around Omnitrix -->
+          <g class="ben-particles">
+            <circle class="ben-particle" cx="160" cy="371" r="2.8" fill="#D5FFD2" style="--px:-46px;--py:-34px"/>
+            <circle class="ben-particle" cx="160" cy="371" r="2.4" fill="#68FF7A" style="--px:36px;--py:-46px"/>
+            <circle class="ben-particle" cx="160" cy="371" r="2.6" fill="#B2FFAE" style="--px:-54px;--py:14px"/>
+            <circle class="ben-particle" cx="160" cy="371" r="2.2" fill="#FFFFFF" style="--px:42px;--py:18px"/>
+            <circle class="ben-particle" cx="160" cy="371" r="2.5" fill="#68FF7A" style="--px:-24px;--py:48px"/>
+            <circle class="ben-particle" cx="160" cy="371" r="2.1" fill="#B2FFAE" style="--px:20px;--py:46px"/>
+            <circle class="ben-particle" cx="160" cy="371" r="2.3" fill="#D5FFD2" style="--px:0px;--py:-58px"/>
+            <circle class="ben-particle" cx="160" cy="371" r="2.0" fill="#68FF7A" style="--px:-40px;--py:-10px"/>
+          </g>
+          <polygon class="marvel__hit ben-hit" points="41,14 29,61 36,109 65,157 39,205 37,252 39,300 36,348 39,396 41,443 46,491 54,539 65,587 78,634 68,682 8,730 3,778 120,826 214,826 234,778 228,730 216,682 214,634 208,587 181,539 175,491 185,443 206,396 237,348 253,300 248,252 223,205 206,157 181,109 169,61 168,14" fill="rgba(0,0,0,0)"/>
+          <circle class="ben-omnitrix-hit" cx="160" cy="371" r="28" fill="rgba(0,0,0,0)"/>
+        </svg>
+      </span>
+      <!-- Alien X transformed layer (taller cosmic build, star markings, nebula & aura) -->
+      <span class="alienx-wrap">
+        <span class="ax-aura" aria-hidden="true"></span>
+        <img class="alienx__img" src="assets/characters/alienx.png" width="329" height="920" alt="" draggable="false" decoding="sync">
+        <svg class="alienx__fx" viewBox="0 0 329 920" role="presentation" focusable="false">
+          <defs>
+            <radialGradient id="axChestOmni">
+              <stop offset="0" stop-color="#EEFFEC" stop-opacity=".95"/>
+              <stop offset=".45" stop-color="#52FF70" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#1ED945" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- Subtle expanding cosmic resonance ring from Alien X chest Omnitrix (207, 242) -->
+          <circle class="ax-cosmic-ring" cx="207" cy="242" r="28" fill="none" stroke="#8CFFE0" stroke-width="1.8" stroke-opacity=".55"/>
+          <!-- Glowing green chest Omnitrix energy -->
+          <circle class="ax-omni-glow" cx="207" cy="242" r="34" fill="url(#axChestOmni)"/>
+          <!-- Twinkling cosmic stars & nebula sparkles around Alien X -->
+          <g class="ax-stars">
+            <path class="ax-star" style="--sd:.05s" d="M36,162 L39,150 L42,162 L54,165 L42,168 L39,180 L36,168 L24,165 Z" fill="#EBF6FF"/>
+            <path class="ax-star" style="--sd:.45s" d="M294,186 L297,175 L300,186 L311,189 L300,192 L297,203 L294,192 L283,189 Z" fill="#B8FFF0"/>
+            <path class="ax-star" style="--sd:.9s" d="M24,415 L27,405 L30,415 L40,418 L30,421 L27,431 L24,421 L14,418 Z" fill="#D5D2FF"/>
+            <path class="ax-star" style="--sd:1.3s" d="M300,478 L303,467 L306,478 L317,481 L306,484 L303,495 L300,484 L289,481 Z" fill="#F2FAFF"/>
+            <path class="ax-star" style="--sd:.7s" d="M68,728 L71,719 L74,728 L83,731 L74,734 L71,743 L68,734 L59,731 Z" fill="#A6FFBE"/>
+            <circle class="ax-star" style="--sd:.25s" cx="92" cy="84" r="3" fill="#FFFFFF"/>
+            <circle class="ax-star" style="--sd:1.1s" cx="256" cy="96" r="2.8" fill="#B9D8FF"/>
+            <circle class="ax-star" style="--sd:.6s" cx="16" cy="306" r="3" fill="#A8FFE8"/>
+            <circle class="ax-star" style="--sd:1.5s" cx="316" cy="336" r="2.8" fill="#FFFFFF"/>
+            <circle class="ax-star" style="--sd:.85s" cx="250" cy="706" r="3" fill="#D5CCFF"/>
+          </g>
+          <polygon class="marvel__hit alienx-hit" points="108,14 114,66 113,118 10,171 0,223 0,276 0,328 0,381 0,433 22,486 52,538 72,591 72,643 70,696 76,748 87,801 77,853 76,906 252,906 243,853 192,801 207,748 218,696 223,643 284,591 309,538 318,486 328,433 328,381 328,328 328,276 328,223 303,171 231,118 236,66 227,14" fill="rgba(0,0,0,0)"/>
+        </svg>
+      </span>
+      <!-- Shared morph flash veil centered over character -->
+      <span class="ben-morph-veil" aria-hidden="true"></span>
     </span>
   </span>
 </button>
@@ -3133,7 +3387,7 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
           <path d="M403,798 L423,798 L416,858 L410,858 Z" fill="#FFFFFF" opacity=".95"/>
         </g>
       </svg>
-      <img class="marvel__img" src="ironman.png" width="541" height="840" alt="" draggable="false" decoding="async">
+      <img class="marvel__img" src="assets/characters/ironman.png" width="541" height="840" alt="" draggable="false" decoding="sync">
       <svg class="marvel__fx" viewBox="0 0 541 840" role="presentation" focusable="false">
         <defs>
           <radialGradient id="mvImCore">
@@ -3207,7 +3461,7 @@ html.road-mode .ben-cursor,body.menu-open .ben-cursor{opacity:0!important}
         <!-- Secondary animated cape extension behind Thor's shoulders -->
         <path class="th-cape-veil" d="M214,205 C146,272 86,408 32,626 C72,642 114,616 154,638 C184,654 220,624 252,630 L270,300 Z" fill="url(#mvThCape)"/>
       </svg>
-      <img class="marvel__img" src="thor.png" width="534" height="840" alt="" draggable="false" decoding="async">
+      <img class="marvel__img" src="assets/characters/thor.png" width="534" height="840" alt="" draggable="false" decoding="sync">
       <svg class="marvel__fx" viewBox="0 0 534 840" role="presentation" focusable="false">
         <defs>
           <radialGradient id="mvThGlow">
@@ -6738,6 +6992,77 @@ void main(){
     } catch (err) {}
   }
 
+  function playAlienXSfx(){
+    if (!audioEnabled) return;
+    var ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+      var now = ctx.currentTime;
+      var master = ctx.createGain();
+      master.gain.setValueAtTime(0.0001, now);
+      master.gain.exponentialRampToValueAtTime(0.055, now + 0.08);
+      master.gain.exponentialRampToValueAtTime(0.0001, now + 0.95);
+      master.connect(ctx.destination);
+
+      var filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1400, now);
+      filter.frequency.exponentialRampToValueAtTime(420, now + 0.9);
+      filter.connect(master);
+
+      [
+        { f0: 146.83, f1: 110.0, t: 0.0, d: 0.85, type: "sine", g: 0.55 },
+        { f0: 220.0, f1: 220.0, t: 0.02, d: 0.82, type: "triangle", g: 0.30 },
+        { f0: 440.0, f1: 659.25, t: 0.04, d: 0.52, type: "sine", g: 0.25 }
+      ].forEach(function(n){
+        var osc = ctx.createOscillator();
+        var g = ctx.createGain();
+        osc.type = n.type;
+        osc.frequency.setValueAtTime(n.f0, now + n.t);
+        osc.frequency.exponentialRampToValueAtTime(n.f1, now + n.t + n.d);
+        g.gain.setValueAtTime(0.0001, now + n.t);
+        g.gain.exponentialRampToValueAtTime(n.g, now + n.t + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+        osc.connect(g);
+        g.connect(filter);
+        osc.start(now + n.t);
+        osc.stop(now + n.t + n.d + 0.03);
+      });
+    } catch (err) {}
+  }
+
+  function playRevertSfx(){
+    if (!audioEnabled) return;
+    var ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+      var now = ctx.currentTime;
+      var master = ctx.createGain();
+      master.gain.setValueAtTime(0.0001, now);
+      master.gain.exponentialRampToValueAtTime(0.05, now + 0.03);
+      master.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+      master.connect(ctx.destination);
+
+      [
+        { f0: 783.99, f1: 392.0, t: 0.0, d: 0.35, type: "sine", g: 0.42 },
+        { f0: 523.25, f1: 261.63, t: 0.05, d: 0.35, type: "triangle", g: 0.28 }
+      ].forEach(function(n){
+        var osc = ctx.createOscillator();
+        var g = ctx.createGain();
+        osc.type = n.type;
+        osc.frequency.setValueAtTime(n.f0, now + n.t);
+        osc.frequency.exponentialRampToValueAtTime(n.f1, now + n.t + n.d);
+        g.gain.setValueAtTime(0.0001, now + n.t);
+        g.gain.exponentialRampToValueAtTime(n.g, now + n.t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+        osc.connect(g);
+        g.connect(master);
+        osc.start(now + n.t);
+        osc.stop(now + n.t + n.d + 0.02);
+      });
+    } catch (err) {}
+  }
+
   if (audioBtn){
     audioBtn.addEventListener("click", function(){
       audioEnabled = !audioEnabled;
@@ -6747,13 +7072,93 @@ void main(){
     });
   }
 
-  /* Ben 10 subtle alien crest glyphs cycled on click */
-  var ALIEN_PATHS = [
-    "M327,242 L335,250 L332,265 L322,265 L319,250 Z",
-    "M327,241 L336,248 L330,255 L337,265 L317,265 L324,255 L318,248 Z",
-    "M321,244 L333,244 L336,253 L327,266 L318,253 Z"
-  ];
-  var alienIdx = 0;
+  /* Alien Force Ben 10 -> Alien X transformation state machine */
+  var benPhase = "idle"; /* "idle" | "anticipating" | "activating" | "alienx" | "reverting" */
+  var benPhaseTimer = 0;
+  var benRevertTimer = 0;
+
+  function clearBenTimers(){
+    clearTimeout(benPhaseTimer);
+    clearTimeout(benRevertTimer);
+    benPhaseTimer = 0;
+    benRevertTimer = 0;
+  }
+
+  function setBenPhase(phase){
+    benPhase = phase;
+    var ben = byName.ben10;
+    if (!ben) return;
+    var el = ben.el;
+    el.classList.remove("is-anticipating", "is-activating", "is-alienx", "is-reverting");
+    if (phase !== "idle") el.classList.add("is-" + phase);
+    el.setAttribute("data-ben-state", phase);
+    el.setAttribute(
+      "aria-label",
+      phase === "alienx"
+        ? "Alien X transformed. Click to return to Ben 10, or drag to move."
+        : "Activate Ben 10's Omnitrix to transform into Alien X. Drag to move."
+    );
+  }
+
+  function scheduleBenRevert(delayMs){
+    clearTimeout(benRevertTimer);
+    benRevertTimer = window.setTimeout(function(){
+      if (benPhase === "alienx" && (!drag || !drag.item || drag.item.name !== "ben10")){
+        revertBenToHuman();
+      }
+    }, delayMs);
+  }
+
+  function revertBenToHuman(){
+    var ben = byName.ben10;
+    if (!ben || benPhase !== "alienx") return;
+    clearBenTimers();
+    ben.busy = true;
+    setBenPhase("reverting");
+    playRevertSfx();
+    var isReduce = !!(reduce && reduce.matches);
+    benPhaseTimer = window.setTimeout(function(){
+      setBenPhase("idle");
+      ben.busy = false;
+      if (benCursor) benCursor.classList.remove("is-bursting");
+    }, isReduce ? 300 : 620);
+  }
+
+  function startBenTransformation(ben){
+    if (!ben || benPhase !== "idle") return;
+    clearBenTimers();
+    ben.busy = true;
+    var isReduce = !!(reduce && reduce.matches);
+
+    /* 1. Pause & look toward Omnitrix */
+    setBenPhase("anticipating");
+    benPhaseTimer = window.setTimeout(function(){
+      if (drag && drag.item === ben && drag.moved){
+        setBenPhase("idle");
+        ben.busy = false;
+        return;
+      }
+      /* 2. Omnitrix glow, dial spin, rings, particles & green flash */
+      setBenPhase("activating");
+      if (benCursor) benCursor.classList.add("is-bursting");
+      playOmnitrixSfx();
+
+      benPhaseTimer = window.setTimeout(function(){
+        if (drag && drag.item === ben && drag.moved){
+          setBenPhase("idle");
+          ben.busy = false;
+          if (benCursor) benCursor.classList.remove("is-bursting");
+          return;
+        }
+        /* 3. Seamless morph into Alien X with controlled cosmic growth */
+        setBenPhase("alienx");
+        ben.busy = false;
+        hideBenCursor();
+        playAlienXSfx();
+        scheduleBenRevert(isReduce ? 3600 : 4800);
+      }, isReduce ? 420 : 1060);
+    }, isReduce ? 140 : 380);
+  }
 
   /* Cursor-following Omnitrix reticle state */
   var cursorState = {
@@ -6834,7 +7239,7 @@ void main(){
       if (item.name === "ben10"){
         if (!drag){
           el.classList.add("is-hovered");
-          showBenCursor(e.clientX, e.clientY, true);
+          if (benPhase === "idle") showBenCursor(e.clientX, e.clientY, true);
         }
         return;
       }
@@ -6844,7 +7249,8 @@ void main(){
     el.addEventListener("pointermove", function(e){
       if (item.name === "ben10" && e.pointerType !== "touch" && !drag){
         if (!el.classList.contains("is-hovered")) el.classList.add("is-hovered");
-        showBenCursor(e.clientX, e.clientY, false);
+        if (benPhase === "idle") showBenCursor(e.clientX, e.clientY, false);
+        else hideBenCursor();
       }
     });
 
@@ -6873,22 +7279,23 @@ void main(){
 
   function play(item, fromClick){
     if (!item || drag) return;
+    if (item.name === "ben10"){
+      if (!fromClick) return;
+      if (benPhase === "anticipating" || benPhase === "activating" || benPhase === "reverting") return;
+      if (benPhase === "alienx"){
+        revertBenToHuman();
+        return;
+      }
+      startBenTransformation(item);
+      return;
+    }
+
     var now = performance.now();
     if (item.busy) return;
     if (!fromClick && now < item.cooldownUntil) return;
 
     item.busy = true;
     item.cooldownUntil = now + item.duration + 380;
-
-    if (item.name === "ben10"){
-      var alienPath = item.el.querySelector(".ben-omni-alien path");
-      if (alienPath){
-        alienIdx = (alienIdx + 1) % ALIEN_PATHS.length;
-        alienPath.setAttribute("d", ALIEN_PATHS[alienIdx]);
-      }
-      if (benCursor) benCursor.classList.add("is-bursting");
-      playOmnitrixSfx();
-    }
 
     item.el.classList.add("is-poked");
     if (item.name === "spidey" && web){
@@ -6899,7 +7306,6 @@ void main(){
     item.timer = window.setTimeout(function(){
       item.el.classList.remove("is-poked");
       item.busy = false;
-      if (item.name === "ben10" && benCursor) benCursor.classList.remove("is-bursting");
       if (item.name === "spidey" && web){
         web.classList.remove("is-taut");
         updateWeb();
@@ -6986,10 +7392,36 @@ void main(){
     window.addEventListener("pointercancel", onCancel);
   }
 
+  function dragBoundsFor(item, w, h){
+    var minL = PAD, minT = PAD;
+    var maxL = Math.max(PAD, vw - w - PAD);
+    var maxT = Math.max(PAD, vh - h - PAD);
+    if (item && item.name === "ben10" && benPhase === "alienx"){
+      var extraX = Math.round(w * 0.34);
+      var extraTop = Math.round(h * 0.28);
+      var extraBot = Math.round(h * 0.08);
+      minL = Math.min(maxL, PAD + extraX);
+      maxL = Math.max(minL, vw - w - PAD - Math.round(w * 0.20));
+      minT = Math.min(maxT, PAD + extraTop);
+      maxT = Math.max(minT, vh - h - PAD - extraBot);
+    }
+    return { minL: minL, maxL: maxL, minT: minT, maxT: maxT };
+  }
+
   function beginDrag(d){
     d.moved = true;
     var item = d.item, el = item.el;
-    if (item.busy){
+    if (item.name === "ben10"){
+      if (benPhase === "alienx"){
+        /* Keep Alien X active while dragging; pause auto-revert until settled */
+        clearTimeout(benRevertTimer);
+      } else if (benPhase === "anticipating" || benPhase === "activating" || benPhase === "reverting"){
+        clearBenTimers();
+        setBenPhase("idle");
+        item.busy = false;
+        if (benCursor) benCursor.classList.remove("is-bursting");
+      }
+    } else if (item.busy){
       el.classList.remove("is-poked");
       item.busy = false;
       clearTimeout(item.timer);
@@ -7033,8 +7465,9 @@ void main(){
     }
     if (e.cancelable) e.preventDefault();
 
-    var nl = clamp(d.startL + dx, PAD, Math.max(PAD, vw - d.w - PAD));
-    var nt = clamp(d.startT + dy, PAD, Math.max(PAD, vh - d.h - PAD));
+    var lim = dragBoundsFor(d.item, d.w, d.h);
+    var nl = clamp(d.startL + dx, lim.minL, lim.maxL);
+    var nt = clamp(d.startT + dy, lim.minT, lim.maxT);
     d.curL = nl;
     d.curT = nt;
 
@@ -7120,8 +7553,9 @@ void main(){
       last = t;
       posL += vx * dt;
       posT += vy * dt;
-      var nl = clamp(posL, PAD, Math.max(PAD, vw - d.w - PAD));
-      var nt = clamp(posT, PAD, Math.max(PAD, vh - d.h - PAD));
+      var lim = dragBoundsFor(item, d.w, d.h);
+      var nl = clamp(posL, lim.minL, lim.maxL);
+      var nt = clamp(posT, lim.minT, lim.maxT);
       if (nl !== posL) vx *= -0.28;
       if (nt !== posT) vy *= -0.28;
       posL = nl;
@@ -7191,6 +7625,9 @@ void main(){
       }
       renderWeb(d.curL + d.w * SP_HAND_X, d.curT + d.h * SP_HAND_Y, false);
     }
+    if (item.name === "ben10" && benPhase === "alienx"){
+      scheduleBenRevert(3800);
+    }
     savePositions();
     showReset();
   }
@@ -7239,8 +7676,10 @@ void main(){
   if (resetBtn){
     resetBtn.addEventListener("click", function(){
       if (drag) return;
+      clearBenTimers();
+      setBenPhase("idle");
       items.forEach(function(it){
-        it.el.classList.remove("is-poked", "is-dragging", "is-hovered");
+        it.el.classList.remove("is-poked", "is-dragging", "is-hovered", "is-anticipating", "is-activating", "is-alienx", "is-reverting");
         it.el.style.left = "";
         it.el.style.top = "";
         it.el.style.right = "";
