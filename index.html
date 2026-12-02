@@ -1378,25 +1378,11 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
   font-family:var(--mono);font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);
 }
 html.road-mode .skills-stage{
-  --card-w:clamp(310px,34vw,430px);
-  --card-h:clamp(246px,21vw,264px);
+  --card-w:clamp(315px,34vw,430px);
+  --card-h:clamp(376px,31vw,408px);
 }
-html.road-mode .skills-stage__viewport{height:calc(var(--card-h) + 10px)}
-html.road-mode .skill-card__inner{padding:11px 15px}
-html.road-mode .skill-card__top{font-size:.5rem}
-html.road-mode .skill-card__body{margin-top:4px}
-html.road-mode .skill-card__title{font-size:clamp(1.1rem,1.4vw,1.28rem)}
-html.road-mode .skill-card__desc{margin-top:2px;font-size:.67rem;line-height:1.32}
-html.road-mode .skill-card__chips{margin-top:7px;gap:5px}
-html.road-mode .skill-card__chips .skill-chip{padding:4px 7px;gap:6px;border-radius:9px}
-html.road-mode .skill-card__chips .skill-chip__icon{width:22px;height:22px;flex:0 0 22px;border-radius:6px}
-html.road-mode .skill-card__chips .skill-chip__icon svg{width:13px;height:13px}
-html.road-mode .skill-card__chips .skill-chip__name{font-size:.66rem}
-html.road-mode .skill-card__chips .skill-chip__level{font-size:.4rem}
-html.road-mode .skills-stage__bar{padding:6px 14px}
-html.road-mode .skills-nav{width:32px;height:32px}
-html.road-mode .lab__drawer>.skills-reveal{padding-top:10px}
-html.road-mode .lab__drawer{transition:grid-template-rows .5s var(--ease-out),opacity .32s var(--ease-out),visibility .5s}
+html.road-mode .skills-stage__viewport{height:calc(var(--card-h) + 34px)}
+html.road-mode .skill-card__chips{max-height:none;overflow:visible}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -1433,7 +1419,7 @@ html.road-mode .lab__drawer{transition:grid-template-rows .5s var(--ease-out),op
   .tli__when{padding-top:0}
   .skills-stage{--card-w:clamp(300px,64vw,400px);--card-h:clamp(396px,56vw,430px);border-radius:22px}
   .skills-stage__viewport{height:calc(var(--card-h) + 34px)}
-  html.road-mode .skills-stage{--card-w:clamp(284px,64vw,380px);--card-h:clamp(346px,50vw,376px)}
+  html.road-mode .skills-stage{--card-w:clamp(284px,64vw,380px);--card-h:clamp(388px,54vw,420px)}
 }
 @media (max-width:760px){
   .work-grid{grid-template-columns:1fr}
@@ -1452,10 +1438,10 @@ html.road-mode .lab__drawer{transition:grid-template-rows .5s var(--ease-out),op
   .skills-stage.is-grid .skills-ring{grid-template-columns:1fr}
 }
 @media (max-width:620px){
-  .skills-stage{--card-w:min(84vw,340px);--card-h:clamp(392px,104vw,430px);border-radius:20px}
+  .skills-stage{--card-w:min(84vw,340px);--card-h:clamp(420px,112vw,454px);border-radius:20px}
   .skills-stage__viewport{height:calc(var(--card-h) + 28px)}
-  .skill-card__chips{grid-template-columns:1fr;gap:6px}
-  .skill-card__chips .skill-chip{padding:6px 8px}
+  .skill-card__chips{grid-template-columns:1fr;gap:5px;max-height:none;overflow:visible}
+  .skill-card__chips .skill-chip{padding:5px 8px}
   .skill-card__chips .skill-chip:nth-child(n)[data-tip]::after{left:0;right:auto}
   .skills-stage__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
   .skills-dots{order:3;flex-basis:100%;justify-content:center}
@@ -1850,9 +1836,8 @@ html.is-theming *::after{
 }
 
 html.road-restoring{scroll-behavior:auto!important}
-html.road-mode,html.road-mode body{height:100%;overflow:hidden}
-html.road-mode body{position:fixed;inset:0;width:100%;overscroll-behavior:none}
-html.road-mode{scroll-behavior:auto;overscroll-behavior:none}
+html.road-mode{scroll-behavior:auto!important;overscroll-behavior-y:auto}
+html.road-mode body{height:auto;overflow-x:clip;overflow-y:auto}
 html.road-mode .progress{opacity:0}
 html.road-mode .ticker{display:none}
 html.road-mode .nav{
@@ -1861,6 +1846,8 @@ html.road-mode .nav{
   border-bottom-color:var(--line);
 }
 html.road-mode .nav__links a.is-active{color:var(--lime)}
+.road__spacer{display:none;width:100%;pointer-events:none}
+html.road-mode .road__spacer{display:block}
 
 /* road scene & canvas ---------------------------------------------------- */
 .road{
@@ -1978,53 +1965,259 @@ html.road-mode.road-leaving .road__hud{opacity:0;translate:0 16px;transition-del
 .road__exit:hover{background:var(--lime);color:var(--on-accent);border-color:var(--lime)}
 .road__exit:active{transform:scale(.96)}
 
-/* 3D perspective stage: the real sections become the road --------------- */
-html.road-mode #main{
-  position:fixed;inset:0;z-index:60;overflow:hidden;
-  perspective:var(--road-persp,940px);
-  perspective-origin:50% var(--road-horizon-y,27vh);
+/* Single continuous flattened 3D road — every section connects edge-to-edge */
+html.road-mode .road-stage{
+  position:fixed;inset:0;z-index:60;overflow:hidden;pointer-events:none;
+  perspective:var(--road-persp,860px);
+  perspective-origin:var(--road-persp-x,50%) var(--road-persp-y,840px);
+  clip-path:inset(var(--road-clip-top,170px) 0 0 0);
+  -webkit-mask-image:linear-gradient(
+    to bottom,
+    transparent var(--road-clip-top,170px),
+    rgba(0,0,0,.48) calc(var(--road-horizon-y,190px) + 26px),
+    #000 calc(var(--road-horizon-y,190px) + 92px)
+  );
+  mask-image:linear-gradient(
+    to bottom,
+    transparent var(--road-clip-top,170px),
+    rgba(0,0,0,.48) calc(var(--road-horizon-y,190px) + 26px),
+    #000 calc(var(--road-horizon-y,190px) + 92px)
+  );
+  transition:opacity .28s var(--ease-out);
+}
+html.road-mode.road-leaving .road-stage{opacity:0}
+html.road-mode .road-track{
+  position:relative;
+  width:var(--road-deck-w,min(880px,calc(100vw - 240px)));
+  margin:0 auto;
+  pointer-events:auto;
+  transform-origin:50% 0px;
   transform-style:preserve-3d;
+  will-change:transform;
+  background:var(--ink-2);
+  border-inline:2px solid rgba(var(--accent-rgb),.38);
+  box-shadow:0 0 70px rgba(0,0,0,.62),inset 0 0 0 1px rgba(var(--fg-rgb),.05);
+}
+html[data-theme="light"].road-mode .road-track{
+  box-shadow:0 0 60px rgba(72,54,22,.3),inset 0 0 0 1px rgba(var(--fg-rgb),.06);
+}
+/* Seamless asphalt approach from the distant horizon & finish apron past footer */
+html.road-mode .road-track::before{
+  content:"";position:absolute;left:-2px;right:-2px;bottom:100%;height:1600px;pointer-events:none;
+  border-inline:2px solid rgba(var(--accent-rgb),.38);
+  background:
+    repeating-linear-gradient(180deg,rgba(var(--accent-rgb),.42) 0 42px,transparent 42px 98px) calc(50% - 2px) 0/4px 100% no-repeat,
+    var(--ink-2);
+}
+html.road-mode .road-track::after{
+  content:"END OF ROUTE · 07 / 07";position:absolute;left:-2px;right:-2px;top:100%;height:960px;
+  padding-top:16px;text-align:center;font-family:var(--mono);font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:var(--lime);
+  pointer-events:none;border-inline:2px solid rgba(var(--accent-rgb),.38);
+  background:
+    repeating-linear-gradient(180deg,rgba(var(--accent-rgb),.34) 0 38px,transparent 38px 92px) calc(50% - 2px) 58px/4px 100% no-repeat,
+    linear-gradient(180deg,var(--ink-2),rgba(var(--bg-rgb),.92) 72%);
 }
 html.road-mode #main > section{
-  position:absolute;
-  top:var(--road-deck-top,43vh);
-  left:50%;
-  width:var(--road-deck-w,min(1040px,calc(100vw - 96px)));
-  height:var(--road-deck-h,46vh);
-  margin-left:calc(var(--road-deck-w,min(1040px,calc(100vw - 96px))) / -2);
-  padding:clamp(16px,2.2vw,28px) clamp(16px,2.6vw,34px) clamp(24px,3vw,36px);
-  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
-  transform-origin:50% 0%;
-  will-change:transform,opacity;
-  border:1px solid rgba(var(--accent-rgb),.24);
-  border-top:3px solid rgba(var(--accent-rgb),.58);
-  border-radius:18px 18px 14px 14px;
-  background:
-    linear-gradient(180deg,rgba(var(--accent-rgb),.05),transparent 130px),
-    var(--ink-2);
-  box-shadow:
-    0 34px 80px -26px rgba(0,0,0,.92),
-    0 0 0 1px rgba(var(--fg-rgb),.06) inset;
-  scrollbar-width:thin;scrollbar-color:rgba(var(--fg-rgb),.25) transparent;
+  position:relative;width:100%;height:auto;max-height:none;margin:0;
+  overflow:visible;
+  padding:clamp(28px,3.6vw,48px) clamp(20px,3.2vw,42px);
+  background:transparent;
 }
-html.road-mode .toast{bottom:clamp(88px,11vh,112px)}
-html.road-mode #main > section[data-road-state="ahead"],
-html.road-mode #main > section[data-road-state="behind"]{
-  overflow:hidden;
-  cursor:pointer;
+html.road-mode #main > section + section{
+  border-top:2px solid rgba(var(--accent-rgb),.26);
 }
-html.road-mode #main > section[data-road-state="ahead"]:hover{
-  border-top-color:var(--lime);
-  border-color:rgba(var(--accent-rgb),.55);
+html.road-mode #main > #toolkit.section--panel{
+  border-block:0;
+  background:linear-gradient(180deg,rgba(var(--accent-rgb),.04),transparent 42%,rgba(var(--accent-rgb),.03));
 }
-html.road-mode #main > section::-webkit-scrollbar{width:7px}
-html.road-mode #main > section::-webkit-scrollbar-thumb{background:rgba(var(--fg-rgb),.2);border-radius:8px}
-html.road-mode .wrap{max-width:none;padding-inline:0}
+html.road-mode .hero{
+  min-height:0;
+  padding:clamp(24px,3.2vw,40px) clamp(20px,3.2vw,42px) clamp(28px,3.8vw,44px);
+}
 html.road-mode .hero__inner{max-width:none}
+html.road-mode .hero__stats{margin-top:clamp(22px,3vw,34px)}
+html.road-mode .contact{padding:clamp(28px,3.8vw,48px) clamp(20px,3.2vw,42px)}
+html.road-mode .road-track > footer{
+  border-top:2px solid rgba(var(--accent-rgb),.26);
+  padding:clamp(18px,2.4vw,26px) clamp(20px,3.2vw,42px);
+  background:rgba(var(--bg-rgb),.35);
+}
+html.road-mode .section-head{margin-bottom:clamp(18px,2.5vw,30px)}
+html.road-mode .toast{bottom:clamp(88px,11vh,112px)}
+html.road-mode .wrap{max-width:none;padding-inline:0}
 html.road-mode .split__aside{position:static}
 html.road-mode .hero__field,
 html.road-mode .exp-field{opacity:.32}
-html.road-mode.road-leaving #main > section{transition:opacity .28s var(--ease-out)!important;opacity:0!important}
+
+/* Road vehicle — dual-sided Aventador Ultimae (front for forward travel, rear for reverse) */
+.road-car{
+  position:fixed;left:50%;bottom:clamp(82px,10.4vh,104px);z-index:65;
+  width:clamp(184px,19.5vw,258px);aspect-ratio:320 / 176;
+  transform:translate3d(-50%,0,0);
+  perspective:900px;
+  pointer-events:none;
+  opacity:0;visibility:hidden;
+  transition:opacity .45s var(--ease-out),visibility .45s,transform .45s var(--ease-out);
+  will-change:transform,opacity;
+}
+html.road-mode .road-car{opacity:1;visibility:visible}
+html.road-mode.road-leaving .road-car{opacity:0;transform:translate3d(-50%,16px,0);transition-duration:.24s}
+.road-car__beams{
+  position:absolute;left:50%;bottom:54%;width:185%;height:260%;
+  transform:translateX(-50%);pointer-events:none;opacity:.34;
+  background:
+    radial-gradient(36% 72% at 24% 88%,rgba(232,246,255,.16),transparent 72%),
+    radial-gradient(36% 72% at 76% 88%,rgba(232,246,255,.16),transparent 72%);
+  filter:blur(8px);
+  transition:opacity .3s;
+}
+.road-car.is-front.is-accel .road-car__beams{opacity:.66}
+.road-car__front-beams{
+  position:absolute;left:50%;top:62%;width:210%;height:78%;
+  transform:translateX(-50%);pointer-events:none;opacity:0;
+  background:
+    radial-gradient(28% 72% at 25% 18%,rgba(236,248,255,.46),rgba(200,241,105,.14) 52%,transparent 82%),
+    radial-gradient(28% 72% at 75% 18%,rgba(236,248,255,.46),rgba(200,241,105,.14) 52%,transparent 82%);
+  filter:blur(9px);
+  transition:opacity .26s var(--ease-out);
+}
+.road-car.is-front .road-car__front-beams{opacity:.52}
+.road-car.is-front.is-accel .road-car__front-beams{opacity:.92}
+.road-car__shadow{
+  position:absolute;left:4%;right:4%;bottom:-4%;height:26%;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.86) 25%,rgba(0,0,0,.44) 64%,transparent 100%);
+  filter:blur(3px);pointer-events:none;
+  transition:transform .28s var(--ease-out),opacity .28s;
+}
+.road-car.is-flipping .road-car__shadow{transform:scale(1.08);opacity:.72}
+.road-car__glow{
+  position:absolute;left:8%;right:8%;bottom:-2%;height:22%;border-radius:50%;pointer-events:none;
+  opacity:.12;
+  background:
+    radial-gradient(24% 62% at 24% 50%,rgba(255,36,48,.58),transparent 75%),
+    radial-gradient(24% 62% at 76% 50%,rgba(255,36,48,.58),transparent 75%),
+    radial-gradient(16% 55% at 50% 55%,rgba(255,154,56,var(--exhaust-alpha,0)),transparent 78%);
+  filter:blur(7px);
+  transition:opacity .22s;
+}
+.road-car.is-rear .road-car__glow{opacity:.38}
+.road-car.is-rear.is-braking .road-car__glow{opacity:.95}
+.road-car.is-rear.is-accel .road-car__glow{opacity:.82}
+.road-car__chassis{
+  position:relative;width:100%;height:100%;
+  transform-origin:50% 78%;
+  transform-style:preserve-3d;
+  transform:
+    translate3d(0,var(--car-bounce,0px),0)
+    rotate(var(--car-roll,0deg))
+    scale(var(--car-squat,1));
+  transition:transform .16s var(--ease-out);
+  will-change:transform;
+}
+.road-car.is-flipping .road-car__chassis{
+  transform:
+    translate3d(0,calc(var(--car-bounce,0px) - 5px),0)
+    rotate(var(--car-roll,0deg))
+    scale(calc(var(--car-squat,1) * 1.06));
+  transition:transform .26s var(--ease-out);
+}
+.road-car__spin{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;
+  transform:rotateY(0deg);
+  transition:transform .52s cubic-bezier(.22,1,.36,1);
+  will-change:transform;
+}
+.road-car.is-rear .road-car__spin{transform:rotateY(180deg)}
+.road-car__face{
+  position:absolute;inset:0;width:100%;height:100%;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.road-car__face--front{transform:rotateY(0deg) translateZ(1px)}
+.road-car__face--rear{transform:rotateY(180deg) translateZ(1px)}
+.road-car__svg{display:block;width:100%;height:100%;overflow:visible}
+.road-car .car-tail-core{
+  fill:#FF2938;
+  filter:drop-shadow(0 0 4px rgba(255,42,56,.85));
+  transition:fill .16s,filter .16s;
+}
+.road-car.is-braking .car-tail-core{
+  fill:#FF686E;
+  filter:drop-shadow(0 0 11px rgba(255,42,56,1));
+}
+.road-car .car-headlight-y{
+  stroke:#F4FAFF;
+  filter:drop-shadow(0 0 5px rgba(226,244,255,.9));
+  transition:stroke .18s,filter .18s;
+}
+.road-car.is-front.is-accel .car-headlight-y{
+  stroke:#FFFFFF;
+  filter:drop-shadow(0 0 11px rgba(235,248,255,1));
+}
+.road-car .car-exhaust-flame{
+  opacity:0;
+  transform-origin:center;
+  transition:opacity .15s;
+}
+.road-car.is-rear.is-braking .car-exhaust-flame{opacity:var(--exhaust-alpha,.85)}
+.road-car__treads--front{transform:translateY(var(--wheel-front,0px))}
+.road-car__treads--rear{transform:translateY(var(--wheel-rear,0px))}
+
+/* Drive prompt hint pill */
+.road__hint-pill{
+  position:fixed;left:50%;top:calc(var(--road-horizon-y,185px) + 12px);z-index:207;
+  transform:translate3d(-50%,0,0);
+  display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;
+  border:1px solid rgba(var(--accent-rgb),.42);
+  background:rgba(var(--glass-rgb),.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 12px 28px -14px rgba(0,0,0,.78);
+  font-family:var(--mono);font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);
+  pointer-events:none;white-space:nowrap;
+  opacity:0;visibility:hidden;transition:opacity .4s var(--ease-out),transform .4s var(--ease-out),visibility .4s;
+}
+html.road-mode .road__hint-pill.is-visible{opacity:1;visibility:visible}
+.road__hint-keys{display:inline-flex;align-items:center;gap:4px}
+.road__hint-keys kbd{
+  display:inline-grid;place-items:center;min-width:19px;height:18px;padding:0 4px;border-radius:4px;
+  border:1px solid rgba(var(--accent-rgb),.45);background:rgba(var(--accent-rgb),.12);
+  color:var(--lime);font-family:var(--mono);font-size:.5rem;
+}
+
+/* Route boundary pill on horizon/deck */
+.road__state-badge{
+  font-family:var(--mono);font-size:.47rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--lime);margin-left:4px;
+}
+
+/* Touch virtual steering & gas/brake controls (touch / <=900px only) */
+.road__pad{
+  position:fixed;left:0;right:0;bottom:clamp(108px,14vh,124px);z-index:207;
+  display:none;justify-content:space-between;align-items:flex-end;
+  padding-inline:clamp(12px,3vw,26px);
+  pointer-events:none;
+}
+.road__pad-group{display:flex;gap:8px;pointer-events:auto}
+.road__pedal{
+  width:46px;height:46px;display:grid;place-items:center;border-radius:14px;
+  border:1px solid rgba(var(--accent-rgb),.4);
+  background:rgba(var(--glass-rgb),.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  color:var(--paper);font-family:var(--mono);font-size:.76rem;user-select:none;-webkit-user-select:none;
+  touch-action:none;box-shadow:0 10px 24px -12px rgba(0,0,0,.78);
+  transition:transform .12s,background .15s,border-color .15s,color .15s;
+}
+.road__pedal.is-held,
+.road__pedal:active{
+  transform:scale(.93);background:var(--lime);color:var(--on-accent);border-color:var(--lime);
+}
+@media (hover:none),(pointer:coarse),(max-width:900px){
+  html.road-mode .road__pad{display:flex}
+}
+@media (max-width:620px){
+  .road-car{bottom:108px;width:min(36vw,138px)}
+  .road__hint-pill{font-size:.48rem;padding:6px 11px;gap:7px;top:calc(var(--road-horizon-y,140px) + 8px)}
+  .road__pad{bottom:112px;padding-inline:10px}
+  .road__pedal{width:42px;height:42px;border-radius:12px}
+}
 
 /* keep floating characters visible & above the road HUD without overlap */
 html.road-mode .marvel--thor:not([style*="left"]),
@@ -2048,12 +2241,25 @@ html.road-mode .marvel-dock{bottom:clamp(84px,11vh,104px)}
   .road-plaque{padding:8px 11px;gap:6px 10px}
   .road-plaque__sub{display:none}
   html.road-mode .marvel--thor:not([style*="left"]),
-  html.road-mode .marvel--iron:not([style*="left"]){bottom:100px}
+  html.road-mode .marvel--iron:not([style*="left"]){bottom:100px;width:28px;opacity:.92}
+  html.road-mode .marvel--thor:not([style*="left"]){left:1px}
+  html.road-mode .marvel--iron:not([style*="left"]){right:1px}
+  html.road-mode #main > section,
+  html.road-mode .hero,
+  html.road-mode .contact,
+  html.road-mode .road-track > footer{padding-inline:20px}
   html.road-mode .marvel-dock{bottom:100px}
 }
 @media (prefers-reduced-motion:reduce){
-  .road,.road__hud{transition:none!important}
-  html.road-mode #main > section{transition:opacity .25s ease!important}
+  .road,.road__hud,.road-stage,.road-car,.road__hint-pill{transition:none!important}
+  .road-car__beams,.road-car__front-beams,.road-car .car-exhaust-flame{display:none!important}
+  .road-car__chassis{transition:none!important}
+  .road-car__spin{transition:none!important;transform:none!important}
+  .road-car__face{backface-visibility:visible!important;-webkit-backface-visibility:visible!important;transform:none!important;transition:opacity .22s ease!important}
+  .road-car.is-front .road-car__face--front{opacity:1}
+  .road-car.is-front .road-car__face--rear{opacity:0}
+  .road-car.is-rear .road-car__face--front{opacity:0}
+  .road-car.is-rear .road-car__face--rear{opacity:1}
 }
 
 /* ==========================================================================
@@ -2712,6 +2918,8 @@ body.menu-open .ben-cursor{opacity:0!important}
   </div>
 </div>
 
+<div class="road-stage" id="roadStage">
+<div class="road-track" id="roadTrack">
 <main id="main">
 
   <!-- HERO -->
@@ -3833,16 +4041,419 @@ body.menu-open .ben-cursor{opacity:0!important}
     </a>
   </div>
 </footer>
+</div>
+</div>
 
 <!-- PAGE ROAD MODE -->
 <div class="road" id="road" hidden>
   <canvas class="road__canvas" id="roadCanvas" aria-hidden="true"></canvas>
   <div class="road__vignette" aria-hidden="true"></div>
 </div>
+<div class="road__spacer" id="roadSpacer" aria-hidden="true" hidden></div>
+
+<div class="road-car is-front" id="roadCar" aria-hidden="true" hidden>
+  <div class="road-car__beams"></div>
+  <div class="road-car__front-beams"></div>
+  <div class="road-car__shadow"></div>
+  <div class="road-car__glow"></div>
+  <div class="road-car__chassis" id="roadCarChassis">
+    <div class="road-car__spin" id="roadCarSpin">
+      <!-- FRONT FACE: Hyper-detailed Aventador Ultimae front view for forward travel -->
+      <div class="road-car__face road-car__face--front">
+        <svg class="road-car__svg" viewBox="0 0 320 176" fill="none">
+          <defs>
+            <linearGradient id="carFrontRoof" x1="160" y1="18" x2="160" y2="62" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#E4E8EE"/>
+              <stop offset=".42" stop-color="#9CA4B0"/>
+              <stop offset="1" stop-color="#565D68"/>
+            </linearGradient>
+            <linearGradient id="carFrontHaunchL" x1="34" y1="62" x2="72" y2="98" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#D4DAE2"/>
+              <stop offset=".5" stop-color="#767E8A"/>
+              <stop offset="1" stop-color="#2D323A"/>
+            </linearGradient>
+            <linearGradient id="carFrontHaunchR" x1="286" y1="62" x2="248" y2="98" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#C8CFD8"/>
+              <stop offset=".5" stop-color="#6B737E"/>
+              <stop offset="1" stop-color="#272C33"/>
+            </linearGradient>
+            <linearGradient id="carFrontGlass" x1="160" y1="22" x2="160" y2="66" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#0B0E14"/>
+              <stop offset=".45" stop-color="#1A212B"/>
+              <stop offset="1" stop-color="#0A0D12"/>
+            </linearGradient>
+            <linearGradient id="carFrontSkyRefl" x1="78" y1="22" x2="230" y2="62" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/>
+              <stop offset=".38" stop-color="#DCE8F8" stop-opacity=".14"/>
+              <stop offset=".72" stop-color="#94A8C4" stop-opacity=".04"/>
+              <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="carFrontHood" x1="160" y1="62" x2="160" y2="148" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#DCE1E8"/>
+              <stop offset=".34" stop-color="#B9C1CB"/>
+              <stop offset=".76" stop-color="#8A929E"/>
+              <stop offset="1" stop-color="#626974"/>
+            </linearGradient>
+            <linearGradient id="carFrontHoodSheen" x1="160" y1="66" x2="160" y2="128" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#F2F6FA" stop-opacity=".46"/>
+              <stop offset=".55" stop-color="#DCE2EB" stop-opacity=".14"/>
+              <stop offset="1" stop-color="#525964" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="carFrontFenderL" x1="28" y1="78" x2="96" y2="144" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#DFE4EC"/>
+              <stop offset=".38" stop-color="#9BA3AF"/>
+              <stop offset=".78" stop-color="#585F6A"/>
+              <stop offset="1" stop-color="#2B3038"/>
+            </linearGradient>
+            <linearGradient id="carFrontFenderR" x1="292" y1="78" x2="224" y2="144" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#D4DAE2"/>
+              <stop offset=".38" stop-color="#8C94A0"/>
+              <stop offset=".78" stop-color="#4D535E"/>
+              <stop offset="1" stop-color="#252930"/>
+            </linearGradient>
+            <linearGradient id="carFrontMirror" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#E4E9F0"/>
+              <stop offset=".55" stop-color="#8F97A3"/>
+              <stop offset="1" stop-color="#353A42"/>
+            </linearGradient>
+            <linearGradient id="carFrontSplitter" x1="160" y1="145" x2="160" y2="159" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#2A2F37"/>
+              <stop offset=".4" stop-color="#14171C"/>
+              <stop offset="1" stop-color="#07080B"/>
+            </linearGradient>
+            <linearGradient id="carFrontBronze" x1="48" y1="145" x2="272" y2="145" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#9A684D"/>
+              <stop offset=".25" stop-color="#DFAA89"/>
+              <stop offset=".5" stop-color="#C88D6D"/>
+              <stop offset=".75" stop-color="#DFAA89"/>
+              <stop offset="1" stop-color="#9A684D"/>
+            </linearGradient>
+            <linearGradient id="carFrontHeadLampGlass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#E2F2FF" stop-opacity=".28"/>
+              <stop offset=".45" stop-color="#A6C8FF" stop-opacity=".08"/>
+              <stop offset="1" stop-color="#FFCCF0" stop-opacity=".14"/>
+            </linearGradient>
+            <radialGradient id="carFrontLensCore" cx="44%" cy="42%" r="54%">
+              <stop offset="0" stop-color="#D4EEFF"/>
+              <stop offset=".38" stop-color="#4E73A8"/>
+              <stop offset=".75" stop-color="#192842"/>
+              <stop offset="1" stop-color="#090D14"/>
+            </radialGradient>
+            <linearGradient id="carFrontTire" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#07080A"/>
+              <stop offset=".48" stop-color="#1A1E25"/>
+              <stop offset=".84" stop-color="#111419"/>
+              <stop offset="1" stop-color="#060709"/>
+            </linearGradient>
+            <radialGradient id="carFrontGroundAO" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#000000" stop-opacity=".92"/>
+              <stop offset=".68" stop-color="#000000" stop-opacity=".62"/>
+              <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+            </radialGradient>
+            <pattern id="carFrontHexMesh" width="6" height="5.2" patternUnits="userSpaceOnUse">
+              <path d="M0 2.6L1.5 0h3L6 2.6 4.5 5.2h-3z" fill="none" stroke="#1E232B" stroke-width=".65"/>
+            </pattern>
+            <clipPath id="carFrontClipL"><path d="M25 131 Q23 147 26 157 Q35 160 44 157 L47 134 Z"/></clipPath>
+            <clipPath id="carFrontClipR"><path d="M295 131 Q297 147 294 157 Q285 160 276 157 L273 134 Z"/></clipPath>
+          </defs>
+
+          <!-- Tight low undercarriage ambient shadow -->
+          <ellipse cx="160" cy="156" rx="134" ry="8" fill="url(#carFrontGroundAO)"/>
+          <ellipse cx="36" cy="157" rx="18" ry="4.5" fill="#000000" opacity=".82"/>
+          <ellipse cx="284" cy="157" rx="18" ry="4.5" fill="#000000" opacity=".82"/>
+
+          <!-- Wide low-profile Pirelli front tires tucked inside arched fenders -->
+          <path d="M25 131 Q23 147 26 157 Q35 160 44 157 L47 134 Z" fill="url(#carFrontTire)"/>
+          <g clip-path="url(#carFrontClipL)">
+            <g class="road-car__treads--front" stroke="#2D333E" stroke-width="1.4">
+              <path d="M23 122l11 3.5h14M23 132l11 3.5h14M23 142l11 3.5h14M23 152l11 3.5h14M23 162l11 3.5h14"/>
+            </g>
+            <path d="M25 131 Q23 147 26 157" stroke="#363C47" stroke-width="1" opacity=".55" fill="none"/>
+          </g>
+          <path d="M295 131 Q297 147 294 157 Q285 160 276 157 L273 134 Z" fill="url(#carFrontTire)"/>
+          <g clip-path="url(#carFrontClipR)">
+            <g class="road-car__treads--front" stroke="#2D333E" stroke-width="1.4">
+              <path d="M297 122l-11 3.5h-14M297 132l-11 3.5h-14M297 142l-11 3.5h-14M297 152l-11 3.5h-14M297 162l-11 3.5h-14"/>
+            </g>
+            <path d="M295 131 Q297 147 294 157" stroke="#363C47" stroke-width="1" opacity=".55" fill="none"/>
+          </g>
+
+          <!-- Sculptural rear haunches & side air scoops peeking behind doors/A-pillars -->
+          <path d="M46 66 C40 72 36 82 35 94 L56 88 L68 64 Z" fill="url(#carFrontHaunchL)"/>
+          <path d="M274 66 C280 72 284 82 285 94 L264 88 L252 64 Z" fill="url(#carFrontHaunchR)"/>
+          <path d="M46 67 C50 61 58 55 68 50 L74 62 L52 72 Z" fill="#13161B" stroke="#4D5460" stroke-width=".6"/>
+          <path d="M274 67 C270 61 262 55 252 50 L246 62 L268 72 Z" fill="#13161B" stroke="#4D5460" stroke-width=".6"/>
+
+          <!-- Stealth aerodynamic wing mirrors with gloss-black lower shell & stalk -->
+          <path d="M70 51 50 42l2-4 19 8z" fill="#1F232A"/>
+          <path d="M35 37 Q37 31 45 29 L62 30 Q64 36 59 42 L38 42 Z" fill="url(#carFrontMirror)" stroke="#1C2026" stroke-width="1"/>
+          <path d="M38 39 L59 39 L58 42 L39 42 Z" fill="#14171D"/>
+          <path d="M42 36h13" stroke="#E8EFF7" stroke-width=".85" stroke-linecap="round" opacity=".7"/>
+          <path d="M250 51 270 42l-2-4-19 8z" fill="#1F232A"/>
+          <path d="M285 37 Q283 31 275 29 L258 30 Q256 36 261 42 L282 42 Z" fill="url(#carFrontMirror)" stroke="#1C2026" stroke-width="1"/>
+          <path d="M282 39 L261 39 L262 42 L281 42 Z" fill="#14171D"/>
+          <path d="M278 36h-13" stroke="#E8EFF7" stroke-width=".85" stroke-linecap="round" opacity=".7"/>
+
+          <!-- Sleek low-slung cabin roof & wide A-pillar surround -->
+          <path d="M96 20 Q128 18 160 19 Q192 18 224 20 L246 34 L264 63 L56 63 L74 34 Z" fill="url(#carFrontRoof)"/>
+          <path d="M98 20 Q160 18.5 222 20" stroke="#F4F7FB" stroke-opacity=".58" stroke-width=".9" fill="none"/>
+
+          <!-- Steeply raked laminated windshield with detailed cockpit, optical sky sweep & cowl -->
+          <path d="M88 23 L232 23 Q246 42 254 62 Q160 66 66 62 Q74 42 88 23 Z" fill="url(#carFrontGlass)" stroke="#232831" stroke-width="1.1"/>
+          <!-- Interior seats, contrast piping, headrest shields, steering wheel & dash -->
+          <g fill="none">
+            <!-- Twin bolstered Alcantara seats + contrast trim + headrest bull crests -->
+            <path d="M105 61 C107 43 114 36 125 36 C136 36 142 43 144 61 Z" fill="#171A21" stroke="#5E6673" stroke-width=".9"/>
+            <path d="M176 61 C178 43 184 36 195 36 C206 36 213 43 215 61 Z" fill="#171A21" stroke="#5E6673" stroke-width=".9"/>
+            <path d="M111 61 C113 48 117 42 125 42 C133 42 137 48 139 61" stroke="#9D8D77" stroke-width=".65" opacity=".58"/>
+            <path d="M181 61 C183 48 187 42 195 42 C203 42 207 48 209 61" stroke="#9D8D77" stroke-width=".65" opacity=".58"/>
+            <polygon points="123,40 127,40 126.2,43 125,44 123.8,43" fill="#B69447" opacity=".7"/>
+            <polygon points="193,40 197,40 196.2,43 195,44 193.8,43" fill="#B69447" opacity=".7"/>
+            <!-- Dashboard gauge cowl + steering wheel rim -->
+            <path d="M74 61 Q160 55 246 61 L252 63 Q160 66 68 63 Z" fill="#111419"/>
+            <path d="M175 56 Q197 46 219 56" stroke="#2B323D" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse cx="197" cy="56" rx="13.5" ry="9" stroke="#545E6E" stroke-width="2.2"/>
+            <path d="M186 56h22M197 56v7.5" stroke="#3D4552" stroke-width="1.6"/>
+            <circle cx="197" cy="56" r="2.2" fill="#8C7747" opacity=".8"/>
+            <!-- Rearview mirror + roof overhead reflection -->
+            <rect x="149" y="25" width="22" height="5.5" rx="2.2" fill="#0B0D11" stroke="#3C434E" stroke-width=".6"/>
+            <rect x="158" y="23" width="4" height="3" fill="#1E232B"/>
+          </g>
+          <!-- Daylight sky reflection sweep & sculpted twin windshield wipers -->
+          <path d="M88 23 L192 23 L148 54 L70 59 Q75 40 88 23 Z" fill="url(#carFrontSkyRefl)"/>
+          <path d="M198 23 L232 23 L244 43 L206 39 Z" fill="#FFFFFF" opacity=".08"/>
+          <path d="M67 61 L148 64M154 64 L249 61" stroke="#111419" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M98 61.5 L146 63M160 63 L218 61.5" stroke="#2F3642" stroke-width=".9" stroke-linecap="round"/>
+
+          <!-- Sculpted widebody fenders, curved wheel-well arches & deep hood -->
+          <path d="M56 62 Q160 66 264 62 C278 76 289 92 293 108 C295 119 294 129 290 135 L254 146 L160 144 L66 146 L30 135 C26 129 25 119 27 108 C31 92 42 76 56 62 Z" fill="url(#carFrontHood)"/>
+          <path d="M27 108 C31 92 42 76 56 62 L85 65 C74 84 68 106 66 135 L30 135 C26 129 25 119 27 108 Z" fill="url(#carFrontFenderL)"/>
+          <path d="M293 108 C289 92 278 76 264 62 L235 65 C246 84 252 106 254 135 L290 135 C294 129 295 119 293 108 Z" fill="url(#carFrontFenderR)"/>
+          <!-- Overhead studio softbox crown highlight on center hood -->
+          <path d="M88 67 Q160 69 232 67 L218 118 Q160 124 102 118 Z" fill="url(#carFrontHoodSheen)"/>
+          <!-- Curved hood shut-line above nose + crisp specular fender ridge highlights -->
+          <path d="M58 67 C75 84 95 110 126 114 Q160 118 194 114 C225 110 245 84 262 67" stroke="#222730" stroke-opacity=".62" stroke-width=".85" fill="none"/>
+          <path d="M59 68 C76 85 96 111 127 115 Q160 119 193 115 C224 111 244 85 261 68" stroke="#F4F8FC" stroke-opacity=".34" stroke-width=".65" fill="none"/>
+          <path d="M86 67 C94 86 104 106 116 117 M234 67 C226 86 216 106 204 117" stroke="#FFFFFF" stroke-opacity=".38" stroke-width=".9" fill="none"/>
+          <path d="M36 96 C44 80 54 70 64 64 M284 96 C276 80 266 70 256 64" stroke="#FFFFFF" stroke-opacity=".42" stroke-width=".9" fill="none"/>
+          <!-- Cowl corner vent louvers & outer amber wheel-arch side markers -->
+          <path d="M62 63 L86 64 L82 67 L60 66 Z" fill="#12151A"/>
+          <path d="M258 63 L234 64 L238 67 L260 66 Z" fill="#12151A"/>
+          <rect x="27.2" y="114" width="4.4" height="2" rx=".9" transform="rotate(14 27.2 114)" fill="#EA751D" opacity=".92"/>
+          <rect x="288.4" y="114.5" width="4.4" height="2" rx=".9" transform="rotate(-14 288.4 114.5)" fill="#EA751D" opacity=".92"/>
+
+          <!-- Pointed Ultimae center nose shield (Gold-trimmed Raging Bull emblem) -->
+          <path d="M154.8 119.5 L165.2 119.5 L164.2 126.8 L160 130 L155.8 126.8 Z" fill="#121419" stroke="#C99E3C" stroke-width="1.15"/>
+          <path d="M158 123.8 Q160 122.4 162.2 124.2 L160.8 126.4 L158.8 126 Z" fill="#E6C260"/>
+
+          <!-- Photorealistic multi-element Y-LED Headlights (Smoked housing + Bi-xenon lens + LED dots) -->
+          <g>
+            <path d="M41 85 C53 86 68 92 77 98 L72 114 C58 116 44 111 39 103 Z" fill="#0B0E13" stroke="#313742" stroke-width=".95"/>
+            <!-- Bi-xenon projector lens orb -->
+            <circle cx="54" cy="95.5" r="5.6" fill="#1A202A" stroke="#6E7A8C" stroke-width=".8"/>
+            <circle cx="54" cy="95.5" r="3.9" fill="url(#carFrontLensCore)"/>
+            <circle cx="52.6" cy="94" r="1.2" fill="#FFFFFF" opacity=".92"/>
+            <!-- LED jewel matrix inside lower pocket -->
+            <g fill="#C8DCF2" opacity=".88">
+              <circle cx="63" cy="99" r=".95"/><circle cx="67.5" cy="100.5" r=".95"/>
+              <circle cx="61.5" cy="103" r=".95"/><circle cx="66" cy="104.5" r=".95"/>
+              <circle cx="63" cy="107.8" r=".95"/>
+            </g>
+            <!-- Crisp Y-shaped DRL blade + outer prismatic glass sheen -->
+            <path class="car-headlight-y" d="M43 102.5 L60.5 103 L72.5 97.5 M60.5 103 L66.5 112" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M41 85 C53 86 68 92 77 98 L72 114 C58 116 44 111 39 103 Z" fill="url(#carFrontHeadLampGlass)"/>
+          </g>
+          <g>
+            <path d="M279 85 C267 86 252 92 243 98 L248 114 C262 116 276 111 281 103 Z" fill="#0B0E13" stroke="#313742" stroke-width=".95"/>
+            <circle cx="266" cy="95.5" r="5.6" fill="#1A202A" stroke="#6E7A8C" stroke-width=".8"/>
+            <circle cx="266" cy="95.5" r="3.9" fill="url(#carFrontLensCore)"/>
+            <circle cx="264.6" cy="94" r="1.2" fill="#FFFFFF" opacity=".92"/>
+            <g fill="#C8DCF2" opacity=".88">
+              <circle cx="257" cy="99" r=".95"/><circle cx="252.5" cy="100.5" r=".95"/>
+              <circle cx="258.5" cy="103" r=".95"/><circle cx="254" cy="104.5" r=".95"/>
+              <circle cx="257" cy="107.8" r=".95"/>
+            </g>
+            <path class="car-headlight-y" d="M277 102.5 L259.5 103 L247.5 97.5 M259.5 103 L253.5 112" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M279 85 C267 86 252 92 243 98 L248 114 C262 116 276 111 281 103 Z" fill="url(#carFrontHeadLampGlass)"/>
+          </g>
+
+          <!-- Outer aerodynamic front bumper corners & canard winglets -->
+          <path d="M27 124 L31 124 L33 145 L28 145 Z" fill="#1D2229" stroke="#4D5460" stroke-width=".6"/>
+          <path d="M293 124 L289 124 L287 145 L292 145 Z" fill="#1D2229" stroke="#4D5460" stroke-width=".6"/>
+
+          <!-- Deep Ultimae full-width intake cavity + hexagonal brake cooling ducts -->
+          <path d="M33 127 L82 126 L124 134 L196 134 L238 126 L287 127 L279 148 L224 150 L96 150 L41 148 Z" fill="#07080B"/>
+          <!-- Side brake ducts with hexagonal honeycomb grilles -->
+          <polygon points="36,129 81,128 89,144 43,144" fill="#0C0F14"/>
+          <polygon points="36,129 81,128 89,144 43,144" fill="url(#carFrontHexMesh)" opacity=".88"/>
+          <polygon points="284,129 239,128 231,144 277,144" fill="#0C0F14"/>
+          <polygon points="284,129 239,128 231,144 277,144" fill="url(#carFrontHexMesh)" opacity=".88"/>
+          <!-- Twin horizontal center cooling slats + sensor dots -->
+          <rect x="106" y="137" width="108" height="2.4" rx="1" fill="#1D222A"/>
+          <rect x="108" y="142.5" width="104" height="2" rx="1" fill="#181C23"/>
+          <circle cx="115" cy="133.5" r="1.1" fill="#2A303A"/>
+          <circle cx="205" cy="133.5" r="1.1" fill="#2A303A"/>
+          <!-- Sculpted metallic intake spears framing the center dam -->
+          <path d="M77 127 L91 128 L103 142 L95 144 Z" fill="#8B93A0" stroke="#CFD6E0" stroke-width=".45"/>
+          <path d="M243 127 L229 128 L217 142 L225 144 Z" fill="#8B93A0" stroke="#CFD6E0" stroke-width=".45"/>
+          <!-- Signature Ultimae brushed bronze lower intake pinstripe -->
+          <path d="M46 144.5 L78 146 L94 140.5 L226 140.5 L242 146 L274 144.5" stroke="url(#carFrontBronze)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+          <!-- Layered wide carbon-fiber lower front splitter lip -->
+          <path d="M31 146 L72 150 L248 150 L289 146 L281 153 L234 156 L86 156 L39 153 Z" fill="url(#carFrontSplitter)" stroke="#383F4B" stroke-width=".7"/>
+          <path d="M42 148.5 L74 151 L246 151 L278 148.5" stroke="#58616F" stroke-width=".65" opacity=".72" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- REAR FACE: Aventador Ultimae rear view for reverse travel (Final Page -> Page 01) -->
+      <div class="road-car__face road-car__face--rear">
+        <svg class="road-car__svg" viewBox="0 0 320 176" fill="none">
+          <defs>
+            <linearGradient id="carRoof" x1="160" y1="10" x2="160" y2="96" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#D2D7DE"/>
+              <stop offset=".42" stop-color="#8A919C"/>
+              <stop offset="1" stop-color="#4A4F57"/>
+            </linearGradient>
+            <linearGradient id="carBodyL" x1="40" y1="62" x2="140" y2="122" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#CFD4DC"/>
+              <stop offset=".55" stop-color="#767D87"/>
+              <stop offset="1" stop-color="#353940"/>
+            </linearGradient>
+            <linearGradient id="carBodyR" x1="280" y1="62" x2="180" y2="122" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#BEC4CD"/>
+              <stop offset=".55" stop-color="#6A717A"/>
+              <stop offset="1" stop-color="#2E3238"/>
+            </linearGradient>
+            <linearGradient id="carDiffuser" x1="160" y1="120" x2="160" y2="162" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#25282E"/>
+              <stop offset="1" stop-color="#0D0E12"/>
+            </linearGradient>
+            <linearGradient id="carMirror" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#DCECF7"/>
+              <stop offset="1" stop-color="#7FA2B8"/>
+            </linearGradient>
+            <radialGradient id="carExhaustFlare" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#FFF5D6"/>
+              <stop offset=".42" stop-color="#FF9A2E" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#FF3B1F" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="carTireClipL"><rect x="24" y="122" width="32" height="39" rx="5"/></clipPath>
+            <clipPath id="carTireClipR"><rect x="264" y="122" width="32" height="39" rx="5"/></clipPath>
+          </defs>
+
+          <!-- Rear wide low-profile Pirelli tires with live scrolling tread -->
+          <rect x="24" y="122" width="32" height="39" rx="5" fill="#101215"/>
+          <g clip-path="url(#carTireClipL)">
+            <g class="road-car__treads--rear" stroke="#2D323B" stroke-width="1.8">
+              <path d="M24 114l14 4h18M24 126l14 4h18M24 138l14 4h18M24 150l14 4h18M24 162l14 4h18"/>
+            </g>
+            <rect x="24" y="122" width="32" height="39" fill="none" stroke="#1E2228" stroke-width="1"/>
+          </g>
+          <rect x="264" y="122" width="32" height="39" rx="5" fill="#101215"/>
+          <g clip-path="url(#carTireClipR)">
+            <g class="road-car__treads--rear" stroke="#2D323B" stroke-width="1.8">
+              <path d="M296 114l-14 4h-18M296 126l-14 4h-18M296 138l-14 4h-18M296 150l-14 4h-18M296 162l-14 4h-18"/>
+            </g>
+            <rect x="264" y="122" width="32" height="39" fill="none" stroke="#1E2228" stroke-width="1"/>
+          </g>
+
+          <!-- Angular side mirrors & stalks -->
+          <path d="M68 44 55 39l2-5 15 6z" fill="#464B52"/>
+          <polygon points="40,34 48,26 62,27 59,39 43,39" fill="url(#carMirror)" stroke="#23262C" stroke-width="1.4"/>
+          <path d="M252 44 265 39l-2-5-15 6z" fill="#464B52"/>
+          <polygon points="280,34 272,26 258,27 261,39 277,39" fill="url(#carMirror)" stroke="#23262C" stroke-width="1.4"/>
+
+          <!-- Main matte-titanium widebody rear quarter panels & fastback crown -->
+          <polygon points="104,13 160,10 216,13 242,27 264,58 294,88 298,125 274,142 46,142 22,125 26,88 56,58 78,27" fill="url(#carRoof)"/>
+          <!-- Left & right sculptural rear haunches -->
+          <polygon points="26,88 56,58 96,60 118,88 106,120 22,125" fill="url(#carBodyL)"/>
+          <polygon points="294,88 264,58 224,60 202,88 214,120 298,125" fill="url(#carBodyR)"/>
+          <!-- Center spine crease -->
+          <path d="M160 10v72" stroke="#EEF3F8" stroke-opacity=".45" stroke-width="1.2"/>
+          <!-- Upper shoulder intakes -->
+          <polygon points="62,56 76,34 88,52 72,72" fill="#17191E" stroke="#6B727D" stroke-width=".8"/>
+          <polygon points="258,56 244,34 232,52 248,72" fill="#17191E" stroke="#6B727D" stroke-width=".8"/>
+          <!-- Crisp matte body chamfers & highlight lines -->
+          <path d="M56 58 96 60 116 86 204 86 224 60 264 58" stroke="#E6ECF2" stroke-opacity=".35" stroke-width="1" fill="none"/>
+          <path d="M26 88 94 94M294 88 226 94" stroke="#DCE3EB" stroke-opacity=".35" stroke-width="1"/>
+
+          <!-- Glass-louvered V12 rear engine bay with gold-bronze X cross-brace -->
+          <polygon points="106,27 214,27 224,78 96,78" fill="#0B0D10" stroke="#3B4048" stroke-width="1.4"/>
+          <g stroke="#9D8359" stroke-width="2" opacity=".72">
+            <line x1="120" y1="36" x2="200" y2="70"/>
+            <line x1="200" y1="36" x2="120" y2="70"/>
+            <rect x="132" y="42" width="56" height="22" rx="3" fill="none" stroke="#B79E74" stroke-width="1.4"/>
+          </g>
+          <!-- 4 horizontal dark louvers across engine deck -->
+          <polygon points="108,33 212,33 214,39 106,39" fill="#1E2228" stroke="#4D545E" stroke-width=".6"/>
+          <polygon points="104,45 216,45 218,51 102,51" fill="#1E2228" stroke="#4D545E" stroke-width=".6"/>
+          <polygon points="100,57 220,57 222,63 98,63" fill="#1E2228" stroke="#4D545E" stroke-width=".6"/>
+          <polygon points="97,69 223,69 224,75 96,75" fill="#1C2026" stroke="#4D545E" stroke-width=".6"/>
+
+          <!-- Dark rear fascia & lower hexagonal grilles -->
+          <polygon points="28,92 104,92 114,88 206,88 216,92 292,92 295,124 268,139 52,139 25,124" fill="#121418"/>
+          <path d="M32 108 78 134 108 122 132 100 188 100 212 122 242 134 288 108" stroke="#B0B7C0" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+          <polygon points="112,118 132,102 188,102 208,118 196,127 124,127" fill="#0B0C0F" stroke="#2D323A" stroke-width="1"/>
+          <path d="M126 112h68M122 118h76M142 104l-6 20M160 103v22M178 104l6 20" stroke="#22262E" stroke-width=".9"/>
+
+          <!-- Twin high-mounted titanium exhaust outlets -->
+          <circle class="car-exhaust-flame" cx="138" cy="113" r="14" fill="url(#carExhaustFlare)"/>
+          <circle class="car-exhaust-flame" cx="182" cy="113" r="14" fill="url(#carExhaustFlare)"/>
+          <circle cx="138" cy="113" r="8.2" fill="#08090B" stroke="#9AA1AA" stroke-width="2"/>
+          <circle cx="138" cy="113" r="4.8" fill="#18120F" stroke="#4F423B" stroke-width=".8"/>
+          <circle cx="182" cy="113" r="8.2" fill="#08090B" stroke="#9AA1AA" stroke-width="2"/>
+          <circle cx="182" cy="113" r="4.8" fill="#18120F" stroke="#4F423B" stroke-width=".8"/>
+
+          <rect x="148" y="92" width="24" height="3.2" rx="1.6" fill="#C7CED6" opacity=".82"/>
+          <circle cx="160" cy="98" r="1.7" fill="#9AA2AC"/>
+
+          <!-- Signature Lamborghini Y-arrow triple crimson LED tail lights (L & R) -->
+          <g class="car-tail-l">
+            <polygon points="34,93 96,93 93,103 33,104" fill="#190507"/>
+            <path class="car-tail-core" d="M37 98h14l5-4h-12z M55 98h14l5-4h-12z M73 98h17l4-4h-14z"/>
+            <path class="car-tail-core" d="M40 99l10 3h5l-6-3z M58 99l10 3h5l-6-3z M76 99l11 3h6l-6-3z" opacity=".88"/>
+          </g>
+          <g class="car-tail-r">
+            <polygon points="286,93 224,93 227,103 287,104" fill="#190507"/>
+            <path class="car-tail-core" d="M283 98h-14l-5-4h12z M265 98h-14l-5-4h12z M247 98h-17l-4-4h14z"/>
+            <path class="car-tail-core" d="M280 99l-10 3h-5l6-3z M262 99l-10 3h-5l6-3z M244 99l-11 3h-6l6-3z" opacity=".88"/>
+          </g>
+
+          <!-- Carbon lower rear diffuser + Ultimae plate + 4 red vertical aero strakes -->
+          <polygon points="48,136 108,125 212,125 272,136 270,152 50,152" fill="url(#carDiffuser)" stroke="#2E323A" stroke-width="1"/>
+          <rect x="131" y="131" width="58" height="15" rx="2" fill="#E8ECEF" stroke="#626972" stroke-width=".9"/>
+          <text x="160" y="139" text-anchor="middle" fill="#16181D" font-family="monospace" font-size="6.4" font-weight="700" letter-spacing="1.2">ULTIMAE</text>
+          <rect x="145" y="142" width="10" height="1.4" fill="#129E48"/>
+          <rect x="155" y="142" width="10" height="1.4" fill="#E8ECEF"/>
+          <rect x="165" y="142" width="10" height="1.4" fill="#DC2626"/>
+          <path d="M84 139v20M105 137v22M215 137v22M236 139v20" stroke="#E5482B" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M124 140v17M196 140v17" stroke="#A63420" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="road__hint-pill" id="roadDriveHint" role="status" aria-live="polite" hidden>
+  <span>Drive the road</span>
+  <span class="road__hint-keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></span>
+  <span>or <span class="road__hint-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> · Scroll</span>
+</div>
+
+<div class="road__pad" id="roadDrivePad" role="group" aria-label="Touch driving controls" hidden>
+  <div class="road__pad-group">
+    <button class="road__pedal" type="button" data-drive="left" aria-label="Steer left">◀</button>
+    <button class="road__pedal" type="button" data-drive="right" aria-label="Steer right">▶</button>
+  </div>
+  <div class="road__pad-group">
+    <button class="road__pedal" type="button" data-drive="down" aria-label="Reverse or brake">▼</button>
+    <button class="road__pedal" type="button" data-drive="up" aria-label="Accelerate forward">▲</button>
+  </div>
+</div>
 
 <div class="road__hud" id="roadHud" role="group" aria-label="Page Road controls" tabindex="-1" hidden>
   <div class="road__meter">
-    <p class="road__now"><span class="road__now-k"><span class="road__env-tag" id="roadEnvTag">Desert Dunes</span><span>· Now at</span></span><strong id="roadNow">Home</strong></p>
+    <p class="road__now"><span class="road__now-k"><span class="road__env-tag" id="roadEnvTag">Desert Dunes</span><span>· Now at</span><span class="road__state-badge" id="roadStateBadge"></span></span><strong id="roadNow">Home</strong></p>
     <div class="road__bar" aria-hidden="true"><span id="roadBar"></span></div>
   </div>
   <div class="road__route" id="roadRoute" role="group" aria-label="Jump to a stop"></div>
@@ -3854,9 +4465,9 @@ body.menu-open .ben-cursor{opacity:0!important}
     <button class="road__btn" id="roadNext" type="button" aria-label="Next stop">
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <button class="road__exit" id="roadExit" type="button" aria-label="Exit road mode">
+    <button class="road__exit" id="roadExit" type="button" aria-label="Exit Page Road">
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-      <span>Exit road mode</span>
+      <span>Exit Page Road</span>
     </button>
   </div>
   <p class="road__status sr-only" id="roadStatus" role="status" aria-live="polite"></p>
@@ -4380,20 +4991,14 @@ body.menu-open .ben-cursor{opacity:0!important}
       drawer.removeAttribute("aria-hidden");
       if (revealFromRoad && document.documentElement.classList.contains("road-mode")) {
         revealFromRoad = false;
-        var scrollRoadToSkills = function(){
-          var sec = document.getElementById("toolkit");
-          if (!sec || !document.documentElement.classList.contains("road-mode")) return;
-          var targetEl = carousel || drawer;
-          var dy = targetEl.getBoundingClientRect().top - sec.getBoundingClientRect().top;
-          sec.scrollTo({ top: Math.max(0, sec.scrollTop + dy - 6), behavior: reduce ? "auto" : "smooth" });
-        };
-        setTimeout(scrollRoadToSkills, reduce ? 0 : 120);
-        if (!reduce) {
-          setTimeout(scrollRoadToSkills, 420);
-          setTimeout(scrollRoadToSkills, 640);
-        }
+        window.dispatchEvent(new CustomEvent("road-metrics-dirty"));
       }
-      setTimeout(function(){ drawer.classList.add("is-settled"); }, reduce ? 0 : 1800);
+      setTimeout(function(){
+        drawer.classList.add("is-settled");
+        if (document.documentElement.classList.contains("road-mode")) {
+          window.dispatchEvent(new CustomEvent("road-metrics-dirty"));
+        }
+      }, reduce ? 0 : 900);
     }
 
     drawer.setAttribute("aria-hidden", "true");
@@ -4646,6 +5251,7 @@ body.menu-open .ben-cursor{opacity:0!important}
   var sections = links.map(function(l){ return document.querySelector(l.getAttribute("href")); }).filter(Boolean);
   if ("IntersectionObserver" in window) {
     var spy = new IntersectionObserver(function(entries){
+      if (document.documentElement.classList.contains("road-mode")) return;
       entries.forEach(function(en){
         if (!en.isIntersecting) return;
         links.forEach(function(l){
@@ -5085,6 +5691,7 @@ body.menu-open .ben-cursor{opacity:0!important}
   /* wheel — only once the stage is fully visible, so page scroll stays natural */
   stage.addEventListener("wheel", function(e){
     if (isGrid || reduceMq.matches) return;
+    if (document.documentElement.classList.contains("road-mode") && Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
     var r = stage.getBoundingClientRect();
     if (r.top < 0 || r.bottom > window.innerHeight) return;
     var raw = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
@@ -7233,8 +7840,16 @@ void main(){
   var road = document.getElementById("road");
   var canvas = document.getElementById("roadCanvas");
   var hud = document.getElementById("roadHud");
+  var roadStage = document.getElementById("roadStage");
+  var roadTrack = document.getElementById("roadTrack");
+  var roadSpacer = document.getElementById("roadSpacer");
+  var roadCar = document.getElementById("roadCar");
+  var carChassis = document.getElementById("roadCarChassis");
+  var driveHint = document.getElementById("roadDriveHint");
+  var drivePad = document.getElementById("roadDrivePad");
+  var stateBadgeEl = document.getElementById("roadStateBadge");
   var main = document.getElementById("main");
-  if (!toggle || !road || !canvas || !hud || !main) return;
+  if (!toggle || !road || !canvas || !hud || !roadStage || !roadTrack || !roadSpacer || !main) return;
 
   var ctx = canvas.getContext("2d");
   if (!ctx) return;
@@ -7277,7 +7892,6 @@ void main(){
       : { name: "Stop " + (i + 1), plaque: "Section " + pad2(i + 1), sub: "Portfolio Route" });
 
     if (!sec.querySelector(".road-plaque")) {
-      var host = sec.querySelector(".wrap") || sec;
       var plaque = document.createElement("div");
       plaque.className = "road-plaque";
       plaque.setAttribute("aria-hidden", "true");
@@ -7291,15 +7905,23 @@ void main(){
       right.className = "road-plaque__right";
       right.appendChild(makeSpan("road-plaque__sub", m.sub));
       right.appendChild(makeSpan("road-plaque__km", "KM " + pad2(i * 2)));
-      var cue = makeSpan("road-plaque__cue", "Active Stop");
+      var cue = makeSpan("road-plaque__cue", "Ahead");
       right.appendChild(cue);
 
       plaque.appendChild(left);
       plaque.appendChild(right);
-      host.insertBefore(plaque, host.firstChild);
+      sec.insertBefore(plaque, sec.firstChild);
     }
 
-    return { el: sec, name: m.name, cueEl: sec.querySelector(".road-plaque__cue") };
+    return {
+      el: sec,
+      name: m.name,
+      km: "KM " + pad2(i * 2),
+      cueEl: sec.querySelector(".road-plaque__cue"),
+      y: 0,
+      h: 400,
+      scrollTarget: 0
+    };
   });
 
   var chips = [];
@@ -7307,22 +7929,12 @@ void main(){
     var chip = document.createElement("button");
     chip.type = "button";
     chip.className = "road__stop";
-    chip.setAttribute("aria-label", "Travel to " + stop.name);
+    chip.setAttribute("aria-label", "Scroll to " + stop.name);
     chip.appendChild(makeSpan("n", pad2(i + 1)));
     chip.appendChild(makeSpan("t", stop.name));
     chip.addEventListener("click", function(){ goTo(i); });
     routeWrap.appendChild(chip);
     chips.push(chip);
-
-    stop.el.addEventListener("click", function(e){
-      if (!active) return;
-      var state = stop.el.getAttribute("data-road-state");
-      if (state === "ahead" || state === "behind"){
-        e.preventDefault();
-        e.stopPropagation();
-        goTo(i);
-      }
-    }, true);
   });
 
   /* ---------- 7 randomized atmospheric world themes ---------- */
@@ -7451,15 +8063,83 @@ void main(){
     });
   }
 
-  /* ---------- state & layout geometry ---------- */
+  /* ---------- continuous road camera & driving physics ---------- */
   var active = false;
-  var pos = 0, targetPos = 0, vel = 0;
-  var activeIndex = 0, startIndex = 0, startY = 0, traveled = false;
-  var skillsFiredThisStop = false;
-  var rafId = 0, snapTimer = 0, touch = null;
+  var camY = 0, targetScroll = 0, pos = 0, vel = 0;
+  var driveSpeed = 0, effSpeed = 0;
+  var steerPos = 0, steerVel = 0, lanePx = 0, rollDeg = 0, wheelPhase = 0;
+  var keys = { up: false, down: false, left: false, right: false };
+  var lastProgrammaticY = -1, lastProgrammaticMs = 0, lastFrameMs = 0;
+  var activeIndex = -1, startY = 0;
+  var carFacing = "front";
+  var flipTimer = 0, scrollDirAccum = 0, lastWheelCamY = 0;
+
+  function setCarFacing(dir, instant){
+    if (dir !== "front" && dir !== "rear") return;
+    carFacing = dir;
+    if (!roadCar) return;
+    var targetRear = dir === "rear";
+    var already = targetRear ? roadCar.classList.contains("is-rear") : roadCar.classList.contains("is-front");
+    if (already && !instant) return;
+    if (flipTimer){ clearTimeout(flipTimer); flipTimer = 0; }
+    if (!instant && !(reduceMq && reduceMq.matches)){
+      roadCar.classList.add("is-flipping");
+      flipTimer = setTimeout(function(){
+        flipTimer = 0;
+        if (roadCar) roadCar.classList.remove("is-flipping");
+      }, 540);
+    } else {
+      roadCar.classList.remove("is-flipping");
+    }
+    roadCar.classList.toggle("is-front", !targetRear);
+    roadCar.classList.toggle("is-rear", targetRear);
+  }
+  var skillsTriggeredOnRoad = false;
+  var rafId = 0, metricsTimer = 0, hintTimer = 0;
   var W = 1280, H = 800, DPR = 1;
-  var horizonY = 220, deckTop = 340, deckH = 380, deckW = 960, persp = 940;
   var isMobile = false, isTablet = false;
+  var horizonY = 180, anchorY = 720, deckW = 880, yVp = -360;
+  var persp = 860, perspY = 840, tiltDeg = 32;
+  var sinT = 0.53, cosT = 0.848, cotT = 1.60;
+  var startLead = 980, trackHeight = 5000, maxScroll = 4200;
+  var readFocusY = 420, topStartScreenY = 250;
+
+  function clearDriveKeys(){
+    keys.up = keys.down = keys.left = keys.right = false;
+    if (drivePad){
+      drivePad.querySelectorAll(".road__pedal").forEach(function(b){ b.classList.remove("is-held"); });
+    }
+  }
+
+  function hideDriveHint(){
+    clearTimeout(hintTimer);
+    if (driveHint) driveHint.classList.remove("is-visible");
+  }
+
+  function showDriveHint(){
+    if (!driveHint) return;
+    clearTimeout(hintTimer);
+    driveHint.hidden = false;
+    requestAnimationFrame(function(){
+      if (active && driveHint) driveHint.classList.add("is-visible");
+    });
+    hintTimer = setTimeout(hideDriveHint, 4200);
+  }
+
+  function offsetTopWithin(el, ancestor){
+    var top = 0, cur = el;
+    while (cur && cur !== ancestor){
+      top += cur.offsetTop || 0;
+      cur = cur.offsetParent;
+    }
+    return top;
+  }
+
+  function uAtScreen(screenY){
+    var denom = persp * cosT + (screenY - perspY) * sinT;
+    if (Math.abs(denom) < 12) denom = denom < 0 ? -12 : 12;
+    return persp * (screenY - anchorY) / denom;
+  }
 
   function measure(){
     W = window.innerWidth || root.clientWidth || 1280;
@@ -7467,38 +8147,86 @@ void main(){
     DPR = Math.min(window.devicePixelRatio || 1, 2);
     isMobile = W <= 620;
     isTablet = W > 620 && W <= 1024;
+    var reduce = reduceMq.matches;
 
-    horizonY = Math.round(H * (isMobile ? 0.19 : (isTablet ? 0.21 : 0.23)));
-    deckTop = Math.round(H * (isMobile ? 0.34 : (isTablet ? 0.40 : 0.45)));
-    var deckBot = isMobile ? 96 : (isTablet ? 114 : 84);
-    deckH = Math.max(220, H - deckTop - deckBot);
-    deckW = isMobile ? Math.max(260, W - 20) : (isTablet ? Math.min(800, W - 56) : Math.min(980, W - 120));
-    persp = isMobile ? 1200 : (isTablet ? 1020 : 920);
+    var navEl = document.getElementById("nav");
+    var navH = navEl ? navEl.offsetHeight : 70;
+    horizonY = Math.round(H * (isMobile ? 0.17 : (isTablet ? 0.19 : 0.21)));
+    horizonY = Math.max(navH + 22, horizonY);
+
+    deckW = isMobile ? Math.max(276, W - 44) : (isTablet ? Math.min(720, W - 110) : Math.min(880, W - 260));
+    tiltDeg = reduce ? 8 : (isMobile ? 14 : (isTablet ? 22 : 32));
+    var rad = tiltDeg * Math.PI / 180;
+    sinT = Math.sin(rad);
+    cosT = Math.cos(rad);
+    cotT = cosT / Math.max(0.01, sinT);
+
+    anchorY = Math.round(H * (isMobile ? 0.78 : 0.82));
+    var topScale = reduce ? 0.88 : (isMobile ? 0.74 : (isTablet ? 0.62 : 0.54));
+    yVp = (horizonY - topScale * anchorY) / Math.max(0.05, 1 - topScale);
+
+    var dYdu = reduce ? 0.96 : (isMobile ? 0.90 : (isTablet ? 0.82 : 0.76));
+    persp = Math.max(420, Math.round((anchorY - yVp) * sinT / dYdu));
+    perspY = Math.round(yVp + persp * cotT);
+
+    var clipTop = Math.max(navH, horizonY - Math.round(H * 0.03));
 
     root.style.setProperty("--road-horizon-y", horizonY + "px");
-    root.style.setProperty("--road-deck-top", deckTop + "px");
-    root.style.setProperty("--road-deck-h", deckH + "px");
+    root.style.setProperty("--road-clip-top", clipTop + "px");
     root.style.setProperty("--road-deck-w", deckW + "px");
     root.style.setProperty("--road-persp", persp + "px");
+    root.style.setProperty("--road-persp-y", perspY + "px");
+
+    topStartScreenY = horizonY + Math.round((anchorY - horizonY) * (isMobile ? 0.07 : 0.10));
+    readFocusY = horizonY + Math.round((anchorY - horizonY) * 0.44);
 
     canvas.width = Math.max(1, Math.round(W * DPR));
     canvas.height = Math.max(1, Math.round(H * DPR));
   }
 
-  function idxFromPos(v){
-    return Math.max(0, Math.min(stops.length - 1, Math.round(v)));
+  function syncTrackMetrics(){
+    if (!active) return;
+    var footerEl = roadTrack.querySelector("footer");
+    var rawH = footerEl
+      ? (offsetTopWithin(footerEl, roadTrack) + footerEl.offsetHeight)
+      : (main.offsetHeight || roadTrack.scrollHeight || H);
+    trackHeight = Math.max(H, rawH);
+    startLead = Math.max(0, -uAtScreen(topStartScreenY));
+    var endTargetY = Math.min(anchorY, H - (isMobile ? 196 : (isTablet ? 236 : 238)));
+    var uEnd = uAtScreen(endTargetY);
+    maxScroll = Math.max(0, Math.round(trackHeight - startLead - uEnd));
+
+    roadSpacer.style.height = Math.ceil(H + maxScroll) + "px";
+
+    var focusScreenY = horizonY + Math.round((anchorY - horizonY) * (isMobile ? 0.16 : 0.22));
+    var uFocus = uAtScreen(focusScreenY);
+    for (var i = 0; i < stops.length; i++){
+      var sec = stops[i].el;
+      var sy = offsetTopWithin(sec, roadTrack);
+      stops[i].y = sy;
+      stops[i].h = sec.offsetHeight || 400;
+      stops[i].scrollTarget = i === 0
+        ? 0
+        : Math.max(0, Math.min(maxScroll, Math.round(sy - startLead - uFocus)));
+    }
   }
 
   function setActive(i){
     activeIndex = i;
     if (nowEl) nowEl.textContent = stops[i].name;
     if (countEl) countEl.textContent = pad2(i + 1) + " / " + pad2(stops.length);
-    if (statusEl) statusEl.textContent = stops[i].name + ", stop " + (i + 1) + " of " + stops.length;
+    if (statusEl) statusEl.textContent = stops[i].name + ", section " + (i + 1) + " of " + stops.length;
     chips.forEach(function(el, j){
       el.classList.toggle("is-active", j === i);
       if (j === i) el.setAttribute("aria-current", "true");
       else el.removeAttribute("aria-current");
     });
+    for (var s = 0; s < stops.length; s++){
+      var st = stops[s];
+      var isAct = s === i;
+      st.el.setAttribute("data-road-state", isAct ? "active" : (s < i ? "behind" : "ahead"));
+      if (st.cueEl) st.cueEl.textContent = isAct ? "On Screen" : (s < i ? "Passed" : "Ahead");
+    }
     if (prevBtn) prevBtn.disabled = i === 0;
     if (nextBtn) nextBtn.disabled = i === stops.length - 1;
     document.querySelectorAll(".nav__links a").forEach(function(link){
@@ -7507,95 +8235,55 @@ void main(){
     });
   }
 
-  function maybeTriggerRoadSkills(){
-    if (!active) return;
-    var tIdx = -1;
+  function maybeTriggerRoadSkills(worldReadY){
+    if (!active || skillsTriggeredOnRoad) return;
     for (var k = 0; k < stops.length; k++){
-      if (stops[k].el.id === "toolkit"){ tIdx = k; break; }
-    }
-    if (tIdx < 0) return;
-    if (idxFromPos(targetPos) === tIdx && Math.abs(pos - tIdx) < 0.52 && Math.abs(vel) < 0.095){
-      if (!skillsFiredThisStop){
-        skillsFiredThisStop = true;
+      if (stops[k].el.id !== "toolkit") continue;
+      var sTop = stops[k].y;
+      var sBot = sTop + stops[k].h;
+      if (activeIndex === k || (worldReadY >= sTop - 160 && worldReadY <= sBot)){
+        skillsTriggeredOnRoad = true;
         window.dispatchEvent(new CustomEvent("road-skills-enter"));
       }
-    } else if (Math.abs(pos - tIdx) > 0.65) {
-      skillsFiredThisStop = false;
+      break;
     }
   }
 
-  function updateSlabs(){
-    var maxPos = Math.max(1, stops.length - 1);
-    if (barEl) barEl.style.transform = "scaleX(" + Math.min(Math.max(pos / maxPos, 0), 1).toFixed(4) + ")";
+  function updateRoadTrack(){
+    var frac = maxScroll > 0 ? Math.min(Math.max(camY / maxScroll, 0), 1) : 0;
+    pos = frac * Math.max(1, stops.length - 1);
+    if (barEl) barEl.style.transform = "scaleX(" + frac.toFixed(4) + ")";
 
-    var idx = idxFromPos(pos);
+    var worldReadY = camY + startLead + uAtScreen(readFocusY);
+    var idx = 0;
+    if (camY <= 12){
+      idx = 0;
+    } else if (maxScroll > 0 && camY >= maxScroll - 18){
+      idx = stops.length - 1;
+    } else {
+      for (var i = 0; i < stops.length; i++){
+        if (stops[i].y <= worldReadY + 24) idx = i;
+      }
+    }
     if (idx !== activeIndex) setActive(idx);
-    maybeTriggerRoadSkills();
+    maybeTriggerRoadSkills(worldReadY);
 
-    var reduce = reduceMq.matches;
-    var tiltMax = isMobile ? 34 : (isTablet ? 48 : 58);
-    var zStep = isMobile ? 340 : 520;
+    var uShift = -(camY + startLead);
+    var perspShiftX = 50 + (-lanePx / Math.max(1, W)) * 100;
+    root.style.setProperty("--road-persp-x", perspShiftX.toFixed(3) + "%");
+    roadTrack.style.transform =
+      "translate3d(" + (-lanePx).toFixed(2) + "px," + anchorY + "px,0) rotateX(" + tiltDeg.toFixed(2) + "deg) translate3d(0," + uShift.toFixed(2) + "px,0)";
 
-    for (var i = 0; i < stops.length; i++){
-      var el = stops[i].el;
-      var cue = stops[i].cueEl;
-      var d = i - pos;
-
-      if (d > 3.6 || d < -1.05){
-        el.style.opacity = "0";
-        el.style.visibility = "hidden";
-        el.style.pointerEvents = "none";
-        el.style.transform = "translate3d(0,0,-2400px)";
-        el.removeAttribute("data-road-state");
-        continue;
-      }
-
-      el.style.visibility = "visible";
-
-      if (reduce){
-        var near = Math.abs(d) < 0.35;
-        el.style.opacity = near ? String((1 - Math.abs(d) * 2.5).toFixed(3)) : "0";
-        el.style.transform = "translate3d(0,0,0)";
-        el.style.zIndex = near ? "900" : "10";
-        el.style.pointerEvents = near ? "auto" : "none";
-        el.setAttribute("data-road-state", near ? "active" : (d > 0 ? "ahead" : "behind"));
-        if (cue) cue.textContent = near ? "Active Stop" : "Jump Here";
-        continue;
-      }
-
-      if (Math.abs(d) < 0.008 && Math.abs(vel) < 0.004){
-        el.style.transform = "translate3d(0,0,0)";
-        el.style.opacity = "1";
-        el.style.zIndex = "900";
-        el.style.pointerEvents = "auto";
-        el.setAttribute("data-road-state", "active");
-        if (cue) cue.textContent = "Active Stop";
-      } else if (d >= 0){
-        var tilt = tiltMax * (1 - Math.exp(-3.4 * d));
-        var z = -d * zStep;
-        var yLift = -Math.min(14, d * 4);
-        var fade = d <= 2.3 ? 1 : Math.max(0, 1 - (d - 2.3) / 1.3);
-        var isInteractive = d < 0.22;
-        el.style.transform = "translate3d(0," + yLift.toFixed(1) + "px," + z.toFixed(1) + "px) rotateX(" + tilt.toFixed(2) + "deg)";
-        el.style.opacity = fade.toFixed(3);
-        el.style.zIndex = String(Math.round(900 - d * 120));
-        el.style.pointerEvents = fade > 0.08 ? "auto" : "none";
-        el.setAttribute("data-road-state", isInteractive ? "active" : "ahead");
-        if (cue) cue.textContent = isInteractive ? "Active Stop" : "Click to Travel";
-      } else {
-        var back = -d;
-        var isBackActive = back < 0.22;
-        var tiltBack = (isMobile ? 28 : 48) * (1 - Math.exp(-3.8 * back));
-        var yDrop = back * (isMobile ? 190 : 300);
-        var zNear = Math.min(persp * 0.28, back * 230);
-        var fadeBack = back < 0.25 ? 1 : Math.max(0, 1 - (back - 0.25) / 0.72);
-        el.style.transform = "translate3d(0," + yDrop.toFixed(1) + "px," + zNear.toFixed(1) + "px) rotateX(" + tiltBack.toFixed(2) + "deg)";
-        el.style.opacity = fadeBack.toFixed(3);
-        el.style.zIndex = String(Math.round(920 + back * 60));
-        el.style.pointerEvents = fadeBack > 0.15 ? "auto" : "none";
-        el.setAttribute("data-road-state", isBackActive ? "active" : "behind");
-        if (cue) cue.textContent = isBackActive ? "Active Stop" : "Passed";
-      }
+    var atStart = camY <= 2;
+    var atFinish = maxScroll > 0 && camY >= maxScroll - 2;
+    roadStage.classList.toggle("is-at-start", atStart);
+    roadStage.classList.toggle("is-at-finish", atFinish);
+    if (stateBadgeEl){
+      if (atFinish) stateBadgeEl.textContent = "· Finish";
+      else if (atStart && Math.abs(effSpeed) < 20) stateBadgeEl.textContent = "· Start";
+      else if (driveSpeed > 30) stateBadgeEl.textContent = "· Driving";
+      else if (driveSpeed < -30) stateBadgeEl.textContent = "· Reverse";
+      else stateBadgeEl.textContent = "";
     }
   }
 
@@ -7614,7 +8302,7 @@ void main(){
       var starAlpha = th.id === "space" ? 0.85 : (th.id === "neon" ? 0.52 : 0.28);
       for (var i = 0; i < stars.length; i++){
         var st = stars[i];
-        var sx = ((st.x - pos * 0.004 * st.sp) % 1 + 1) % 1 * W;
+        var sx = ((st.x - pos * 0.004 * st.sp + steerPos * 0.018) % 1 + 1) % 1 * W;
         var sy = st.y * horizonY * 1.15;
         var tw = 0.45 + 0.55 * Math.sin(t * 1.4 * st.sp + st.ph);
         ctx.fillStyle = "rgba(240,246,255," + (starAlpha * tw).toFixed(3) + ")";
@@ -7626,7 +8314,7 @@ void main(){
 
     /* celestial sun / moon / planet */
     var orb = th.orb;
-    var ox = (orb.x - pos * 0.008) * W;
+    var ox = (orb.x - pos * 0.008 + steerPos * 0.025) * W;
     var oy = orb.y * H;
     var or = orb.r * Math.min(W, H * 1.25);
     var halo = ctx.createRadialGradient(ox, oy, or * 0.15, ox, oy, or * 2.8);
@@ -7808,13 +8496,13 @@ void main(){
     ctx.fillStyle = gnd;
     ctx.fillRect(0, horizonY, W, H - horizonY);
 
-    /* road perspective trapezoid aligned directly to CSS slab widths & horizon */
-    var vx = W * 0.5;
+    /* road perspective trapezoid aligned directly to CSS road-track side rails */
+    var vx = W * 0.5 - lanePx;
     var roadSpanY = Math.max(120, H - horizonY);
-    var uDeck = Math.max(0.18, (deckTop - horizonY) / roadSpanY);
-    var topHalf = Math.max(22, deckW * 0.055);
-    var deckShoulderHalf = deckW * 0.535;
-    var botHalf = topHalf + (deckShoulderHalf - topHalf) / uDeck;
+    var shoulderBase = deckW * 0.5 + (isMobile ? 10 : 28);
+    var denomAnchor = Math.max(40, anchorY - yVp);
+    var topHalf = Math.max(24, shoulderBase * Math.max(0.12, (horizonY - yVp) / denomAnchor));
+    var botHalf = shoulderBase * ((H - yVp) / denomAnchor);
 
     var roadGrad = ctx.createLinearGradient(0, horizonY, 0, H);
     roadGrad.addColorStop(0, th.roadTop);
@@ -7852,10 +8540,9 @@ void main(){
     ctx.lineTo(vx + botHalf, H);
     ctx.stroke();
 
-    /* 1/z animated dashed center lines & roadside guide posts synced to pos */
+    /* 1/z animated dashed center lines & roadside guide beacons synced to camY */
     var segs = 16;
-    var scrollPhase = (pos * 3.8) % 1;
-    if (scrollPhase < 0) scrollPhase += 1;
+    var scrollPhase = ((camY / 180) % 1 + 1) % 1;
 
     for (var s = 0; s < segs; s++){
       var z0 = (s + (1 - scrollPhase)) / segs;
@@ -7896,19 +8583,22 @@ void main(){
     }
     ctx.globalAlpha = 1;
 
-    /* subtle speed lines at edges during fast camera travel */
-    var speed = Math.min(1, Math.abs(vel) * 14);
-    if (speed > 0.08 && !reduceMq.matches){
+    /* peripheral airflow & dust streaks along both road shoulders during driving */
+    var speed = Math.min(1, Math.max(Math.abs(effSpeed) / 950, Math.abs(vel) / 36));
+    if (speed > 0.06 && !reduceMq.matches){
+      var dirSign = (effSpeed >= 0 ? 1 : -1);
       ctx.strokeStyle = th.dash;
-      ctx.globalAlpha = speed * 0.24;
-      ctx.lineWidth = 1.2;
-      for (var k = 0; k < 6; k++){
-        var frac = ((k / 6 + t * 1.6) % 1);
-        var sy0 = horizonY + Math.pow(frac, 2.1) * roadSpanY;
-        var sy1 = horizonY + Math.pow(Math.min(1, frac + 0.14), 2.1) * roadSpanY;
+      ctx.globalAlpha = speed * 0.28;
+      ctx.lineWidth = 1.4;
+      for (var k = 0; k < 10; k++){
+        var rawF = ((k / 10 + t * dirSign * (0.9 + speed * 1.4)) % 1 + 1) % 1;
+        var spanF = Math.min(1, rawF + 0.10 + speed * 0.08);
+        var sy0 = horizonY + Math.pow(rawF, 2.0) * roadSpanY;
+        var sy1 = horizonY + Math.pow(spanF, 2.0) * roadSpanY;
         var sideSign = k % 2 === 0 ? -1 : 1;
-        var sx0 = vx + sideSign * (topHalf + (botHalf - topHalf) * Math.pow(frac, 2.1)) * 1.08;
-        var sx1 = vx + sideSign * (topHalf + (botHalf - topHalf) * Math.pow(Math.min(1, frac + 0.14), 2.1)) * 1.12;
+        var laneBias = 1.04 + ((k % 5) * 0.045);
+        var sx0 = vx + sideSign * (topHalf + (botHalf - topHalf) * Math.pow(rawF, 2.0)) * laneBias;
+        var sx1 = vx + sideSign * (topHalf + (botHalf - topHalf) * Math.pow(spanF, 2.0)) * (laneBias + 0.02);
         ctx.beginPath();
         ctx.moveTo(sx0, sy0);
         ctx.lineTo(sx1, sy1);
@@ -7938,25 +8628,96 @@ void main(){
     ctx.restore();
   }
 
-  /* ---------- animation loop (runs ONLY while road mode is active) ---------- */
+  /* ---------- animation loop, Aventador physics & continuous scroll ---------- */
   function tick(nowMs){
     if (!active){ rafId = 0; return; }
     var reduce = reduceMq.matches;
-    if (!reduce){
-      var force = (targetPos - pos) * 0.14;
-      vel = (vel + force) * 0.68;
-      pos += vel;
-      if (Math.abs(targetPos - pos) < 0.002 && Math.abs(vel) < 0.0012){
-        pos = targetPos;
-        vel = 0;
-      }
+    var now = nowMs || performance.now();
+    var dt = lastFrameMs > 0 ? Math.min(0.05, Math.max(0.004, (now - lastFrameMs) / 1000)) : 0.016;
+    lastFrameMs = now;
+
+    var prevCam = camY;
+    var maxFwd = reduce ? 680 : (isMobile ? 1040 : 1380);
+    var maxRev = reduce ? -420 : -820;
+
+    if (keys.up && !keys.down){
+      var rateUp = driveSpeed < 0 ? 2900 : 1950;
+      driveSpeed = Math.min(maxFwd, driveSpeed + rateUp * dt);
+    } else if (keys.down && !keys.up){
+      var rateDn = driveSpeed > 0 ? 3100 : 1650;
+      driveSpeed = Math.max(maxRev, driveSpeed - rateDn * dt);
     } else {
-      pos = targetPos;
-      vel = 0;
+      driveSpeed *= Math.exp(-3.6 * dt);
+      if (Math.abs(driveSpeed) < 3) driveSpeed = 0;
     }
-    updateSlabs();
-    renderCanvas(nowMs);
+
+    if (Math.abs(driveSpeed) > 0){
+      var nextY = camY + driveSpeed * dt;
+      if (nextY <= 0){ nextY = 0; if (driveSpeed < 0) driveSpeed = 0; }
+      else if (nextY >= maxScroll){ nextY = maxScroll; if (driveSpeed > 0) driveSpeed = 0; }
+      camY = targetScroll = nextY;
+      var sy = Math.round(camY);
+      if (Math.abs(sy - (window.pageYOffset || root.scrollTop || 0)) >= 1){
+        lastProgrammaticY = sy;
+        lastProgrammaticMs = now;
+        window.scrollTo(0, sy);
+      }
+    } else if (!reduce){
+      var diff = targetScroll - camY;
+      if (Math.abs(diff) < 0.35) camY = targetScroll;
+      else camY += diff * 0.24;
+    } else {
+      camY = targetScroll;
+    }
+
+    vel = camY - prevCam;
+    effSpeed = Math.abs(driveSpeed) > 1 ? driveSpeed : (vel / dt);
+
+    /* Lateral steering physics bounded strictly within visible highway lanes */
+    var steerIn = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+    if (steerIn !== 0){
+      steerVel += (steerIn * 2.15 - steerVel) * Math.min(1, dt * 8.5);
+    } else {
+      steerVel *= Math.exp(-9.5 * dt);
+      if (Math.abs(steerVel) < 0.01) steerVel = 0;
+    }
+    steerPos += steerVel * dt;
+    if (steerPos > 1){ steerPos = 1; if (steerVel > 0) steerVel = 0; }
+    if (steerPos < -1){ steerPos = -1; if (steerVel < 0) steerVel = 0; }
+    var maxLanePx = isMobile ? Math.min(24, deckW * 0.08) : (isTablet ? Math.min(72, deckW * 0.10) : Math.min(136, deckW * 0.15));
+    lanePx = steerPos * maxLanePx;
+
+    var rollTarget = reduce ? steerVel * 0.45 : steerVel * 1.9;
+    rollDeg += (rollTarget - rollDeg) * Math.min(1, dt * 11);
+
+    /* Car wheel tread rotation, suspension squat/dive & subtle vibration */
+    if (roadCar){
+      wheelPhase = ((wheelPhase + effSpeed * dt * 0.042) % 12 + 12) % 12;
+      var speedFrac = Math.min(1, Math.abs(effSpeed) / 1380);
+      var isAccel = !keys.down && camY < maxScroll - 1 && (!!keys.up || (carFacing === "front" && effSpeed > 180));
+      var isBraking = (!!keys.down && camY > 1) || (keys.up && driveSpeed < -20) || (carFacing === "rear" && effSpeed < -180 && camY > 1);
+      var vib = reduce ? 0 : (Math.sin(now * 0.045) * speedFrac * 0.9 + Math.sin(now * 0.011) * 0.4);
+      var squat = reduce ? 0 : (isAccel ? 2.2 : (isBraking ? -1.4 : 0));
+      var squatScale = reduce ? 1 : (1 + (isAccel ? 0.014 : (isBraking ? -0.008 : 0)));
+
+      roadCar.classList.toggle("is-accel", isAccel);
+      roadCar.classList.toggle("is-braking", isBraking);
+      roadCar.classList.toggle("is-moving", speedFrac > 0.04);
+      roadCar.style.setProperty("--wheel-front", wheelPhase.toFixed(2) + "px");
+      roadCar.style.setProperty("--wheel-rear", (-wheelPhase).toFixed(2) + "px");
+      roadCar.style.setProperty("--exhaust-alpha", ((carFacing === "rear" && !!keys.down && camY > 1) ? (0.45 + 0.45 * speedFrac) : 0).toFixed(2));
+      if (carChassis){
+        carChassis.style.setProperty("--car-bounce", (squat + vib).toFixed(2) + "px");
+        carChassis.style.setProperty("--car-roll", rollDeg.toFixed(2) + "deg");
+        carChassis.style.setProperty("--car-squat", squatScale.toFixed(4));
+      }
+    }
+
+    updateRoadTrack();
+    renderCanvas(now);
     if (!reduce && !document.hidden){
+      rafId = requestAnimationFrame(tick);
+    } else if (Math.abs(driveSpeed) > 0 || Math.abs(steerVel) > 0.01 || Math.abs(rollDeg) > 0.05 || keys.up || keys.down || keys.left || keys.right){
       rafId = requestAnimationFrame(tick);
     } else {
       rafId = 0;
@@ -7964,27 +8725,60 @@ void main(){
   }
 
   function kick(){
-    if (active && !rafId) rafId = requestAnimationFrame(tick);
+    if (active && !rafId){
+      lastFrameMs = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
   }
 
-  function setTargetPos(v){
-    targetPos = Math.max(0, Math.min(stops.length - 1, v));
+  function onGlobalScroll(){
+    if (!active) return;
+    var yNow = Math.max(0, Math.min(maxScroll, window.pageYOffset || root.scrollTop || 0));
+    if (Math.abs(driveSpeed) > 0 && Math.abs(yNow - lastProgrammaticY) <= 3 && (performance.now() - lastProgrammaticMs) < 120){
+      lastWheelCamY = yNow;
+      scrollDirAccum = 0;
+      return;
+    }
+    var dWheel = yNow - lastWheelCamY;
+    lastWheelCamY = yNow;
+    if (!keys.up && !keys.down && dWheel !== 0){
+      if ((dWheel > 0 && scrollDirAccum < 0) || (dWheel < 0 && scrollDirAccum > 0)){
+        scrollDirAccum = 0;
+      }
+      scrollDirAccum += dWheel;
+      if (scrollDirAccum > 16){
+        setCarFacing("front");
+        scrollDirAccum = 0;
+      } else if (scrollDirAccum < -16){
+        setCarFacing("rear");
+        scrollDirAccum = 0;
+      }
+    }
+    if (Math.abs(yNow - camY) > 4){
+      driveSpeed = 0;
+    }
+    targetScroll = yNow;
+    if (reduceMq.matches && Math.abs(driveSpeed) === 0){
+      camY = targetScroll;
+      vel = 0;
+      effSpeed = 0;
+      updateRoadTrack();
+      renderCanvas(performance.now());
+    } else {
+      kick();
+    }
   }
 
   function goTo(i){
     if (!active) return;
     i = Math.max(0, Math.min(stops.length - 1, i));
-    targetPos = i;
-    traveled = i !== startIndex;
-    clearTimeout(snapTimer);
-    if (reduceMq.matches){
-      pos = targetPos;
-      vel = 0;
-      updateSlabs();
-      renderCanvas(performance.now());
-      return;
-    }
-    kick();
+    driveSpeed = 0;
+    keys.up = keys.down = false;
+    var y = stops[i] ? stops[i].scrollTarget : 0;
+    if (y > camY + 6) setCarFacing("front");
+    else if (y < camY - 6) setCarFacing("rear");
+    scrollDirAccum = 0;
+    window.scrollTo({ top: y, behavior: reduceMq.matches ? "auto" : "smooth" });
   }
 
   function closestPanel(node){
@@ -7992,109 +8786,79 @@ void main(){
     return node.closest("#main > section");
   }
 
-  /* ---------- input handlers ---------- */
-  function onWheel(e){
-    if (!active) return;
-    var dx = e.deltaX || 0, dy = e.deltaY || 0;
-    if (!dx && !dy) return;
-    var horizontal = Math.abs(dx) > Math.abs(dy);
-    var panel = closestPanel(e.target);
-    if (panel && panel.getAttribute("data-road-state") === "active" && !horizontal){
-      var room = panel.scrollHeight - panel.clientHeight;
-      if (room > 4){
-        if (dy > 0 && panel.scrollTop < room - 2) return;
-        if (dy < 0 && panel.scrollTop > 2) return;
-      }
-    }
-    if (e.cancelable) e.preventDefault();
-    var unit = e.deltaMode === 1 ? 22 : (e.deltaMode === 2 ? H : 1);
-    var raw = (horizontal ? dx : dy) * unit;
-    setTargetPos(targetPos + raw / 440);
-    traveled = true;
-    clearTimeout(snapTimer);
-    kick();
-    snapTimer = setTimeout(function(){
-      if (active) goTo(idxFromPos(targetPos));
-    }, 260);
+  function mapDriveKey(e){
+    var k = e.key;
+    var c = e.code;
+    if (k === "ArrowUp" || c === "KeyW" || k === "w" || k === "W") return "up";
+    if (k === "ArrowDown" || c === "KeyS" || k === "s" || k === "S") return "down";
+    if (k === "ArrowLeft" || c === "KeyA" || k === "a" || k === "A") return "left";
+    if (k === "ArrowRight" || c === "KeyD" || k === "d" || k === "D") return "right";
+    return null;
   }
 
-  function onTouchStart(e){
-    if (!active || e.touches.length !== 1) return;
-    var t = e.touches[0];
-    touch = {
-      sx: t.clientX, sy: t.clientY, startPos: pos, axis: null,
-      panel: closestPanel(e.target),
-      ly: t.clientY, lx: t.clientX, lt: Date.now(), v: 0, handledInner: false
-    };
-    clearTimeout(snapTimer);
-  }
-
-  function onTouchMove(e){
-    if (!active || !touch || e.touches.length !== 1) return;
-    var t = e.touches[0];
-    var dx = t.clientX - touch.sx;
-    var dy = t.clientY - touch.sy;
-    if (!touch.axis){
-      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-      touch.axis = Math.abs(dx) > Math.abs(dy) * 1.15 ? "x" : "y";
-      if (touch.axis === "y" && touch.panel && touch.panel.getAttribute("data-road-state") === "active"){
-        var room = touch.panel.scrollHeight - touch.panel.clientHeight;
-        if (room > 4){
-          if (dy < 0 && touch.panel.scrollTop < room - 2){ touch.handledInner = true; return; }
-          if (dy > 0 && touch.panel.scrollTop > 2){ touch.handledInner = true; return; }
-        }
-      }
-    }
-    if (touch.handledInner) return;
-    if (e.cancelable) e.preventDefault();
-    var delta = touch.axis === "x" ? -dx : -dy;
-    setTargetPos(touch.startPos + delta / 220);
-    pos = targetPos;
-    vel = 0;
-    traveled = true;
-    updateSlabs();
-    renderCanvas(performance.now());
-    var now = Date.now();
-    var moveDelta = touch.axis === "x" ? (t.clientX - touch.lx) : (t.clientY - touch.ly);
-    touch.v = -moveDelta / Math.max(1, now - touch.lt);
-    touch.lx = t.clientX;
-    touch.ly = t.clientY;
-    touch.lt = now;
-  }
-
-  function onTouchEnd(){
-    if (!touch) return;
-    if (!touch.handledInner && touch.axis){
-      var projected = pos + (touch.v || 0) * 1.35;
-      goTo(idxFromPos(projected));
-    }
-    touch = null;
-  }
-
+  /* ---------- keyboard driving, Escape & smooth #anchor routing ---------- */
   function onKey(e){
     if (!active) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    var tag = e.target && e.target.tagName;
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    var t = e.target;
+    var isInput = t && typeof t.closest === "function" && t.closest('input, textarea, select, [contenteditable="true"], #skillsCarousel, .skills-nav, .skills-dot');
     if (e.key === "Escape"){
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
       if (document.body.classList.contains("menu-open")) return;
       if (e.cancelable) e.preventDefault();
       exit();
       return;
     }
-    if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown"){
-      if (e.cancelable) e.preventDefault();
-      goTo(idxFromPos(targetPos) + 1);
-    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp"){
-      if (e.cancelable) e.preventDefault();
-      goTo(idxFromPos(targetPos) - 1);
-    } else if (e.key === "Home"){
-      if (e.cancelable) e.preventDefault();
-      goTo(0);
-    } else if (e.key === "End"){
-      if (e.cancelable) e.preventDefault();
-      goTo(stops.length - 1);
+    if (isInput || document.body.classList.contains("menu-open")) return;
+    var dir = mapDriveKey(e);
+    if (!dir) return;
+    if (e.cancelable && (e.key.indexOf("Arrow") === 0 || dir)){
+      e.preventDefault();
     }
+    if (e.repeat) return;
+    keys[dir] = true;
+    if (dir === "up") setCarFacing("front");
+    else if (dir === "down") setCarFacing("rear");
+    hideDriveHint();
+    kick();
+  }
+
+  function onKeyUp(e){
+    if (!active) return;
+    var dir = mapDriveKey(e);
+    if (!dir) return;
+    keys[dir] = false;
+    if (keys.up && !keys.down) setCarFacing("front");
+    else if (keys.down && !keys.up) setCarFacing("rear");
+    kick();
+  }
+
+  if (drivePad){
+    drivePad.querySelectorAll("[data-drive]").forEach(function(btn){
+      var dir = btn.getAttribute("data-drive");
+      if (!dir) return;
+      var hold = function(e){
+        if (!active) return;
+        e.preventDefault();
+        keys[dir] = true;
+        if (dir === "up") setCarFacing("front");
+        else if (dir === "down") setCarFacing("rear");
+        btn.classList.add("is-held");
+        hideDriveHint();
+        kick();
+      };
+      var release = function(){
+        keys[dir] = false;
+        btn.classList.remove("is-held");
+        if (keys.up && !keys.down) setCarFacing("front");
+        else if (keys.down && !keys.up) setCarFacing("rear");
+        if (active) kick();
+      };
+      btn.addEventListener("pointerdown", hold);
+      btn.addEventListener("pointerup", release);
+      btn.addEventListener("pointercancel", release);
+      btn.addEventListener("pointerleave", release);
+    });
   }
 
   function onDocClick(e){
@@ -8102,7 +8866,12 @@ void main(){
     var a = e.target && typeof e.target.closest === "function" ? e.target.closest('a[href^="#"]') : null;
     if (!a) return;
     var href = a.getAttribute("href");
-    if (!href || href.length < 2) return;
+    if (!href) return;
+    if (href === "#top" || href === "#"){
+      e.preventDefault();
+      goTo(0);
+      return;
+    }
     var target = null;
     try { target = document.querySelector(href); } catch (err) { return; }
     var i = -1;
@@ -8112,20 +8881,49 @@ void main(){
     goTo(i);
   }
 
-  function onFocusIn(e){
+  function ensureFocusVisibleOnRoad(e){
     if (!active) return;
     var panel = closestPanel(e.target);
-    if (!panel) return;
-    var i = sections.indexOf(panel);
-    if (i > -1 && i !== activeIndex) goTo(i);
+    if (!panel || typeof e.target.closest !== "function") return;
+    if (e.target.closest("#roadHud")) return;
+    var yEl = offsetTopWithin(e.target, roadTrack);
+    var uEl = yEl - (camY + startLead);
+    var sy = perspY + ((anchorY - perspY) + uEl * cosT) * (persp / Math.max(80, persp - uEl * sinT));
+    if (sy < horizonY + 36 || sy > H - 110){
+      var idealU = uAtScreen(horizonY + Math.round((anchorY - horizonY) * 0.42));
+      var target = Math.max(0, Math.min(maxScroll, Math.round(yEl - startLead - idealU)));
+      window.scrollTo({ top: target, behavior: reduceMq.matches ? "auto" : "smooth" });
+    }
   }
 
   function onResize(){
     if (!active) return;
+    var oldMax = maxScroll;
+    var ratio = oldMax > 0 ? (window.pageYOffset || root.scrollTop || 0) / oldMax : 0;
     measure();
-    updateSlabs();
+    syncTrackMetrics();
+    if (oldMax > 0 && maxScroll !== oldMax){
+      var nextY = Math.round(ratio * maxScroll);
+      window.scrollTo(0, nextY);
+      camY = targetScroll = nextY;
+    }
+    updateRoadTrack();
     renderCanvas(performance.now());
   }
+
+  function onMetricsDirty(){
+    if (!active) return;
+    clearTimeout(metricsTimer);
+    metricsTimer = setTimeout(function(){
+      if (!active) return;
+      syncTrackMetrics();
+      updateRoadTrack();
+    }, 60);
+  }
+
+  var trackObserver = typeof ResizeObserver === "function"
+    ? new ResizeObserver(function(){ if (active) onMetricsDirty(); })
+    : null;
 
   function pickRandomTheme(){
     var idx = Math.floor(Math.random() * THEMES.length);
@@ -8138,19 +8936,21 @@ void main(){
     if (envTagEl) envTagEl.textContent = currentTheme.label;
   }
 
-  function pageIndex(){
-    var line = startY + Math.min(180, window.innerHeight * 0.35);
+  function normalPositionInfo(yNow){
+    var line = yNow + Math.min(180, window.innerHeight * 0.35);
     var best = 0;
     sections.forEach(function(sec, i){ if (sec.offsetTop <= line) best = i; });
-    return best;
+    var sec = sections[best];
+    var h = Math.max(1, sec.offsetHeight || 1);
+    var frac = Math.min(Math.max((line - sec.offsetTop) / h, 0), 0.92);
+    return { index: best, frac: frac };
   }
 
   function enter(){
     if (active || root.classList.contains("road-leaving")) return;
     startY = window.pageYOffset || root.scrollTop || 0;
-    startIndex = pageIndex();
-    traveled = false;
-    skillsFiredThisStop = false;
+    var info = normalPositionInfo(startY);
+    skillsTriggeredOnRoad = false;
     active = true;
 
     pickRandomTheme();
@@ -8167,26 +8967,51 @@ void main(){
     root.classList.add("road-mode");
     road.hidden = false;
     hud.hidden = false;
-    stops.forEach(function(st){ st.el.scrollTop = 0; });
-    measure();
+    roadSpacer.hidden = false;
+    if (roadCar) roadCar.hidden = false;
+    if (drivePad) drivePad.hidden = false;
 
-    pos = targetPos = startIndex;
+    driveSpeed = effSpeed = steerPos = steerVel = lanePx = rollDeg = wheelPhase = 0;
+    clearDriveKeys();
+    lastFrameMs = performance.now();
+
+    measure();
+    syncTrackMetrics();
+
+    var startPos = 0;
+    if (startY > 40 && stops[info.index]){
+      var st = stops[info.index];
+      var nextTarget = info.index + 1 < stops.length ? stops[info.index + 1].scrollTarget : maxScroll;
+      startPos = Math.round(st.scrollTarget + info.frac * Math.max(0, nextTarget - st.scrollTarget));
+      startPos = Math.max(0, Math.min(maxScroll, startPos));
+    }
+
+    window.scrollTo(0, startPos);
+    camY = targetScroll = startPos;
+    lastProgrammaticY = startPos;
+    lastProgrammaticMs = performance.now();
     vel = 0;
-    setActive(startIndex);
-    updateSlabs();
+    activeIndex = -1;
+    setCarFacing(startPos >= maxScroll - 4 && maxScroll > 20 ? "rear" : "front", true);
+    scrollDirAccum = 0;
+    lastWheelCamY = startPos;
+    updateRoadTrack();
     renderCanvas(performance.now());
+    showDriveHint();
+
+    if (trackObserver) trackObserver.observe(roadTrack);
 
     toggle.setAttribute("aria-pressed", "true");
     toggle.setAttribute("aria-label", "Exit Page Road mode");
     toggle.setAttribute("title", "Leave Page Road mode");
 
-    document.addEventListener("wheel", onWheel, {passive:false});
+    window.addEventListener("scroll", onGlobalScroll, {passive:true});
     document.addEventListener("keydown", onKey);
-    document.addEventListener("touchstart", onTouchStart, {passive:true});
-    document.addEventListener("touchmove", onTouchMove, {passive:false});
-    document.addEventListener("touchend", onTouchEnd, {passive:true});
-    document.addEventListener("touchcancel", onTouchEnd, {passive:true});
+    document.addEventListener("keyup", onKeyUp);
+    window.addEventListener("blur", clearDriveKeys);
     document.addEventListener("click", onDocClick, true);
+    document.addEventListener("focusin", ensureFocusVisibleOnRoad);
+    window.addEventListener("road-metrics-dirty", onMetricsDirty);
 
     kick();
 
@@ -8197,55 +9022,86 @@ void main(){
         try { hud.focus({preventScroll:true}); } catch (err) { hud.focus(); }
       }
       window.dispatchEvent(new Event("resize"));
-    }, reduceMq.matches ? 0 : 420);
-  }
-
-  function restoreScroll(destIndex){
-    var y = startY;
-    var target = typeof destIndex === "number" ? stops[destIndex] : null;
-    if (traveled && target){
-      var rect = target.el.getBoundingClientRect();
-      y = rect.top + (window.pageYOffset || 0);
-      if (destIndex > 0) y = Math.max(0, y - 96);
-    }
-    root.classList.add("road-restoring");
-    window.scrollTo(0, Math.max(0, y));
-    setTimeout(function(){ root.classList.remove("road-restoring"); }, 120);
+    }, reduceMq.matches ? 0 : 320);
   }
 
   function exit(){
     if (!active) return;
-    active = false;
-    skillsFiredThisStop = false;
-    clearTimeout(snapTimer);
-    if (rafId){ cancelAnimationFrame(rafId); rafId = 0; }
-    touch = null;
+    var exitIdx = activeIndex >= 0 ? activeIndex : 0;
+    var exitCam = camY;
+    var exitMax = maxScroll;
+    var exitStop = stops[exitIdx];
+    var span = exitStop
+      ? Math.max(1, (exitIdx + 1 < stops.length ? stops[exitIdx + 1].scrollTarget : exitMax) - exitStop.scrollTarget)
+      : 1;
+    var frac = exitStop ? Math.min(Math.max((exitCam - exitStop.scrollTarget) / span, 0), 0.9) : 0;
 
-    document.removeEventListener("wheel", onWheel, {passive:false});
+    active = false;
+    skillsTriggeredOnRoad = false;
+    clearDriveKeys();
+    hideDriveHint();
+    driveSpeed = effSpeed = steerPos = steerVel = lanePx = rollDeg = 0;
+    scrollDirAccum = lastWheelCamY = 0;
+    if (flipTimer){ clearTimeout(flipTimer); flipTimer = 0; }
+    clearTimeout(metricsTimer);
+    if (rafId){ cancelAnimationFrame(rafId); rafId = 0; }
+    if (trackObserver) trackObserver.disconnect();
+
+    window.removeEventListener("scroll", onGlobalScroll, {passive:true});
     document.removeEventListener("keydown", onKey);
-    document.removeEventListener("touchstart", onTouchStart, {passive:true});
-    document.removeEventListener("touchmove", onTouchMove, {passive:false});
-    document.removeEventListener("touchend", onTouchEnd, {passive:true});
-    document.removeEventListener("touchcancel", onTouchEnd, {passive:true});
+    document.removeEventListener("keyup", onKeyUp);
+    window.removeEventListener("blur", clearDriveKeys);
     document.removeEventListener("click", onDocClick, true);
+    document.removeEventListener("focusin", ensureFocusVisibleOnRoad);
+    window.removeEventListener("road-metrics-dirty", onMetricsDirty);
 
     root.classList.add("road-leaving");
-    var destination = idxFromPos(targetPos);
 
     var done = function(){
       root.classList.remove("road-mode", "road-leaving");
       road.hidden = true;
       hud.hidden = true;
+      roadSpacer.hidden = true;
+      roadSpacer.style.height = "";
+      if (roadCar){
+        roadCar.hidden = true;
+        setCarFacing("front", true);
+        roadCar.classList.remove("is-accel", "is-braking", "is-moving", "is-flipping");
+        roadCar.style.removeProperty("--wheel-front");
+        roadCar.style.removeProperty("--wheel-rear");
+        roadCar.style.removeProperty("--exhaust-alpha");
+      }
+      if (carChassis){
+        carChassis.style.removeProperty("--car-bounce");
+        carChassis.style.removeProperty("--car-roll");
+        carChassis.style.removeProperty("--car-squat");
+      }
+      if (driveHint) driveHint.hidden = true;
+      if (drivePad) drivePad.hidden = true;
+      if (stateBadgeEl) stateBadgeEl.textContent = "";
+      roadStage.classList.remove("is-at-start", "is-at-finish");
+      roadTrack.style.transform = "";
+      root.style.removeProperty("--road-horizon-y");
+      root.style.removeProperty("--road-clip-top");
+      root.style.removeProperty("--road-deck-w");
+      root.style.removeProperty("--road-persp");
+      root.style.removeProperty("--road-persp-x");
+      root.style.removeProperty("--road-persp-y");
       stops.forEach(function(st){
-        st.el.scrollTop = 0;
-        st.el.style.transform = "";
-        st.el.style.opacity = "";
-        st.el.style.visibility = "";
-        st.el.style.pointerEvents = "";
-        st.el.style.zIndex = "";
         st.el.removeAttribute("data-road-state");
       });
-      restoreScroll(destination);
+
+      var yBack = 0;
+      if (exitCam > 24 && exitStop){
+        var rect = exitStop.el.getBoundingClientRect();
+        var topNormal = rect.top + (window.pageYOffset || 0);
+        if (exitIdx > 0) topNormal = Math.max(0, topNormal - 84);
+        yBack = Math.round(topNormal + frac * Math.min(exitStop.el.offsetHeight || 0, 520));
+      }
+      root.classList.add("road-restoring");
+      window.scrollTo(0, Math.max(0, yBack));
+      setTimeout(function(){ root.classList.remove("road-restoring"); }, 120);
+
       toggle.setAttribute("aria-pressed", "false");
       toggle.setAttribute("aria-label", "Enter Page Road mode");
       toggle.setAttribute("title", "Enter Page Road mode");
@@ -8258,13 +9114,14 @@ void main(){
   }
 
   toggle.addEventListener("click", function(){ active ? exit() : enter(); });
-  if (prevBtn) prevBtn.addEventListener("click", function(){ goTo(idxFromPos(targetPos) - 1); });
-  if (nextBtn) nextBtn.addEventListener("click", function(){ goTo(idxFromPos(targetPos) + 1); });
+  if (prevBtn) prevBtn.addEventListener("click", function(){ goTo((activeIndex >= 0 ? activeIndex : 0) - 1); });
+  if (nextBtn) nextBtn.addEventListener("click", function(){ goTo((activeIndex >= 0 ? activeIndex : 0) + 1); });
   if (exitBtn) exitBtn.addEventListener("click", exit);
   window.addEventListener("resize", onResize, {passive:true});
-  document.addEventListener("focusin", onFocusIn);
+  window.addEventListener("load", function(){ if (active) onResize(); }, {passive:true});
   document.addEventListener("visibilitychange", function(){
-    if (active && !document.hidden) kick();
+    if (document.hidden){ clearDriveKeys(); return; }
+    if (active){ lastFrameMs = performance.now(); kick(); }
   });
 })();
 </script>
