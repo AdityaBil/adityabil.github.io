@@ -25,7 +25,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Aditya Bilgaiyan · Machine Learning Engineer">
 <meta property="og:description" content="Financial ML, deep learning and LLMs. Building intelligent systems from data to deployment.">
-<meta property="og:image" content="aditya_portrait.jpg">
+<meta property="og:image" content="aditya_heritage.jpg">
 <link rel="canonical" href="https://adityabil.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308090A'/%3E%3Cpath d='M9 23 16 9l7 14' fill='none' stroke='%23C8F169' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -285,32 +285,40 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
 .hero__note .sep{opacity:.4}
 .hero__figure{position:relative;justify-self:end;width:min(100%,490px);padding-bottom:18px;animation:heroFigureIn .85s var(--ease-out) .14s backwards}
 .hero__gallery{
-  position:relative;display:grid;grid-template-columns:1.18fr .86fr;gap:12px;align-items:stretch;
+  position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start;
 }
-.hero__gallery::before{
-  content:"";position:absolute;inset:-12px calc(42% + 6px) 22px -12px;border:1px solid var(--line);
+.hero__primary{
+  position:relative;grid-column:6 / 13;grid-row:1;margin-top:46%;min-width:0;
+}
+.hero__primary::before{
+  content:"";position:absolute;inset:-12px;z-index:1;border:1px solid var(--line);
   border-radius:220px 220px 20px 20px;pointer-events:none;
   animation:heroFrameIn .9s var(--ease-out) .24s backwards;
   transition:transform .55s var(--ease-out),border-color .4s;
 }
-.hero__gallery:hover::before{transform:translate(-4px,-4px);border-color:rgba(var(--accent-rgb),.24)}
-.hero__stack{display:flex;flex-direction:column;gap:12px;padding-top:20px;min-width:0}
+.hero__gallery:hover .hero__primary::before{transform:translate(-4px,-4px);border-color:rgba(var(--accent-rgb),.24)}
 .portrait{
   position:relative;overflow:hidden;
   border-radius:16px;border:1px solid var(--line-2);background:var(--ink-3);
   box-shadow:0 20px 44px -26px rgba(0,0,0,.9);
   transition:border-color .4s,transform .55s var(--ease-out),box-shadow .45s,opacity .4s;
 }
-.portrait--main{height:100%;min-height:320px;border-radius:210px 210px 18px 18px}
-.portrait--heritage{aspect-ratio:5/6;--rot:-1.2deg;transform:rotate(var(--rot));animation:heroCardIn .8s var(--ease-out) .22s backwards}
-.portrait--desk{aspect-ratio:5/6;--rot:1.4deg;transform:rotate(var(--rot));animation:heroCardIn .8s var(--ease-out) .30s backwards}
+.portrait--heritage{
+  z-index:2;aspect-ratio:3/4.15;min-height:280px;border-radius:210px 210px 18px 18px;
+  animation:heroCardIn .8s var(--ease-out) .30s backwards;
+  box-shadow:0 26px 54px -20px rgba(0,0,0,.95);
+}
+.portrait--desk{
+  grid-column:1 / 9;grid-row:1;min-width:0;z-index:1;
+  aspect-ratio:4/5;--rot:-1.1deg;transform:rotate(var(--rot));animation:heroCardIn .8s var(--ease-out) .20s backwards;
+}
 .portrait:not(.is-loaded){
   background:linear-gradient(110deg,var(--ink-3) 30%,rgba(var(--fg-rgb),.055) 48%,var(--ink-3) 66%);
   background-size:200% 100%;
   animation:shimmer 1.6s ease-in-out infinite;
 }
 @media (hover:hover) and (pointer:fine){
-  .hero__gallery:hover .portrait:not(:hover){opacity:.84}
+  .hero__gallery:has(.portrait:hover) .portrait:not(:hover) img{opacity:.80}
 }
 .portrait:hover{
   z-index:3;transform:translateY(-4px) rotate(0deg);
@@ -333,8 +341,8 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
   transition:transform .45s var(--ease-out),border-color .35s,box-shadow .45s;
 }
 .hero__tag--lead{position:absolute;left:-24px;bottom:26px;z-index:4;padding:11px 15px;gap:12px}
-.hero__tag--top{position:absolute;right:-8px;top:-10px;z-index:4;animation-delay:.48s}
-.hero__tag--life{position:absolute;left:-24px;top:44px;z-index:4;max-width:248px;animation-delay:.54s}
+.hero__tag--top{position:absolute;right:-8px;top:24px;z-index:4;animation-delay:.48s}
+.hero__tag--life{position:absolute;left:-18px;top:-16px;z-index:4;max-width:288px;animation-delay:.54s}
 .hero__tag--math{position:absolute;right:-12px;bottom:-18px;z-index:4;max-width:256px;animation-delay:.60s}
 .hero__gallery:hover .hero__tag--lead,.hero__tag:hover{
   transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.38);box-shadow:0 24px 44px -20px rgba(0,0,0,.95);
@@ -1423,11 +1431,11 @@ html.road-mode .skill-card__chips{max-height:none;overflow:visible}
 }
 @media (max-width:760px){
   .work-grid{grid-template-columns:1fr}
-  .hero__tag--lead{left:-4px;bottom:24px}
-  .hero__tag--top{right:0;top:-10px}
-  .hero__tag--life{left:-4px;top:24px;max-width:210px}
-  .hero__tag--math{right:0;bottom:-18px;max-width:230px}
-  .hero__gallery::before{inset:-8px calc(42% + 4px) 14px -8px}
+  .hero__tag--lead{left:-4px;bottom:20px}
+  .hero__tag--top{right:0;top:16px}
+  .hero__tag--life{left:-4px;top:-14px;max-width:268px}
+  .hero__tag--math{right:0;bottom:-18px;max-width:236px}
+  .hero__primary::before{inset:-8px}
   .hero__stat{padding-inline:14px}
   .featured,.card--wide{border-radius:18px}
   .card h3{font-size:1.7rem}
@@ -1465,16 +1473,15 @@ html.road-mode .skill-card__chips{max-height:none;overflow:visible}
   .hero__stat .v{font-size:1.85rem}
   .hero__note{gap:6px;font-size:.58rem}
   .hero__figure{padding-bottom:32px}
-  .hero__gallery{gap:8px}
-  .hero__stack{gap:8px;padding-top:14px}
-  .portrait--main{min-height:240px}
+  .hero__primary{margin-top:44%}
+  .portrait--heritage{min-height:220px}
   .hero__tag{padding:8px 11px;gap:8px}
   .hero__tag strong{font-size:.66rem}
   .hero__tag .sq{width:22px;height:22px;font-size:.54rem}
-  .hero__tag--lead{left:-2px;bottom:28px;max-width:170px;padding:8px 10px}
-  .hero__tag--top{right:0;top:-10px}
-  .hero__tag--life{left:-2px;top:32px;max-width:222px}
-  .hero__tag--math{right:0;bottom:-28px;max-width:215px}
+  .hero__tag--lead{left:-2px;bottom:24px;max-width:176px;padding:8px 10px}
+  .hero__tag--top{right:0;top:38px}
+  .hero__tag--life{left:-2px;top:-16px;max-width:244px}
+  .hero__tag--math{right:0;bottom:-28px;max-width:218px}
   .btn{width:100%;justify-content:center}
   .hero__acts{gap:8px}
   .clink .l{width:70px}
@@ -1539,6 +1546,7 @@ html[data-theme="light"] .hero__grid{opacity:.38}
 html[data-theme="light"] .hero__field canvas{mix-blend-mode:normal;opacity:1;filter:none}
 html[data-theme="light"] .portrait::after{background:linear-gradient(180deg,transparent 54%,rgba(24,20,12,.5))}
 html[data-theme="light"] .portrait{box-shadow:0 20px 40px -26px rgba(96,76,32,.42)}
+html[data-theme="light"] .portrait--heritage{box-shadow:0 24px 48px -22px rgba(60,46,18,.48)}
 html[data-theme="light"] .portrait:hover{box-shadow:0 26px 46px -24px rgba(96,76,32,.46)}
 html[data-theme="light"] .hero__tag{box-shadow:0 18px 34px -22px rgba(96,76,32,.42)}
 html[data-theme="light"] .hero__tag:hover,
@@ -2944,15 +2952,12 @@ body.menu-open .ben-cursor{opacity:0!important}
 
       <div class="hero__figure">
         <div class="hero__gallery">
-          <div class="portrait portrait--main">
-            <img src="aditya_portrait.jpg" width="1080" height="1350" alt="Portrait of Aditya Bilgaiyan in a sunlit Jaipur corridor" fetchpriority="high" decoding="async">
+          <div class="portrait portrait--desk">
+            <img src="aditya_desk.jpg" width="820" height="1024" alt="Aditya Bilgaiyan working late at his desk with a plasma lamp and notebook" fetchpriority="high" decoding="async">
           </div>
-          <div class="hero__stack">
+          <div class="hero__primary">
             <div class="portrait portrait--heritage">
               <img src="aditya_heritage.jpg" width="764" height="1024" alt="Aditya Bilgaiyan standing beside a sandstone facade in sunlight" fetchpriority="high" decoding="async">
-            </div>
-            <div class="portrait portrait--desk">
-              <img src="aditya_desk.jpg" width="820" height="1024" alt="Aditya Bilgaiyan working late at his desk with a plasma lamp and notebook" fetchpriority="high" decoding="async">
             </div>
           </div>
           <div class="hero__tag hero__tag--lead">
