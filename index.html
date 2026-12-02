@@ -419,85 +419,12 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
 /* toolkit */
 .section--panel{background:var(--ink-2);border-block:1px solid var(--line)}
 
-/* toolkit — organized technology domains */
-.skills-hub{
+/* toolkit — technology icon palette (used inside animated skills stage) */
+#toolkit{
   --ico-react:#61DAFB;
   --ico-sql:#38BDF8;
   --ico-finml:#C8F169;
   --ico-pandas-dot:#FFCA00;
-  margin-top:clamp(22px,3vw,34px);
-}
-.domain-tabs{
-  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
-  margin-bottom:clamp(18px,2.4vw,24px);
-}
-.domain-tab{
-  display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;
-  border:1px solid var(--line);background:rgba(var(--fg-rgb),.02);
-  font-family:var(--mono);font-size:.55rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);
-  transition:border-color .28s,color .28s,background .28s,transform .25s var(--ease-out),box-shadow .28s;
-}
-.domain-tab:hover{border-color:rgba(var(--accent-rgb),.45);color:var(--paper);transform:translateY(-1px)}
-.domain-tab[aria-pressed="true"]{
-  border-color:rgba(var(--accent-rgb),.65);background:rgba(var(--accent-rgb),.12);color:var(--lime);
-  box-shadow:0 8px 20px -14px rgba(var(--accent-rgb),.55);
-}
-.domain-tab__n{color:var(--dim);font-size:.5rem}
-.domain-tab[aria-pressed="true"] .domain-tab__n{color:var(--lime)}
-
-.skills-domains{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:clamp(14px,2vw,20px);
-}
-.domain-card{
-  position:relative;isolation:isolate;display:flex;flex-direction:column;gap:16px;
-  padding:clamp(18px,2.4vw,26px);border:1px solid var(--line);border-radius:18px;
-  background:var(--ink-3);
-  transition:transform .4s var(--ease-out),border-color .35s,box-shadow .4s,background .35s;
-}
-.domain-card[hidden]{display:none}
-.domain-card--wide,
-.skills-domains.is-filtered .domain-card:not([hidden]){grid-column:1 / -1}
-.domain-card.is-filtered-in{animation:domainFadeIn .36s var(--ease-out) both}
-@keyframes domainFadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.domain-card__glow{
-  position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden;pointer-events:none;
-}
-.domain-card__glow::after{
-  content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;
-  background:radial-gradient(280px circle at var(--mx,50%) var(--my,0),rgba(var(--accent-rgb),.08),transparent 64%);
-}
-.domain-card:hover{
-  transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.28);
-  box-shadow:0 20px 44px -28px rgba(0,0,0,.85);
-}
-.domain-card:hover .domain-card__glow::after{opacity:1}
-
-.domain-card__head{
-  display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 14px;
-  padding-bottom:13px;border-bottom:1px solid var(--line);
-}
-.domain-card__eyebrow{
-  display:flex;align-items:center;gap:8px;
-  font-family:var(--mono);font-size:.53rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
-}
-.domain-card__idx{color:var(--lime)}
-.domain-card__title{
-  margin-top:4px;font-family:var(--serif);font-size:clamp(1.38rem,2vw,1.72rem);
-  line-height:1.08;letter-spacing:-.01em;color:var(--paper);
-}
-.domain-card__sub{margin-top:4px;font-size:.77rem;line-height:1.5;color:var(--muted);max-width:44ch}
-.domain-card__count{
-  flex:none;font-family:var(--mono);font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);
-  padding:4px 9px;border-radius:999px;border:1px solid rgba(var(--accent-rgb),.28);background:rgba(var(--accent-rgb),.06);
-}
-
-.domain-card__chips{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
-}
-.domain-card--wide .domain-card__chips,
-.skills-domains.is-filtered .domain-card__chips{
-  grid-template-columns:repeat(auto-fill,minmax(205px,1fr));
 }
 .skill-chip{
   position:relative;display:flex;align-items:center;gap:11px;min-width:0;
@@ -548,12 +475,6 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
   .skill-chip[data-tip]:hover::after,
   .skill-chip[data-tip]:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 }
-
-.lab__subhead{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
-  margin-bottom:12px;font-family:var(--mono);font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
-}
-.lab__subhead b{color:var(--lime);font-weight:400}
 
 /* toolkit — training console (interactive) */
 .lab{margin-top:clamp(26px,3.4vw,40px)}
@@ -1394,6 +1315,89 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
   will-change:transform;
 }
 
+/* toolkit — integrated animated skill domains & technology chips */
+.lab{margin-top:clamp(20px,2.6vw,30px)}
+.skills-stage{
+  --card-w:clamp(330px,35vw,440px);
+  --card-h:clamp(376px,31vw,408px);
+}
+.skills-stage__viewport{height:calc(var(--card-h) + 38px)}
+.skill-card__inner{padding:clamp(16px,1.8vw,22px)}
+.skill-card__badge{white-space:nowrap}
+.skill-card__body{margin-top:10px;padding-top:0}
+.skill-card__desc{margin-top:6px;font-size:.75rem;line-height:1.5;max-width:38ch}
+.skill-card__chips{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  margin-top:clamp(14px,1.8vw,20px);padding-top:0;list-style:none;
+  max-height:100%;overflow-y:auto;scrollbar-width:thin;
+}
+.skill-card__chips .skill-chip{padding:7px 9px;gap:8px;border-radius:11px;min-height:0}
+.skill-card__chips .skill-chip__icon{width:28px;height:28px;border-radius:8px}
+.skill-card__chips .skill-chip__icon svg{width:16px;height:16px}
+.skill-card__chips .skill-chip__name{font-size:.73rem;line-height:1.15}
+.skill-card__chips .skill-chip__level{font-size:.45rem;letter-spacing:.09em}
+@media (hover:hover) and (pointer:fine){
+  .skill-card__chips .skill-chip:nth-child(odd)[data-tip]::after{left:0;right:auto;transform:translateY(4px)}
+  .skill-card__chips .skill-chip:nth-child(even)[data-tip]::after{right:0;left:auto;transform:translateY(4px)}
+  .skill-card__chips .skill-chip:nth-child(odd)[data-tip]:hover::after,
+  .skill-card__chips .skill-chip:nth-child(odd)[data-tip]:focus-visible::after,
+  .skill-card__chips .skill-chip:nth-child(even)[data-tip]:hover::after,
+  .skill-card__chips .skill-chip:nth-child(even)[data-tip]:focus-visible::after{transform:translateY(0)}
+}
+.skills-stage__actions{display:flex;align-items:center;gap:12px;justify-self:end}
+.skills-view-toggle{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
+  border:1px solid var(--line-2);background:rgba(var(--bg-rgb),.55);color:var(--muted);
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;
+  transition:border-color .3s,color .3s,background .3s,transform .25s var(--ease-out);
+}
+.skills-view-toggle:hover{border-color:rgba(var(--accent-rgb),.45);color:var(--lime)}
+.skills-view-toggle[aria-pressed="true"]{border-color:rgba(var(--accent-rgb),.55);background:rgba(var(--accent-rgb),.14);color:var(--lime)}
+.skills-view-toggle:active{transform:scale(.96)}
+.skills-stage.is-grid{cursor:default}
+.skills-stage.is-grid .skills-stage__viewport{height:auto;padding:clamp(16px,2.4vw,24px)}
+.skills-stage.is-grid .skills-stage__viewport::after{display:none}
+.skills-stage.is-grid .skills-ring{
+  position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;width:100%;height:auto;transform:none;
+}
+.skills-stage.is-grid .skill-card{
+  position:static!important;width:auto!important;height:auto!important;margin:0!important;
+  transform:none!important;opacity:1!important;filter:none!important;pointer-events:auto!important;
+}
+.skills-stage.is-grid .skill-card:first-child{grid-column:1 / -1}
+.skills-stage.is-grid .skill-card:first-child .skill-card__chips{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
+.skills-stage.is-grid .skill-card__inner{min-height:100%;opacity:1;transform:none}
+.skills-stage.is-grid .skills-stage__nav,
+.skills-stage.is-grid .skills-dots,
+.skills-stage.is-grid .skills-stage__hint,
+.skills-stage.is-grid .skills-stage__count{display:none}
+.skills-stage.is-grid .skills-stage__bar{display:flex;justify-content:space-between;align-items:center}
+.skills-stage.is-grid .skills-stage__bar::before{
+  content:"07 DOMAINS · ALL 34 TECHNOLOGIES";
+  font-family:var(--mono);font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);
+}
+html.road-mode .skills-stage{
+  --card-w:clamp(310px,34vw,430px);
+  --card-h:clamp(246px,21vw,264px);
+}
+html.road-mode .skills-stage__viewport{height:calc(var(--card-h) + 10px)}
+html.road-mode .skill-card__inner{padding:11px 15px}
+html.road-mode .skill-card__top{font-size:.5rem}
+html.road-mode .skill-card__body{margin-top:4px}
+html.road-mode .skill-card__title{font-size:clamp(1.1rem,1.4vw,1.28rem)}
+html.road-mode .skill-card__desc{margin-top:2px;font-size:.67rem;line-height:1.32}
+html.road-mode .skill-card__chips{margin-top:7px;gap:5px}
+html.road-mode .skill-card__chips .skill-chip{padding:4px 7px;gap:6px;border-radius:9px}
+html.road-mode .skill-card__chips .skill-chip__icon{width:22px;height:22px;flex:0 0 22px;border-radius:6px}
+html.road-mode .skill-card__chips .skill-chip__icon svg{width:13px;height:13px}
+html.road-mode .skill-card__chips .skill-chip__name{font-size:.66rem}
+html.road-mode .skill-card__chips .skill-chip__level{font-size:.4rem}
+html.road-mode .skills-stage__bar{padding:6px 14px}
+html.road-mode .skills-nav{width:32px;height:32px}
+html.road-mode .lab__drawer>.skills-reveal{padding-top:10px}
+html.road-mode .lab__drawer{transition:grid-template-rows .5s var(--ease-out),opacity .32s var(--ease-out),visibility .5s}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -1404,6 +1408,7 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
   .creative__ink{display:none!important}
   .unlock.is-wrong .unlock__field{animation:none!important}
   .exp-field{transition:none}
+  .lab__drawer,.lab__drawer.is-open{transition:none!important}
 }
 
 /* responsive */
@@ -1417,7 +1422,6 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
   .js .lab__console{grid-template-columns:1fr}
   .lab__viz{min-height:216px}
   .work-grid{grid-template-columns:1fr}
-  .skills-domains{grid-template-columns:1fr}
   .panels{grid-template-columns:1fr}
   .beyond-grid{grid-template-columns:1fr}
   .contact__grid{grid-template-columns:1fr}
@@ -1427,6 +1431,9 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
   .menu-toggle{display:grid}
   .tli{grid-template-columns:1fr;gap:10px}
   .tli__when{padding-top:0}
+  .skills-stage{--card-w:clamp(300px,64vw,400px);--card-h:clamp(396px,56vw,430px);border-radius:22px}
+  .skills-stage__viewport{height:calc(var(--card-h) + 34px)}
+  html.road-mode .skills-stage{--card-w:clamp(284px,64vw,380px);--card-h:clamp(346px,50vw,376px)}
 }
 @media (max-width:760px){
   .work-grid{grid-template-columns:1fr}
@@ -1442,6 +1449,19 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
   .credicoach-card__viz{flex-direction:column;align-items:flex-start}
   .credicoach-card__kpi{text-align:left}
   .cert-grid{grid-template-columns:1fr}
+  .skills-stage.is-grid .skills-ring{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .skills-stage{--card-w:min(84vw,340px);--card-h:clamp(392px,104vw,430px);border-radius:20px}
+  .skills-stage__viewport{height:calc(var(--card-h) + 28px)}
+  .skill-card__chips{grid-template-columns:1fr;gap:6px}
+  .skill-card__chips .skill-chip{padding:6px 8px}
+  .skill-card__chips .skill-chip:nth-child(n)[data-tip]::after{left:0;right:auto}
+  .skills-stage__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+  .skills-dots{order:3;flex-basis:100%;justify-content:center}
+  .skills-stage__actions{margin-left:auto}
+  .skills-stage__hint{display:none}
+  .skills-stage.is-grid .skills-stage__bar::before{font-size:.48rem}
 }
 @media (max-width:560px){
   .dash__sources,.dash__body,.aurelius-stages{grid-template-columns:1fr}
@@ -1481,9 +1501,6 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad)}
   .unlock__btn{width:100%}
   .toast{left:var(--pad);right:var(--pad);justify-content:center}
   .footer__in{font-size:.54rem}
-  .domain-card__chips,.domain-card--wide .domain-card__chips,.skills-domains.is-filtered .domain-card__chips{grid-template-columns:1fr}
-  .domain-tabs{gap:6px}
-  .domain-tab{padding:6px 10px;font-size:.5rem}
   .cert-card__foot{flex-direction:column;align-items:flex-start}
 }
 /* ==========================================================================
@@ -1605,23 +1622,16 @@ html[data-theme="light"] .js .lab__console{
     var(--ink-3);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 30px 60px -44px rgba(94,74,32,.4);
 }
-html[data-theme="light"] .skills-hub{
+html[data-theme="light"] #toolkit{
   --ico-react:#087EA4;
   --ico-sql:#0284C7;
   --ico-finml:#4C7010;
   --ico-pandas-dot:#D97706;
 }
-html[data-theme="light"] .domain-card{
-  background:
-    linear-gradient(155deg,rgba(255,255,255,.72),transparent 48%),
-    var(--ink-3);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 18px 36px -30px rgba(96,76,32,.42);
-}
-html[data-theme="light"] .domain-card:hover{
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 22px 44px -28px rgba(96,76,32,.45);
-}
 html[data-theme="light"] .skill-chip{background:rgba(255,255,255,.65)}
 html[data-theme="light"] .skill-chip__icon{background:rgba(26,25,19,.045)}
+html[data-theme="light"] .skills-view-toggle{background:rgba(255,255,255,.65)}
+html[data-theme="light"] .skills-view-toggle[aria-pressed="true"]{background:rgba(var(--accent-rgb),.2)}
 html[data-theme="light"] .lab__viz{box-shadow:0 22px 44px -30px rgba(60,48,20,.5)}
 html[data-theme="light"] .skills-stage{
   background:
@@ -1733,11 +1743,11 @@ html[data-theme="light"] .unlock.is-wrong input{border-color:rgba(184,70,47,.7)}
 }
 .lamp.is-pulling .lamp__string{transition:none}
 .lamp__tip{
-  position:absolute;right:calc(100% + 8px);top:9px;white-space:nowrap;pointer-events:none;
+  position:absolute;top:calc(100% + 8px);right:0;white-space:nowrap;pointer-events:none;
   padding:6px 9px;border-radius:6px;border:1px solid var(--line-2);
   background:rgba(var(--glass-rgb),.94);color:var(--paper);
   font-family:var(--mono);font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;
-  opacity:0;transform:translateX(4px);transition:opacity .25s,transform .25s;
+  opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s;
   box-shadow:0 10px 22px -16px rgba(0,0,0,.55);
 }
 .lamp:hover .lamp__tip,.lamp:focus-visible .lamp__tip{opacity:1;transform:none}
@@ -2987,264 +2997,11 @@ body.menu-open .ben-cursor{opacity:0!important}
           <h2 class="display" id="toolkit-title">The stack behind <em>the systems.</em></h2>
         </div>
         <div class="reveal" style="--d:80ms">
-          <p class="copy" style="max-width:44ch">Organized across seven technology domains, from neural architectures and data pipelines to web interfaces, cloud infrastructure, and developer tools.</p>
-        </div>
-      </div>
-
-      <div class="skills-hub reveal" id="skillsHub">
-        <div class="domain-tabs" role="group" aria-label="Filter skills by technology domain">
-          <button class="domain-tab" type="button" data-domain-filter="all" aria-pressed="true"><span class="domain-tab__n">All</span><span>07 Domains</span></button>
-          <button class="domain-tab" type="button" data-domain-filter="ml" aria-pressed="false"><span class="domain-tab__n">01</span><span>Machine Learning</span></button>
-          <button class="domain-tab" type="button" data-domain-filter="languages" aria-pressed="false"><span class="domain-tab__n">02</span><span>Programming Languages</span></button>
-          <button class="domain-tab" type="button" data-domain-filter="web" aria-pressed="false"><span class="domain-tab__n">03</span><span>Web Development</span></button>
-          <button class="domain-tab" type="button" data-domain-filter="data" aria-pressed="false"><span class="domain-tab__n">04</span><span>Data Science</span></button>
-          <button class="domain-tab" type="button" data-domain-filter="databases" aria-pressed="false"><span class="domain-tab__n">05</span><span>Databases</span></button>
-          <button class="domain-tab" type="button" data-domain-filter="cloud" aria-pressed="false"><span class="domain-tab__n">06</span><span>Cloud &amp; Deployment</span></button>
-          <button class="domain-tab" type="button" data-domain-filter="tools" aria-pressed="false"><span class="domain-tab__n">07</span><span>Tools &amp; Platforms</span></button>
-        </div>
-
-        <div class="skills-domains" id="skillsDomains">
-          <article class="domain-card domain-card--wide" data-domain="ml" data-spotlight>
-            <span class="domain-card__glow" aria-hidden="true"></span>
-            <div class="domain-card__head">
-              <div>
-                <p class="domain-card__eyebrow"><span class="domain-card__idx">01</span> / Modeling &amp; AI</p>
-                <h3 class="domain-card__title">Machine Learning</h3>
-                <p class="domain-card__sub">Neural networks, classical ensembles, attention architectures, and agentic RAG systems.</p>
-              </div>
-              <span class="domain-card__count">07 Technologies</span>
-            </div>
-            <ul class="domain-card__chips">
-              <li class="skill-chip" tabindex="0" style="--brand:255,111,0" data-tip="TensorFlow · Core deep learning training & graphs">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="TensorFlow logo"><title>TensorFlow logo</title><use href="#ico-tensorflow"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">TensorFlow</span><span class="skill-chip__level">Core · Deep Learning</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:238,76,44" data-tip="PyTorch · Dynamic computation & neural architectures">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="PyTorch logo"><title>PyTorch logo</title><use href="#ico-pytorch"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">PyTorch</span><span class="skill-chip__level">Core · Neural Nets</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:208,0,0" data-tip="Keras · Rapid neural model prototyping">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Keras logo"><title>Keras logo</title><use href="#ico-keras"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">Keras</span><span class="skill-chip__level">Proficient · Neural API</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:52,153,205" data-tip="Scikit-learn · Pipelines, metrics & classical ML">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Scikit-learn logo"><title>Scikit-learn logo</title><use href="#ico-sklearn"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">Scikit-learn</span><span class="skill-chip__level">Core · Classical ML</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:56,189,248" data-tip="XGBoost · Gradient boosted tabular ensembles">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="XGBoost icon"><title>XGBoost icon</title><use href="#ico-xgboost"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">XGBoost</span><span class="skill-chip__level">Proficient · Ensembles</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:245,158,11" data-tip="Transformers · Sequence attention & language modeling">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Transformers icon"><title>Transformers icon</title><use href="#ico-transformers"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">Transformers</span><span class="skill-chip__level">Applied · NLP &amp; Vision</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:16,185,129" data-tip="LangChain · Agentic workflows & retrieval orchestration">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="LangChain logo"><title>LangChain logo</title><use href="#ico-langchain"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">LangChain</span><span class="skill-chip__level">Applied · RAG &amp; Agents</span></span>
-              </li>
-            </ul>
-          </article>
-
-          <article class="domain-card" data-domain="languages" data-spotlight>
-            <span class="domain-card__glow" aria-hidden="true"></span>
-            <div class="domain-card__head">
-              <div>
-                <p class="domain-card__eyebrow"><span class="domain-card__idx">02</span> / Core Syntax</p>
-                <h3 class="domain-card__title">Programming Languages</h3>
-                <p class="domain-card__sub">From rapid ML research and algorithmic problem solving to interactive frontends.</p>
-              </div>
-              <span class="domain-card__count">05 Languages</span>
-            </div>
-            <ul class="domain-card__chips">
-              <li class="skill-chip" tabindex="0" style="--brand:55,118,171" data-tip="Python · Primary language for AI, ML & data systems">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Python logo"><title>Python logo</title><use href="#ico-python"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">Python</span><span class="skill-chip__level">Primary · AI &amp; Backend</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:247,223,30" data-tip="JavaScript · Interactive web applications & DOM logic">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="JavaScript logo"><title>JavaScript logo</title><use href="#ico-js"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">JavaScript</span><span class="skill-chip__level">Proficient · Web &amp; UI</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:0,89,156" data-tip="C++ · Algorithms, data structures & performance">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="C++ logo"><title>C++ logo</title><use href="#ico-cpp"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">C++</span><span class="skill-chip__level">Proficient · Systems &amp; DSA</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:63,81,181" data-tip="C · Foundational memory & procedural programming">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="C language logo"><title>C language logo</title><use href="#ico-c"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">C</span><span class="skill-chip__level">Foundations · Systems</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:56,189,248" data-tip="SQL · Relational queries, joins & aggregations">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="SQL database icon"><title>SQL database icon</title><use href="#ico-sql"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">SQL</span><span class="skill-chip__level">Proficient · Data Queries</span></span>
-              </li>
-            </ul>
-          </article>
-
-          <article class="domain-card" data-domain="web" data-spotlight>
-            <span class="domain-card__glow" aria-hidden="true"></span>
-            <div class="domain-card__head">
-              <div>
-                <p class="domain-card__eyebrow"><span class="domain-card__idx">03</span> / Interfaces</p>
-                <h3 class="domain-card__title">Web Development</h3>
-                <p class="domain-card__sub">Responsive product surfaces and interactive data dashboards people can open directly.</p>
-              </div>
-              <span class="domain-card__count">04 Technologies</span>
-            </div>
-            <ul class="domain-card__chips">
-              <li class="skill-chip" tabindex="0" style="--brand:97,218,251" data-tip="React · Component-driven web interfaces">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="React logo"><title>React logo</title><use href="#ico-react"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">React</span><span class="skill-chip__level">Applied · Components</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:227,79,38" data-tip="HTML5 · Accessible semantic document structure">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="HTML5 logo"><title>HTML5 logo</title><use href="#ico-html"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">HTML5</span><span class="skill-chip__level">Core · Semantic Markup</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:38,77,228" data-tip="CSS3 · Responsive grids, tokens & fluid motion">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="CSS3 logo"><title>CSS3 logo</title><use href="#ico-css"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">CSS3</span><span class="skill-chip__level">Core · Layout &amp; Motion</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:255,75,75" data-tip="Streamlit · Rapid Python-powered ML web apps">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Streamlit logo"><title>Streamlit logo</title><use href="#ico-streamlit"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">Streamlit</span><span class="skill-chip__level">Core · ML Apps</span></span>
-              </li>
-            </ul>
-          </article>
-
-          <article class="domain-card" data-domain="data" data-spotlight>
-            <span class="domain-card__glow" aria-hidden="true"></span>
-            <div class="domain-card__head">
-              <div>
-                <p class="domain-card__eyebrow"><span class="domain-card__idx">04</span> / Analytics &amp; Quant</p>
-                <h3 class="domain-card__title">Data Science</h3>
-                <p class="domain-card__sub">Feature engineering, statistical evaluation, and modeling over noisy financial &amp; text datasets.</p>
-              </div>
-              <span class="domain-card__count">06 Capabilities</span>
-            </div>
-            <ul class="domain-card__chips">
-              <li class="skill-chip" tabindex="0" style="--brand:231,4,136" data-tip="Pandas · DataFrames, cleaning & feature pipelines">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Pandas logo"><title>Pandas logo</title><use href="#ico-pandas"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">Pandas</span><span class="skill-chip__level">Core · DataFrames</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:77,171,207" data-tip="NumPy · Vectorized array & matrix computation">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="NumPy logo"><title>NumPy logo</title><use href="#ico-numpy"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">NumPy</span><span class="skill-chip__level">Core · Vector Math</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:200,241,105" data-tip="Financial ML · Point-in-time backtesting & alpha scoring">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Financial ML chart icon"><title>Financial ML chart icon</title><use href="#ico-finml"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">Financial ML</span><span class="skill-chip__level">Specialty · Quant &amp; Alpha</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:52,211,153" data-tip="NLP & Sentiment · Earnings, filings & news analysis">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="NLP sentiment icon"><title>NLP sentiment icon</title><use href="#ico-nlp"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">NLP &amp; Sentiment</span><span class="skill-chip__level">Specialty · Text Mining</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:167,139,250" data-tip="Time Series · Temporal validation & sequential signals">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Time series icon"><title>Time series icon</title><use href="#ico-timeseries"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">Time Series</span><span class="skill-chip__level">Proficient · Forecasting</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:245,158,11" data-tip="ML Mathematics · Linear algebra, calculus & probability">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="ML Mathematics sigma icon"><title>ML Mathematics sigma icon</title><use href="#ico-math"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">ML Mathematics</span><span class="skill-chip__level">Core · Foundations</span></span>
-              </li>
-            </ul>
-          </article>
-
-          <article class="domain-card" data-domain="databases" data-spotlight>
-            <span class="domain-card__glow" aria-hidden="true"></span>
-            <div class="domain-card__head">
-              <div>
-                <p class="domain-card__eyebrow"><span class="domain-card__idx">05</span> / Persistence</p>
-                <h3 class="domain-card__title">Databases</h3>
-                <p class="domain-card__sub">Structured relational storage alongside semantic vector retrieval for RAG.</p>
-              </div>
-              <span class="domain-card__count">03 Technologies</span>
-            </div>
-            <ul class="domain-card__chips">
-              <li class="skill-chip" tabindex="0" style="--brand:56,189,248" data-tip="MySQL · Relational schema design & querying">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="MySQL logo"><title>MySQL logo</title><use href="#ico-mysql"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">MySQL</span><span class="skill-chip__level">Core · Relational DB</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:56,189,248" data-tip="SQL · Joins, indexing & analytical queries">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="SQL icon"><title>SQL icon</title><use href="#ico-sql"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">SQL</span><span class="skill-chip__level">Core · Query Design</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:45,212,191" data-tip="Vector Stores · Embedding search for RAG pipelines">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Vector database icon"><title>Vector database icon</title><use href="#ico-vectordb"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">Vector Stores</span><span class="skill-chip__level">Applied · RAG Indexing</span></span>
-              </li>
-            </ul>
-          </article>
-
-          <article class="domain-card" data-domain="cloud" data-spotlight>
-            <span class="domain-card__glow" aria-hidden="true"></span>
-            <div class="domain-card__head">
-              <div>
-                <p class="domain-card__eyebrow"><span class="domain-card__idx">06</span> / Infra &amp; Shipping</p>
-                <h3 class="domain-card__title">Cloud and Deployment</h3>
-                <p class="domain-card__sub">Taking trained models and web builds from local experiments to reliable deployment.</p>
-              </div>
-              <span class="domain-card__count">04 Platforms</span>
-            </div>
-            <ul class="domain-card__chips">
-              <li class="skill-chip" tabindex="0" style="--brand:239,68,68" data-tip="Oracle Cloud (OCI) · Certified AI & GenAI cloud services">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Oracle Cloud Infrastructure logo"><title>Oracle Cloud Infrastructure logo</title><use href="#ico-oci"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">Oracle Cloud (OCI)</span><span class="skill-chip__level">Certified · AI &amp; GenAI</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:36,150,237" data-tip="Docker · Reproducible containers for ML & apps">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Docker logo"><title>Docker logo</title><use href="#ico-docker"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">Docker</span><span class="skill-chip__level">Applied · Containers</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:96,165,250" data-tip="GitHub Pages · Automated static site publishing">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="GitHub Pages web icon"><title>GitHub Pages web icon</title><use href="#ico-ghpages"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">GitHub Pages</span><span class="skill-chip__level">Core · Web Hosting</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:200,241,105" data-tip="Model Serving · End-to-end inference endpoints">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Model serving icon"><title>Model serving icon</title><use href="#ico-serving"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">Model Serving</span><span class="skill-chip__level">Applied · Inference</span></span>
-              </li>
-            </ul>
-          </article>
-
-          <article class="domain-card" data-domain="tools" data-spotlight>
-            <span class="domain-card__glow" aria-hidden="true"></span>
-            <div class="domain-card__head">
-              <div>
-                <p class="domain-card__eyebrow"><span class="domain-card__idx">07</span> / Ecosystem</p>
-                <h3 class="domain-card__title">Tools and Platforms</h3>
-                <p class="domain-card__sub">Version control, open-source collaboration, model hubs, LLM APIs, and quantum simulation.</p>
-              </div>
-              <span class="domain-card__count">05 Platforms</span>
-            </div>
-            <ul class="domain-card__chips">
-              <li class="skill-chip" tabindex="0" style="--brand:240,80,50" data-tip="Git · Branching, diffs & version control">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Git logo"><title>Git logo</title><use href="#ico-git"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">Git</span><span class="skill-chip__level">Core · Version Control</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:var(--fg-rgb)" data-tip="GitHub · Repositories, PRs & GSSOC open source">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="GitHub logo"><title>GitHub logo</title><use href="#ico-github"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">GitHub</span><span class="skill-chip__level">Core · Collaboration</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:255,210,30" data-tip="Hugging Face · Pretrained models & tokenizers">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Hugging Face logo"><title>Hugging Face logo</title><use href="#ico-huggingface"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">Hugging Face</span><span class="skill-chip__level">Applied · Model Hub</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:96,165,250" data-tip="Gemini API · Structured reasoning & explanations">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Gemini API logo"><title>Gemini API logo</title><use href="#ico-gemini"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">Gemini API</span><span class="skill-chip__level">Applied · LLM APIs</span></span>
-              </li>
-              <li class="skill-chip" tabindex="0" style="--brand:139,92,246" data-tip="Qiskit · Quantum circuits, EPR & GHZ simulations">
-                <span class="skill-chip__icon"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Qiskit logo"><title>Qiskit logo</title><use href="#ico-qiskit"/></svg></span>
-                <span class="skill-chip__text"><span class="skill-chip__name">Qiskit</span><span class="skill-chip__level">Research · Quantum Sim</span></span>
-              </li>
-            </ul>
-          </article>
+          <p class="copy" style="max-width:44ch">Seven technology domains spanning machine learning, languages, web interfaces, data science, databases, cloud, and tooling — revealed as the neural stack completes training or when travelling into Page Road Mode.</p>
         </div>
       </div>
 
       <div class="lab" id="skillsLab">
-        <div class="lab__subhead">
-          <span>Interactive Neural Stack Simulator</span>
-          <b>3D Stage Explorer</b>
-        </div>
         <div class="lab__console">
           <div class="lab__viz" aria-hidden="true">
             <div class="lab__viz-head"><span>Neural encoder</span><span class="lab__viz-tag">Visual</span></div>
@@ -3275,136 +3032,244 @@ body.menu-open .ben-cursor{opacity:0!important}
           <div class="skills-stage" id="skillsCarousel" role="region" aria-roledescription="carousel" aria-label="Skills carousel" tabindex="0">
             <div class="skills-stage__viewport">
               <div class="skills-ring">
-                <article class="skill-card">
+                <article class="skill-card" data-domain="ml">
                   <div class="skill-card__inner">
                     <span class="skill-card__ghost" aria-hidden="true">01</span>
                     <div class="skill-card__top">
                       <span class="skill-card__idx">01</span>
-                      <span class="skill-card__badge">Modeling &amp; AI</span>
+                      <span class="skill-card__badge">Modeling &amp; AI · 07</span>
                     </div>
                     <div class="skill-card__body">
                       <h3 class="skill-card__title">Machine Learning</h3>
-                      <p class="skill-card__desc">Neural networks, classical ensembles, attention architectures, and RAG pipelines.</p>
+                      <p class="skill-card__desc">Neural networks, classical ensembles, attention architectures, and agentic RAG systems.</p>
                     </div>
-                    <ul class="skill-card__tags">
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-tensorflow"/></svg>TensorFlow</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-pytorch"/></svg>PyTorch</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-keras"/></svg>Keras</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-sklearn"/></svg>Scikit-learn</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-xgboost"/></svg>XGBoost</li>
+                    <ul class="skill-card__chips">
+                      <li class="skill-chip" tabindex="0" style="--brand:255,111,0" data-tip="TensorFlow · Core deep learning training &amp; graphs">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="TensorFlow logo"><title>TensorFlow logo</title><use href="#ico-tensorflow"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">TensorFlow</span><span class="skill-chip__level">Core · Deep Learning</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:238,76,44" data-tip="PyTorch · Dynamic computation &amp; neural architectures">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="PyTorch logo"><title>PyTorch logo</title><use href="#ico-pytorch"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">PyTorch</span><span class="skill-chip__level">Core · Neural Nets</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:208,0,0" data-tip="Keras · Rapid neural model prototyping">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="Keras logo"><title>Keras logo</title><use href="#ico-keras"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">Keras</span><span class="skill-chip__level">Proficient · Neural API</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:52,153,205" data-tip="Scikit-learn · Pipelines, metrics &amp; classical ML">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="Scikit-learn logo"><title>Scikit-learn logo</title><use href="#ico-sklearn"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">Scikit-learn</span><span class="skill-chip__level">Core · Classical ML</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:56,189,248" data-tip="XGBoost · Gradient boosted tabular ensembles">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="XGBoost icon"><title>XGBoost icon</title><use href="#ico-xgboost"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">XGBoost</span><span class="skill-chip__level">Proficient · Ensembles</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:245,158,11" data-tip="Transformers · Sequence attention &amp; language modeling">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="Transformers icon"><title>Transformers icon</title><use href="#ico-transformers"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">Transformers</span><span class="skill-chip__level">Applied · NLP &amp; Vision</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:16,185,129" data-tip="LangChain · Agentic workflows &amp; retrieval orchestration">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="LangChain logo"><title>LangChain logo</title><use href="#ico-langchain"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">LangChain</span><span class="skill-chip__level">Applied · RAG &amp; Agents</span></span>
+                      </li>
                     </ul>
                   </div>
                 </article>
-                <article class="skill-card">
+                <article class="skill-card" data-domain="languages">
                   <div class="skill-card__inner">
                     <span class="skill-card__ghost" aria-hidden="true">02</span>
                     <div class="skill-card__top">
                       <span class="skill-card__idx">02</span>
-                      <span class="skill-card__badge">Core Syntax</span>
+                      <span class="skill-card__badge">Core Syntax · 05</span>
                     </div>
                     <div class="skill-card__body">
                       <h3 class="skill-card__title">Programming Languages</h3>
-                      <p class="skill-card__desc">Languages I rely on across ML systems, algorithms, queries, and web UI.</p>
+                      <p class="skill-card__desc">From rapid ML research and algorithmic problem solving to interactive frontends.</p>
                     </div>
-                    <ul class="skill-card__tags">
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-python"/></svg>Python</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-js"/></svg>JavaScript</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-cpp"/></svg>C++</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-c"/></svg>C</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-sql"/></svg>SQL</li>
+                    <ul class="skill-card__chips">
+                      <li class="skill-chip" tabindex="0" style="--brand:55,118,171" data-tip="Python · Primary language for AI, ML &amp; data systems">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="Python logo"><title>Python logo</title><use href="#ico-python"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">Python</span><span class="skill-chip__level">Primary · AI &amp; Backend</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:247,223,30" data-tip="JavaScript · Interactive web applications &amp; DOM logic">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="JavaScript logo"><title>JavaScript logo</title><use href="#ico-js"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">JavaScript</span><span class="skill-chip__level">Proficient · Web &amp; UI</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:0,89,156" data-tip="C++ · Algorithms, data structures &amp; performance">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="C++ logo"><title>C++ logo</title><use href="#ico-cpp"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">C++</span><span class="skill-chip__level">Proficient · Systems &amp; DSA</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:63,81,181" data-tip="C · Foundational memory &amp; procedural programming">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="C language logo"><title>C language logo</title><use href="#ico-c"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">C</span><span class="skill-chip__level">Foundations · Systems</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:56,189,248" data-tip="SQL · Relational queries, joins &amp; aggregations">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="SQL database icon"><title>SQL database icon</title><use href="#ico-sql"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">SQL</span><span class="skill-chip__level">Proficient · Data Queries</span></span>
+                      </li>
                     </ul>
                   </div>
                 </article>
-                <article class="skill-card">
+                <article class="skill-card" data-domain="web">
                   <div class="skill-card__inner">
                     <span class="skill-card__ghost" aria-hidden="true">03</span>
                     <div class="skill-card__top">
                       <span class="skill-card__idx">03</span>
-                      <span class="skill-card__badge">Interfaces</span>
+                      <span class="skill-card__badge">Interfaces · 04</span>
                     </div>
                     <div class="skill-card__body">
                       <h3 class="skill-card__title">Web Development</h3>
-                      <p class="skill-card__desc">Responsive UI architecture, visual design systems, and interactive ML apps.</p>
+                      <p class="skill-card__desc">Responsive product surfaces and interactive data dashboards people can open directly.</p>
                     </div>
-                    <ul class="skill-card__tags">
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-react"/></svg>React</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-html"/></svg>HTML5</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-css"/></svg>CSS3</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-streamlit"/></svg>Streamlit</li>
+                    <ul class="skill-card__chips">
+                      <li class="skill-chip" tabindex="0" style="--brand:97,218,251" data-tip="React · Component-driven web interfaces">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="React logo"><title>React logo</title><use href="#ico-react"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">React</span><span class="skill-chip__level">Applied · Components</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:227,79,38" data-tip="HTML5 · Accessible semantic document structure">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="HTML5 logo"><title>HTML5 logo</title><use href="#ico-html"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">HTML5</span><span class="skill-chip__level">Core · Semantic Markup</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:38,77,228" data-tip="CSS3 · Responsive grids, tokens &amp; fluid motion">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="CSS3 logo"><title>CSS3 logo</title><use href="#ico-css"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">CSS3</span><span class="skill-chip__level">Core · Layout &amp; Motion</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:255,75,75" data-tip="Streamlit · Rapid Python-powered ML web apps">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="Streamlit logo"><title>Streamlit logo</title><use href="#ico-streamlit"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">Streamlit</span><span class="skill-chip__level">Core · ML Apps</span></span>
+                      </li>
                     </ul>
                   </div>
                 </article>
-                <article class="skill-card">
+                <article class="skill-card" data-domain="data">
                   <div class="skill-card__inner">
                     <span class="skill-card__ghost" aria-hidden="true">04</span>
                     <div class="skill-card__top">
                       <span class="skill-card__idx">04</span>
-                      <span class="skill-card__badge">Quant &amp; Analytics</span>
+                      <span class="skill-card__badge">Quant &amp; Analytics · 06</span>
                     </div>
                     <div class="skill-card__body">
                       <h3 class="skill-card__title">Data Science</h3>
-                      <p class="skill-card__desc">Feature engineering, financial time series, sentiment NLP, and validation.</p>
+                      <p class="skill-card__desc">Feature engineering, statistical evaluation, and modeling over noisy financial &amp; text datasets.</p>
                     </div>
-                    <ul class="skill-card__tags">
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-pandas"/></svg>Pandas</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-numpy"/></svg>NumPy</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-finml"/></svg>Financial ML</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-timeseries"/></svg>Time Series</li>
+                    <ul class="skill-card__chips">
+                      <li class="skill-chip" tabindex="0" style="--brand:231,4,136" data-tip="Pandas · DataFrames, cleaning &amp; feature pipelines">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="Pandas logo"><title>Pandas logo</title><use href="#ico-pandas"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">Pandas</span><span class="skill-chip__level">Core · DataFrames</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:77,171,207" data-tip="NumPy · Vectorized array &amp; matrix computation">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="NumPy logo"><title>NumPy logo</title><use href="#ico-numpy"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">NumPy</span><span class="skill-chip__level">Core · Vector Math</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:200,241,105" data-tip="Financial ML · Point-in-time backtesting &amp; alpha scoring">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="Financial ML chart icon"><title>Financial ML chart icon</title><use href="#ico-finml"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">Financial ML</span><span class="skill-chip__level">Specialty · Quant &amp; Alpha</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:52,211,153" data-tip="NLP &amp; Sentiment · Earnings, filings &amp; news analysis">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="NLP sentiment icon"><title>NLP sentiment icon</title><use href="#ico-nlp"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">NLP &amp; Sentiment</span><span class="skill-chip__level">Specialty · Text Mining</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:167,139,250" data-tip="Time Series · Temporal validation &amp; sequential signals">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="Time series icon"><title>Time series icon</title><use href="#ico-timeseries"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">Time Series</span><span class="skill-chip__level">Proficient · Forecasting</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:245,158,11" data-tip="ML Mathematics · Linear algebra, calculus &amp; probability">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="ML Mathematics sigma icon"><title>ML Mathematics sigma icon</title><use href="#ico-math"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">ML Mathematics</span><span class="skill-chip__level">Core · Foundations</span></span>
+                      </li>
                     </ul>
                   </div>
                 </article>
-                <article class="skill-card">
+                <article class="skill-card" data-domain="databases">
                   <div class="skill-card__inner">
                     <span class="skill-card__ghost" aria-hidden="true">05</span>
                     <div class="skill-card__top">
                       <span class="skill-card__idx">05</span>
-                      <span class="skill-card__badge">Persistence</span>
+                      <span class="skill-card__badge">Persistence · 03</span>
                     </div>
                     <div class="skill-card__body">
                       <h3 class="skill-card__title">Databases</h3>
-                      <p class="skill-card__desc">Relational schemas paired with semantic vector stores for retrieval.</p>
+                      <p class="skill-card__desc">Structured relational storage alongside semantic vector retrieval for RAG.</p>
                     </div>
-                    <ul class="skill-card__tags">
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-mysql"/></svg>MySQL</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-sql"/></svg>SQL</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-vectordb"/></svg>Vector Stores</li>
+                    <ul class="skill-card__chips">
+                      <li class="skill-chip" tabindex="0" style="--brand:56,189,248" data-tip="MySQL · Relational schema design &amp; querying">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="MySQL logo"><title>MySQL logo</title><use href="#ico-mysql"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">MySQL</span><span class="skill-chip__level">Core · Relational DB</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:56,189,248" data-tip="SQL · Joins, indexing &amp; analytical queries">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="SQL icon"><title>SQL icon</title><use href="#ico-sql"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">SQL</span><span class="skill-chip__level">Core · Query Design</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:45,212,191" data-tip="Vector Stores · Embedding search for RAG pipelines">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="Vector database icon"><title>Vector database icon</title><use href="#ico-vectordb"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">Vector Stores</span><span class="skill-chip__level">Applied · RAG Indexing</span></span>
+                      </li>
                     </ul>
                   </div>
                 </article>
-                <article class="skill-card">
+                <article class="skill-card" data-domain="cloud">
                   <div class="skill-card__inner">
                     <span class="skill-card__ghost" aria-hidden="true">06</span>
                     <div class="skill-card__top">
                       <span class="skill-card__idx">06</span>
-                      <span class="skill-card__badge">Infra &amp; Serving</span>
+                      <span class="skill-card__badge">Infra &amp; Shipping · 04</span>
                     </div>
                     <div class="skill-card__body">
-                      <h3 class="skill-card__title">Cloud &amp; Deployment</h3>
-                      <p class="skill-card__desc">Containerized services and cloud infrastructure that take models live.</p>
+                      <h3 class="skill-card__title">Cloud and Deployment</h3>
+                      <p class="skill-card__desc">Taking trained models and web builds from local experiments to reliable deployment.</p>
                     </div>
-                    <ul class="skill-card__tags">
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-oci"/></svg>Oracle OCI</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-docker"/></svg>Docker</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-ghpages"/></svg>GitHub Pages</li>
+                    <ul class="skill-card__chips">
+                      <li class="skill-chip" tabindex="0" style="--brand:239,68,68" data-tip="Oracle Cloud (OCI) · Certified AI &amp; GenAI cloud services">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="Oracle Cloud Infrastructure logo"><title>Oracle Cloud Infrastructure logo</title><use href="#ico-oci"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">Oracle Cloud (OCI)</span><span class="skill-chip__level">Certified · AI &amp; GenAI</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:36,150,237" data-tip="Docker · Reproducible containers for ML &amp; apps">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="Docker logo"><title>Docker logo</title><use href="#ico-docker"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">Docker</span><span class="skill-chip__level">Applied · Containers</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:96,165,250" data-tip="GitHub Pages · Automated static site publishing">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="GitHub Pages web icon"><title>GitHub Pages web icon</title><use href="#ico-ghpages"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">GitHub Pages</span><span class="skill-chip__level">Core · Web Hosting</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:200,241,105" data-tip="Model Serving · End-to-end inference endpoints">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="Model serving icon"><title>Model serving icon</title><use href="#ico-serving"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">Model Serving</span><span class="skill-chip__level">Applied · Inference</span></span>
+                      </li>
                     </ul>
                   </div>
                 </article>
-                <article class="skill-card">
+                <article class="skill-card" data-domain="tools">
                   <div class="skill-card__inner">
                     <span class="skill-card__ghost" aria-hidden="true">07</span>
                     <div class="skill-card__top">
                       <span class="skill-card__idx">07</span>
-                      <span class="skill-card__badge">Ecosystem</span>
+                      <span class="skill-card__badge">Ecosystem · 05</span>
                     </div>
                     <div class="skill-card__body">
-                      <h3 class="skill-card__title">Tools &amp; Platforms</h3>
-                      <p class="skill-card__desc">Version control, model hubs, LLM APIs, and quantum simulation tooling.</p>
+                      <h3 class="skill-card__title">Tools and Platforms</h3>
+                      <p class="skill-card__desc">Version control, open-source collaboration, model hubs, LLM APIs, and quantum simulation.</p>
                     </div>
-                    <ul class="skill-card__tags">
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-git"/></svg>Git</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-github"/></svg>GitHub</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-huggingface"/></svg>Hugging Face</li>
-                      <li><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-qiskit"/></svg>Qiskit</li>
+                    <ul class="skill-card__chips">
+                      <li class="skill-chip" tabindex="0" style="--brand:240,80,50" data-tip="Git · Branching, diffs &amp; version control">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="Git logo"><title>Git logo</title><use href="#ico-git"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">Git</span><span class="skill-chip__level">Core · Version Control</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:var(--fg-rgb)" data-tip="GitHub · Repositories, PRs &amp; GSSOC open source">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="GitHub logo"><title>GitHub logo</title><use href="#ico-github"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">GitHub</span><span class="skill-chip__level">Core · Collaboration</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:255,210,30" data-tip="Hugging Face · Pretrained models &amp; tokenizers">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="Hugging Face logo"><title>Hugging Face logo</title><use href="#ico-huggingface"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">Hugging Face</span><span class="skill-chip__level">Applied · Model Hub</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:96,165,250" data-tip="Gemini API · Structured reasoning &amp; explanations">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="Gemini API logo"><title>Gemini API logo</title><use href="#ico-gemini"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">Gemini API</span><span class="skill-chip__level">Applied · LLM APIs</span></span>
+                      </li>
+                      <li class="skill-chip" tabindex="0" style="--brand:139,92,246" data-tip="Qiskit · Quantum circuits, EPR &amp; GHZ simulations">
+                        <span class="skill-chip__icon"><svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="Qiskit logo"><title>Qiskit logo</title><use href="#ico-qiskit"/></svg></span>
+                        <span class="skill-chip__text"><span class="skill-chip__name">Qiskit</span><span class="skill-chip__level">Research · Quantum Sim</span></span>
+                      </li>
                     </ul>
                   </div>
                 </article>
@@ -3428,10 +3293,13 @@ body.menu-open .ben-cursor{opacity:0!important}
                 <button class="skills-dot" type="button" data-skills-dot="5" aria-label="Show Cloud and Deployment"></button>
                 <button class="skills-dot" type="button" data-skills-dot="6" aria-label="Show Tools and Platforms"></button>
               </div>
-              <p class="skills-stage__meta">
-                <span class="skills-stage__count"><b data-skills-index>01</b> / 07</span>
-                <span class="skills-stage__hint" aria-hidden="true">Drag · scroll · <kbd>←</kbd><kbd>→</kbd></span>
-              </p>
+              <div class="skills-stage__actions">
+                <button class="skills-view-toggle" type="button" data-skills-view aria-pressed="false" aria-label="Toggle all domains grid view">Grid View</button>
+                <p class="skills-stage__meta">
+                  <span class="skills-stage__count"><b data-skills-index>01</b> / 07</span>
+                  <span class="skills-stage__hint" aria-hidden="true">Drag · scroll · <kbd>←</kbd><kbd>→</kbd></span>
+                </p>
+              </div>
             </div>
             <p class="skills-live sr-only" role="status" aria-live="polite"></p>
           </div><!-- /.skills-stage -->
@@ -4343,7 +4211,7 @@ body.menu-open .ben-cursor{opacity:0!important}
 
     var NS = "http://www.w3.org/2000/svg";
     var EPOCHS = 20;
-    var DURATION = 5200;
+    var activeDuration = 2800;
     var layers = {
       input: [[54, 40], [54, 90], [54, 140], [54, 190]],
       hidden: [[208, 24], [208, 72], [208, 120], [208, 168], [208, 216]],
@@ -4401,6 +4269,8 @@ body.menu-open .ben-cursor{opacity:0!important}
     }
 
     var running = false;
+    var hasRevealed = false;
+    var revealFromRoad = false;
     var rafId = 0;
     var startedAt = 0;
     var lastEpoch = -1;
@@ -4441,7 +4311,7 @@ body.menu-open .ben-cursor{opacity:0!important}
     }
     function frame(now){
       if (!running) return;
-      var p = Math.min((now - startedAt) / DURATION, 1);
+      var p = Math.min((now - startedAt) / activeDuration, 1);
       bar.style.transform = "scaleX(" + p + ")";
       var epoch = Math.min(EPOCHS, Math.floor(p * EPOCHS));
       if (epoch !== lastEpoch) {
@@ -4454,8 +4324,11 @@ body.menu-open .ben-cursor{opacity:0!important}
       if (p < 1) rafId = requestAnimationFrame(frame);
       else completeTraining();
     }
-    function startTraining(){
+    function startTraining(fromRoad){
       running = true;
+      hasRevealed = false;
+      revealFromRoad = !!fromRoad;
+      activeDuration = revealFromRoad ? 1600 : 2800;
       lastEpoch = -1;
       consoleEl.classList.remove("is-done");
       status.classList.remove("is-done");
@@ -4482,6 +4355,7 @@ body.menu-open .ben-cursor{opacity:0!important}
     }
     function completeTraining(){
       running = false;
+      hasRevealed = true;
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       bar.style.transform = "scaleX(1)";
       setEpoch(EPOCHS);
@@ -4497,11 +4371,28 @@ body.menu-open .ben-cursor{opacity:0!important}
       btn.disabled = false;
       btn.textContent = "Retrain";
       btn.classList.add("is-retrain");
-      if (document.activeElement === document.body) btn.focus({preventScroll: true});
+      if (!document.documentElement.classList.contains("road-mode") && document.activeElement === document.body) {
+        btn.focus({preventScroll: true});
+      }
       drawer.classList.add("is-open");
       if (carousel) carousel.dispatchEvent(new CustomEvent("skills-reveal"));
       drawer.removeAttribute("inert");
       drawer.removeAttribute("aria-hidden");
+      if (revealFromRoad && document.documentElement.classList.contains("road-mode")) {
+        revealFromRoad = false;
+        var scrollRoadToSkills = function(){
+          var sec = document.getElementById("toolkit");
+          if (!sec || !document.documentElement.classList.contains("road-mode")) return;
+          var targetEl = carousel || drawer;
+          var dy = targetEl.getBoundingClientRect().top - sec.getBoundingClientRect().top;
+          sec.scrollTo({ top: Math.max(0, sec.scrollTop + dy - 6), behavior: reduce ? "auto" : "smooth" });
+        };
+        setTimeout(scrollRoadToSkills, reduce ? 0 : 120);
+        if (!reduce) {
+          setTimeout(scrollRoadToSkills, 420);
+          setTimeout(scrollRoadToSkills, 640);
+        }
+      }
       setTimeout(function(){ drawer.classList.add("is-settled"); }, reduce ? 0 : 1800);
     }
 
@@ -4509,7 +4400,14 @@ body.menu-open .ben-cursor{opacity:0!important}
     drawer.setAttribute("inert", "");
     btn.addEventListener("click", function(){
       if (running) return;
-      startTraining();
+      startTraining(document.documentElement.classList.contains("road-mode"));
+    });
+    window.addEventListener("road-skills-enter", function(){
+      if (hasRevealed) {
+        if (carousel) carousel.dispatchEvent(new CustomEvent("skills-reveal"));
+        return;
+      }
+      if (!running) startTraining(true);
     });
   }
 
@@ -4787,31 +4685,6 @@ body.menu-open .ben-cursor{opacity:0!important}
     counters.forEach(runCounter);
   }
 
-  /* domain filter tabs */
-  var domainsGrid = document.getElementById("skillsDomains");
-  var domainTabs = Array.prototype.slice.call(document.querySelectorAll("[data-domain-filter]"));
-  if (domainsGrid && domainTabs.length) {
-    var domainCards = Array.prototype.slice.call(domainsGrid.querySelectorAll(".domain-card"));
-    domainTabs.forEach(function(tab){
-      tab.addEventListener("click", function(){
-        var target = tab.getAttribute("data-domain-filter") || "all";
-        domainTabs.forEach(function(btn){
-          btn.setAttribute("aria-pressed", btn === tab ? "true" : "false");
-        });
-        domainsGrid.classList.toggle("is-filtered", target !== "all");
-        domainCards.forEach(function(card){
-          var show = target === "all" || card.getAttribute("data-domain") === target;
-          card.hidden = !show;
-          card.classList.remove("is-filtered-in");
-          if (show && !reduce) {
-            void card.offsetWidth;
-            card.classList.add("is-filtered-in");
-          }
-        });
-      });
-    });
-  }
-
   /* card spotlight (rAF-throttled) */
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduce) {
     document.querySelectorAll("[data-spotlight]").forEach(function(card){
@@ -4941,11 +4814,13 @@ body.menu-open .ben-cursor{opacity:0!important}
   var dots = Array.prototype.slice.call(stage.querySelectorAll(".skills-dot"));
   var prevBtn = stage.querySelector("[data-skills-prev]");
   var nextBtn = stage.querySelector("[data-skills-next]");
+  var viewBtn = stage.querySelector("[data-skills-view]");
   var indexEl = stage.querySelector("[data-skills-index]");
   var liveEl = stage.querySelector(".skills-live");
   var reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
   var fineMq = window.matchMedia("(hover: hover) and (pointer: fine)");
   var drawerEl = stage.closest(".lab__drawer");
+  var isGrid = false;
 
   var STEP = 360 / cards.length;
   var AUTO_DELAY = 5200;
@@ -4987,6 +4862,7 @@ body.menu-open .ben-cursor{opacity:0!important}
   }
 
   function render(){
+    if (isGrid) return;
     var rad = Math.PI / 180;
     var best = -2;
     var bestIndex = 0;
@@ -5015,13 +4891,24 @@ body.menu-open .ben-cursor{opacity:0!important}
     return el ? el.textContent : "Skill " + (i + 1);
   }
 
+  function syncFocusability(){
+    cards.forEach(function(card, j){
+      var visible = isGrid || j === frontIndex;
+      if (visible) card.removeAttribute("aria-hidden");
+      else card.setAttribute("aria-hidden", "true");
+      var chips = card.querySelectorAll(".skill-chip");
+      for (var k = 0; k < chips.length; k++){
+        chips[k].setAttribute("tabindex", visible ? "0" : "-1");
+      }
+    });
+  }
+
   function setFront(i){
     frontIndex = i;
     cards.forEach(function(card, j){
       card.classList.toggle("is-front", j === i);
-      if (j === i) card.removeAttribute("aria-hidden");
-      else card.setAttribute("aria-hidden", "true");
     });
+    syncFocusability();
     dots.forEach(function(dot, j){
       dot.classList.toggle("is-active", j === i);
       if (j === i) dot.setAttribute("aria-current", "true");
@@ -5096,11 +4983,38 @@ body.menu-open .ben-cursor{opacity:0!important}
 
   if (nextBtn) nextBtn.addEventListener("click", function(){ step(-1); });
   if (prevBtn) prevBtn.addEventListener("click", function(){ step(1); });
+  function setGridMode(on){
+    isGrid = !!on;
+    stage.classList.toggle("is-grid", isGrid);
+    if (viewBtn){
+      viewBtn.setAttribute("aria-pressed", isGrid ? "true" : "false");
+      viewBtn.textContent = isGrid ? "3D Ring" : "Grid View";
+      viewBtn.setAttribute("aria-label", isGrid ? "Switch to 3D carousel ring view" : "Toggle all domains grid view");
+    }
+    if (isGrid){
+      pauseAuto();
+      cards.forEach(function(card){
+        card.style.transform = "";
+        card.style.opacity = "";
+        card.style.filter = "";
+        card.style.zIndex = "";
+        card.style.pointerEvents = "";
+      });
+      if (liveEl) liveEl.textContent = "Showing all " + cards.length + " skill domains in grid view";
+    } else {
+      measure();
+      scheduleAuto(AUTO_DELAY);
+      if (liveEl) liveEl.textContent = "Switched to 3D skills carousel ring";
+    }
+    syncFocusability();
+  }
+  if (viewBtn) viewBtn.addEventListener("click", function(){ setGridMode(!isGrid); });
   dots.forEach(function(dot, i){
     dot.addEventListener("click", function(){ goTo(i); });
   });
 
   stage.addEventListener("keydown", function(e){
+    if (isGrid) return;
     if (e.key === "ArrowRight" || e.key === "ArrowDown"){ e.preventDefault(); step(-1); }
     else if (e.key === "ArrowLeft" || e.key === "ArrowUp"){ e.preventDefault(); step(1); }
     else if (e.key === "Home"){ e.preventDefault(); goTo(0); }
@@ -5109,7 +5023,7 @@ body.menu-open .ben-cursor{opacity:0!important}
 
   /* drag */
   stage.addEventListener("pointerdown", function(e){
-    if (e.button !== 0 || e.target.closest(".skills-stage__bar")) return;
+    if (isGrid || e.button !== 0 || e.target.closest(".skills-stage__bar")) return;
     dragging = true;
     pointerId = e.pointerId;
     startX = lastX = e.clientX;
@@ -5161,7 +5075,7 @@ body.menu-open .ben-cursor{opacity:0!important}
   });
 
   stage.addEventListener("click", function(e){
-    if (dragDistance > 6) return;
+    if (isGrid || dragDistance > 6) return;
     var card = e.target.closest(".skill-card");
     if (!card) return;
     var idx = cards.indexOf(card);
@@ -5170,7 +5084,7 @@ body.menu-open .ben-cursor{opacity:0!important}
 
   /* wheel — only once the stage is fully visible, so page scroll stays natural */
   stage.addEventListener("wheel", function(e){
-    if (reduceMq.matches) return;
+    if (isGrid || reduceMq.matches) return;
     var r = stage.getBoundingClientRect();
     if (r.top < 0 || r.bottom > window.innerHeight) return;
     var raw = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
@@ -5222,7 +5136,8 @@ body.menu-open .ben-cursor{opacity:0!important}
   stage.addEventListener("skills-reveal", function(){
     stage.classList.add("is-live");
     inView = true;
-    scheduleAuto(4200);
+    requestAnimationFrame(function(){ measure(); });
+    if (!isGrid) scheduleAuto(4200);
   });
   stage.addEventListener("skills-hide", function(){
     inView = false;
@@ -7540,6 +7455,7 @@ void main(){
   var active = false;
   var pos = 0, targetPos = 0, vel = 0;
   var activeIndex = 0, startIndex = 0, startY = 0, traveled = false;
+  var skillsFiredThisStop = false;
   var rafId = 0, snapTimer = 0, touch = null;
   var W = 1280, H = 800, DPR = 1;
   var horizonY = 220, deckTop = 340, deckH = 380, deckW = 960, persp = 940;
@@ -7591,12 +7507,30 @@ void main(){
     });
   }
 
+  function maybeTriggerRoadSkills(){
+    if (!active) return;
+    var tIdx = -1;
+    for (var k = 0; k < stops.length; k++){
+      if (stops[k].el.id === "toolkit"){ tIdx = k; break; }
+    }
+    if (tIdx < 0) return;
+    if (idxFromPos(targetPos) === tIdx && Math.abs(pos - tIdx) < 0.52 && Math.abs(vel) < 0.095){
+      if (!skillsFiredThisStop){
+        skillsFiredThisStop = true;
+        window.dispatchEvent(new CustomEvent("road-skills-enter"));
+      }
+    } else if (Math.abs(pos - tIdx) > 0.65) {
+      skillsFiredThisStop = false;
+    }
+  }
+
   function updateSlabs(){
     var maxPos = Math.max(1, stops.length - 1);
     if (barEl) barEl.style.transform = "scaleX(" + Math.min(Math.max(pos / maxPos, 0), 1).toFixed(4) + ")";
 
     var idx = idxFromPos(pos);
     if (idx !== activeIndex) setActive(idx);
+    maybeTriggerRoadSkills();
 
     var reduce = reduceMq.matches;
     var tiltMax = isMobile ? 34 : (isTablet ? 48 : 58);
@@ -8216,6 +8150,7 @@ void main(){
     startY = window.pageYOffset || root.scrollTop || 0;
     startIndex = pageIndex();
     traveled = false;
+    skillsFiredThisStop = false;
     active = true;
 
     pickRandomTheme();
@@ -8281,6 +8216,7 @@ void main(){
   function exit(){
     if (!active) return;
     active = false;
+    skillsFiredThisStop = false;
     clearTimeout(snapTimer);
     if (rafId){ cancelAnimationFrame(rafId); rafId = 0; }
     touch = null;
