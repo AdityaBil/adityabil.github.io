@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aditya Bilgaiyan · Machine Learning Engineer</title>
-<meta name="description" content="Aditya Bilgaiyan is a machine learning engineer in Jaipur, India, working across financial ML, deep learning, NLP and LLMs, with end-to-end projects in alpha research, stock forecasting and credit risk.">
+<meta name="description" content="Aditya Bilgaiyan is a machine learning engineer in Jaipur, India, working across financial ML, deep learning, NLP and LLMs, with end-to-end projects in alpha research, physics-informed neural networks, stock forecasting and credit risk.">
 <meta name="theme-color" id="themeColor" content="#08090A">
 <meta name="color-scheme" content="dark light">
 <script>
@@ -819,7 +819,7 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
 }
 .dash__live{display:inline-flex;align-items:center;gap:7px;color:var(--muted)}
 .dash__live::before{
-  content:"";width:5px;height:5px;border-radius:50%;background:var(--lime);
+  content:"";width:5px;height:5px;flex:none;border-radius:50%;background:var(--lime);
   box-shadow:0 0 0 3px rgba(var(--accent-rgb),.14);animation:livePulse 2.4s cubic-bezier(.4,0,.2,1) infinite;
 }
 .dash__pill{
@@ -917,6 +917,8 @@ body.menu-open .mobile-menu .mfoot{opacity:1;transform:none;transition-delay:290
 .credicoach-card__kpi{text-align:right;min-width:0}
 .credicoach-card__kpi b{display:block;font-family:var(--serif);font-size:clamp(1.7rem,2.6vw,2.15rem);font-weight:400;line-height:1;color:var(--lime)}
 .credicoach-card__kpi span{display:block;margin-top:5px;font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.baryonx-card{padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.baryonx-card .dash__metrics,.baryonx-card .aurelius-stages{margin-top:0}
 .card::after{
   content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .4s;
   background:radial-gradient(260px circle at var(--mx,50%) var(--my,0),rgba(var(--accent-rgb),.09),transparent 62%);
@@ -2987,7 +2989,7 @@ body.menu-open .ben-cursor{opacity:0!important}
     <dl class="hero__stats">
       <div class="hero__stat">
         <dt class="k">End-to-end projects</dt>
-        <dd class="v"><span data-count="3" data-suffix="+">3+</span></dd>
+        <dd class="v"><span data-count="4" data-suffix="+">4+</span></dd>
       </div>
       <div class="hero__stat">
         <dt class="k">Training records</dt>
@@ -3528,7 +3530,7 @@ body.menu-open .ben-cursor{opacity:0!important}
       <div class="section-head split">
         <div class="reveal">
           <p class="eyebrow">03 <span class="tick">/</span> Selected work</p>
-          <h2 class="display" id="work-title">Three systems, <em>built end to end.</em></h2>
+          <h2 class="display" id="work-title">Four systems, <em>built end to end.</em></h2>
         </div>
         <div class="reveal" style="--d:80ms">
           <p class="copy" style="max-width:42ch">Each one started with a messy dataset and a question worth answering. Here&rsquo;s what came out.</p>
@@ -3634,8 +3636,94 @@ body.menu-open .ben-cursor{opacity:0!important}
       <article class="featured reveal" data-spotlight>
         <div>
           <div class="featured__meta">
+            <span class="badge badge--steady">PINN + Diff TOV</span>
+            <span class="idx">02 / Scientific ML</span>
+          </div>
+          <h3>BaryonX</h3>
+          <p class="featured__sub">Neutron-star equation of state inference</p>
+          <p class="featured__desc">Built a Python/PyTorch PINN coupling a causal neural EoS with differentiable TOV solvers to infer neutron-star equations of state from mass&ndash;radius data using 5-member ensembles. Forward validation with PCHIP + SciPy RK45 achieved 0.5&ndash;2.0% M&ndash;R error and up to 5,127&times; faster 100-star curve evaluation.</p>
+          <ul class="feature-list">
+            <li>Causal neural EoS coupled with differentiable TOV solvers</li>
+            <li>5-member ensemble inference from mass&ndash;radius observations</li>
+            <li>0.5&ndash;2.0% M&ndash;R error validated with PCHIP + SciPy RK45</li>
+            <li>Up to 5,127&times; faster 100-star curve evaluation</li>
+          </ul>
+          <ul class="tags">
+            <li>Python</li><li>PyTorch</li><li>PINN</li><li>Diff TOV</li><li>SciPy RK45</li>
+          </ul>
+        </div>
+        <div class="featured__visual">
+          <div class="chart-card baryonx-card">
+            <div class="credicoach-card__head">
+              <span class="dash__live">BaryonX // EoS &amp; TOV</span>
+              <span class="dash__pill">5-Member Ensemble</span>
+            </div>
+            <svg viewBox="0 0 480 236" fill="none" role="img" aria-label="Schematic neutron-star mass-radius validation curve comparing the 5-member causal neural EoS and differentiable TOV PINN against PCHIP and SciPy RK45 integration">
+              <defs>
+                <linearGradient id="baryonxBand" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#C8F169" stop-opacity=".12"/>
+                  <stop offset="65%" stop-color="#C8F169" stop-opacity=".22"/>
+                  <stop offset="100%" stop-color="#C8F169" stop-opacity=".09"/>
+                </linearGradient>
+              </defs>
+              <g stroke="rgba(242,240,233,.07)">
+                <path d="M44 40H456"/><path d="M44 78.5H456"/><path d="M44 117H456"/><path d="M44 155.5H456"/><path d="M44 194H456"/>
+                <path d="M44 40V194"/><path d="M147 40V194"/><path d="M250 40V194"/><path d="M353 40V194"/><path d="M456 40V194"/>
+              </g>
+              <path class="chart-area" d="M417 183 C381 166 348 142 323 120 C297 97 254 61 196 55 C165 50 142 57 126 68 L122 56 C138 43 163 36 196 41 C250 49 282 88 306 113 C332 134 367 157 403 175 Z" fill="url(#baryonxBand)"/>
+              <g class="chart-noise">
+                <path d="M409 180 C373 163 339 139 313 118 C287 95 247 57 196 49.5 C164 44.5 141 51.5 125 63.5" stroke="rgba(242,240,233,.46)" stroke-width="1.35" stroke-dasharray="4 4"/>
+                <line x1="296" y1="117" x2="332" y2="117" stroke="rgba(242,240,233,.28)" stroke-width="1"/>
+                <line x1="314" y1="108" x2="314" y2="126" stroke="rgba(242,240,233,.28)" stroke-width="1"/>
+                <circle cx="314" cy="117" r="2.4" fill="#F2F0E9" fill-opacity=".78"/>
+                <line x1="244" y1="71" x2="276" y2="71" stroke="rgba(242,240,233,.28)" stroke-width="1"/>
+                <line x1="260" y1="62" x2="260" y2="80" stroke="rgba(242,240,233,.28)" stroke-width="1"/>
+                <circle cx="260" cy="71" r="2.4" fill="#F2F0E9" fill-opacity=".78"/>
+              </g>
+              <path class="chart-line" pathLength="1" d="M410 179 C374 162 340 138 314 117 C288 94 248 56 196 48 C164 43 140 50 124 62" stroke="#C8F169" stroke-width="2.2" stroke-linecap="round"/>
+              <circle class="chart-dot" cx="196" cy="48" r="4" fill="#C8F169"/>
+              <circle class="chart-ring" cx="196" cy="48" r="9" stroke="rgba(200,241,105,.38)"/>
+              <text x="44" y="22" fill="rgba(242,240,233,.4)" font-family="JetBrains Mono,monospace" font-size="8.5" letter-spacing="1.2">M&ndash;R CURVE &middot; DIFF TOV vs RK45</text>
+              <line x1="312" y1="19" x2="328" y2="19" stroke="#C8F169" stroke-width="2" stroke-linecap="round"/>
+              <text x="333" y="22" fill="rgba(242,240,233,.72)" font-family="JetBrains Mono,monospace" font-size="7.5">PINN (5-ENS)</text>
+              <line x1="405" y1="19" x2="421" y2="19" stroke="rgba(242,240,233,.5)" stroke-width="1.3" stroke-dasharray="3 3"/>
+              <text x="426" y="22" fill="rgba(242,240,233,.55)" font-family="JetBrains Mono,monospace" font-size="7.5">RK45</text>
+              <g fill="rgba(242,240,233,.34)" font-family="JetBrains Mono,monospace" font-size="7.5" text-anchor="end">
+                <text x="37" y="43">2.2</text>
+                <text x="37" y="81">1.8</text>
+                <text x="37" y="120">1.4</text>
+                <text x="37" y="158">1.0</text>
+                <text x="37" y="196">M&#x2609;</text>
+              </g>
+              <g fill="rgba(242,240,233,.34)" font-family="JetBrains Mono,monospace" font-size="7.5" text-anchor="middle">
+                <text x="44" y="209">10</text>
+                <text x="147" y="209">11</text>
+                <text x="250" y="209">12</text>
+                <text x="353" y="209">13</text>
+                <text x="456" y="209">14</text>
+              </g>
+              <text x="44" y="228" fill="rgba(242,240,233,.34)" font-family="JetBrains Mono,monospace" font-size="8" letter-spacing="1.05">RADIUS R (KM) &middot; CAUSAL NEURAL EOS</text>
+              <text x="456" y="228" text-anchor="end" fill="#C8F169" font-family="JetBrains Mono,monospace" font-size="8" letter-spacing=".9">0.5&ndash;2.0% M&ndash;R ERR</text>
+            </svg>
+            <div class="dash__metrics">
+              <div class="dash__kpi dash__kpi--lime"><span>Forward M&ndash;R Error</span><b>0.5&ndash;2.0% vs RK45</b></div>
+              <div class="dash__kpi dash__kpi--lime"><span>100-Star Evaluation</span><b>Up to 5,127&times; faster</b></div>
+            </div>
+            <div class="aurelius-stages">
+              <div class="aurelius-stage"><span>01 &middot; Physics</span><b>Causal Neural EoS</b></div>
+              <div class="aurelius-stage"><span>02 &middot; Solver</span><b>Diff TOV (5-Ens)</b></div>
+              <div class="aurelius-stage aurelius-stage--lime"><span>03 &middot; Validation</span><b>PCHIP + SciPy RK45</b></div>
+            </div>
+          </div>
+          <p class="chart-cap" style="padding-inline:2px"><span>Schematic M&ndash;R curve &middot; PCHIP + RK45 validation</span><span>Scientific ML build</span></p>
+        </div>
+      </article>
+
+      <article class="featured reveal" data-spotlight>
+        <div>
+          <div class="featured__meta">
             <span class="badge badge--steady">Transformer v2</span>
-            <span class="idx">02 / Predictive AI</span>
+            <span class="idx">03 / Predictive AI</span>
           </div>
           <h3>Aurelius</h3>
           <p class="featured__sub">Stock price movement prediction</p>
@@ -3707,7 +3795,7 @@ body.menu-open .ben-cursor{opacity:0!important}
           <div class="card--wide__main">
             <div class="featured__meta">
               <span class="badge badge--steady">Ensemble + LLM</span>
-              <span class="idx">03 / Credit Risk</span>
+              <span class="idx">04 / Credit Risk</span>
             </div>
             <h3>CrediCoach</h3>
             <p class="card__sub">Credit risk predictor</p>
@@ -7877,7 +7965,7 @@ void main(){
   var META = {
     about:      { name: "About",      plaque: "About · Philosophy",           sub: "Grounded in real data" },
     toolkit:    { name: "Skills",     plaque: "Skills & Domains",             sub: "07 Technology Domains" },
-    work:       { name: "Projects",   plaque: "Selected Projects",            sub: "ThinkAlpha · Aurelius · CrediCoach" },
+    work:       { name: "Projects",   plaque: "Selected Projects",            sub: "ThinkAlpha · BaryonX · Aurelius · CrediCoach" },
     experience: { name: "Experience", plaque: "Experience · Edu · Certs",     sub: "Internships · Degrees · OCI" },
     beyond:     { name: "Beyond",     plaque: "Beyond Code",                  sub: "Writing · Poetry · Music" },
     contact:    { name: "Contact",    plaque: "Contact · Connect",            sub: "Jaipur, IN · Email & Links" }
